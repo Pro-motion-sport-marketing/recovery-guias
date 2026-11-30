@@ -2,23 +2,40 @@
 """Genera el plan de contenido de diciembre de Recovery en HTML."""
 import html, io, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from datos import VIDEOS, CARRUSELES, EXTRAS
+from datos import VIDEOS, CARRUSELES, EXTRAS, HALLAZGOS, REFS, MUESTRA
 
 E = lambda t: html.escape(str(t))
 BR = lambda t: E(t).replace("\n", "<br>")
 P = lambda t: "".join(f"<p>{E(x)}</p>" for x in str(t).split("\n") if x.strip())
 
 CAL = [
-    ("Mar 1",  "v", "V1 · Lo que llegó a Recovery", True),
+    ("Mar 1",  "v", "V1 · Lo que la máquina ve · 18 s", True),
     ("Vie 4",  "c", "C1 · Lo que nadie te dice de la incontinencia", True),
-    ("Mié 9",  "v", "V2 · Tu dolor de cuello no nace en el cuello", False),
-    ("Sáb 12", "c", "C2 · Diciembre no te va a dar tiempo", False),
-    ("Mié 16", "v", "V3 · Lo que ves en internet no reemplaza una valoración", False),
+    ("Mié 9",  "v", "V2 · El músculo que ningún hombre entrena · 22 s", True),
+    ("Sáb 12", "c", "C2 · Cinco pruebas que puedes hacer ahora mismo", False),
+    ("Mié 16", "v", "V3 · Diez segundos de cuello · 10 s", False),
     ("Sáb 19", "c", "C3 · Regala movimiento", False),
     ("Jue 24", "x", "Arte · Feliz Navidad", False),
-    ("Lun 28", "v", "V4 · Nuestro año en movimiento", False),
+    ("Lun 28", "v", "V4 · Lo que vimos este año · 28 s", False),
     ("Jue 31", "x", "Arte · Feliz Fin de Año", False),
 ]
+
+M = lambda n: f"{n:,}".replace(",", ".")
+
+def ref_html(k):
+    if not k or k not in REFS: return ""
+    r = REFS[k]
+    g = r["g"] / r["v"] * 100
+    c = r["c"] / r["v"] * 100
+    km = r["k"] / r["v"] * 1000
+    return (f'<div class="refc"><b>La referencia real en que se apoya</b>'
+            f'<span class="rt">{E(r["t"])}</span>'
+            f'<span class="ra">{E(r["a"])} · {M(r["s"])} seguidores · {r["d"]:.0f} s</span>'
+            f'<div class="rm"><span><i>{M(r["v"])}</i>vistas</span>'
+            f'<span><i>{M(r["g"])}</i>guardados · {g:.2f} %</span>'
+            f'<span><i>{M(r["c"])}</i>compartidos</span>'
+            f'<span><i>{km:.2f}</i>comentarios por mil</span></div>'
+            f'<a href="{E(r["u"])}" target="_blank" rel="noopener">Ver la pieza ↗</a></div>')
 
 
 def video_html(v):
@@ -53,6 +70,7 @@ def video_html(v):
       <span class="tag c">{E(v['perfil'])}</span><span class="tag">{E(v['prop'])}</span></div>
     <div class="caja idea"><b>La idea</b>{P(v['idea'])}</div>
     <div class="caja por"><b>Por qué esta pieza y no otra</b>{P(v['por'])}</div>
+    {ref_html(v.get('ref'))}
     <div class="dos">
       <div class="caja"><b>Quién aparece</b>{P(v['quien'])}</div>
       <div class="caja"><b>Música y sonido</b>{P(v['musica'])}</div>
@@ -69,8 +87,7 @@ def video_html(v):
       <span><b>Gatillos</b>{E(' · '.join(f['gat']))}</span>
       <span><b>Llamado a la acción</b>{E(f['cta'])}</span>
       <span><b>A dónde alimenta</b>{E(f['destino'])}</span>
-      <span><b>Escala Viral</b>idea {f['ev'][0]} · gancho {f['ev'][1]} · estructura {f['ev'][2]}</span>
-      <span class="ancho"><b>Palanca neurológica</b>{E(f['neuro'])}</span>
+      <span><b>Cómo se mide esta pieza</b>{E(f['kpi'])}</span>
     </div>
     <div class="nota"><b>Nota de producción</b> {E(v['nota'])}</div>
   </div>
@@ -94,6 +111,7 @@ def carro_html(c):
       <span class="tag">Objetivo: {E(c['obj'])}</span><span class="tag c">{E(c['perfil'])}</span></div>
     <div class="caja idea"><b>La idea</b>{P(c['idea'])}</div>
     <div class="caja por"><b>Por qué esta pieza y no otra</b>{P(c['por'])}</div>
+    {ref_html(c.get('ref'))}
     <div class="subt">Las láminas con su texto final · desliza →</div>
     <div class="tira" tabindex="0">{sl}</div>
     <div class="caja"><b>Soporte visual</b><p>{E(c['soporte'])}</p></div>
@@ -112,6 +130,12 @@ cal = "".join(
     f'<span class="ct">{"Video" if k=="v" else ("Carrusel" if k=="c" else "Extra")}</span>'
     f'<span class="cn">{E(t)}</span></div>'
     for d, k, t, p in CAL
+)
+
+hall = "".join(
+    f'<div class="hz"><span class="hn">{E(h["n"])}</span><div><h5>{E(h["t"])}</h5>'
+    f'<p>{E(h["d"])}</p><p class="cav"><b>Matiz:</b> {E(h["c"])}</p></div></div>'
+    for h in HALLAZGOS
 )
 
 extras = "".join(
@@ -280,6 +304,33 @@ section{padding:64px 0 10px}
 .lt{font-family:var(--display);font-stretch:84%;font-weight:600;font-size:13.2px;line-height:1.38;color:#fff;white-space:normal}
 .llg{position:absolute;bottom:12px;right:14px;width:24px;opacity:.65}
 
+/* referencia real */
+.refc{margin-top:14px;background:var(--carbon2);border:1px solid var(--borde);border-left:3px solid #4A93CE;
+ border-radius:4px;padding:15px 17px}
+.refc>b{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#8FC0E4;
+ display:block;margin-bottom:9px;font-weight:600}
+.refc .rt{display:block;font-size:14.6px;color:#fff;font-weight:600;line-height:1.35}
+.refc .ra{display:block;font-family:var(--mono);font-size:11.5px;color:var(--txt3);margin:4px 0 11px}
+.rm{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--borde);
+ border:1px solid var(--borde);border-radius:3px;overflow:hidden}
+.rm span{background:var(--negro);padding:9px 11px;font-family:var(--mono);font-size:10px;letter-spacing:.07em;
+ text-transform:uppercase;color:var(--txt3);line-height:1.3}
+.rm i{display:block;font-family:var(--display);font-stretch:76%;font-weight:860;font-style:normal;
+ font-size:19px;color:#fff;letter-spacing:-.01em;margin-bottom:2px}
+.refc a{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+ text-transform:uppercase;color:#8FC0E4;text-decoration:none;border-bottom:1px solid rgba(143,192,228,.4)}
+
+/* hallazgos */
+.hz{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid var(--borde)}
+.hz:last-child{border-bottom:0}
+.hn{font-family:var(--display);font-stretch:74%;font-weight:900;font-size:34px;line-height:1;
+ background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hz h5{font-family:var(--display);font-stretch:82%;font-weight:840;font-size:19px;line-height:1.2;
+ margin:0 0 9px;color:#fff;text-transform:none}
+.hz p{margin:0 0 9px;font-size:14.6px;color:var(--txt2);line-height:1.62}
+.hz p.cav{font-size:13.4px;color:var(--txt3);padding-left:13px;border-left:2px solid rgba(255,255,255,.14);margin:0}
+.hz p.cav b{color:var(--txt2)}
+
 /* cierre */
 .pasos{counter-reset:pp;list-style:none;padding:0;margin:0}
 .pasos li{counter-increment:pp;position:relative;padding:0 0 0 40px;margin:15px 0;font-size:14.8px;color:var(--txt2);line-height:1.6}
@@ -290,6 +341,8 @@ section{padding:64px 0 10px}
 footer{border-top:1px solid var(--borde);margin-top:70px;padding:28px 0 60px;color:var(--txt3);font-size:13px}
 
 @media(max-width:860px){
+ .hz{grid-template-columns:1fr;gap:6px;padding:18px 0}
+ .hn{font-size:26px}
  .hgrid{grid-template-columns:1fr;gap:28px;padding:30px 0 34px}
  .hfoto{max-width:320px;margin:0 auto}
  .pieza{grid-template-columns:1fr;gap:20px}
@@ -323,9 +376,9 @@ HTML = f"""<!doctype html>
     <div class="hgrid">
       <div>
         <hr class="gr">
-        <h1>Siete piezas<br>y una prioridad</h1>
-        <p class="hsub">El mes en que llega la <b>máquina de suelo pélvico</b> y en que arranca la primera campaña pagada de Recovery.</p>
-        <p class="hnota">Cada pieza va con su guion escena por escena, sus láminas, tres ganchos alternativos y la ficha de metodología. Listo para producir.</p>
+        <h1>Siete piezas<br>y un cambio de formato</h1>
+        <p class="hsub">Llega la <b>máquina de suelo pélvico</b>, arranca la pauta y cambia la forma de los videos: <b>más cortos, sin hablar</b>.</p>
+        <p class="hnota">Construido sobre 105 piezas reales del nicho. Cada idea enlaza la referencia en que se apoya, con sus números. Guion escena por escena, láminas y tres ganchos por pieza.</p>
       </div>
       <figure class="hfoto"><img src="assets/equipo-portada-45.webp" alt="Equipo de fisioterapeutas de Recovery"></figure>
     </div>
@@ -333,13 +386,20 @@ HTML = f"""<!doctype html>
 </div>
 
 <div class="tirawrap"><div class="tira">
-  <div><span class="k">Piezas del plan</span><b>7</b><span class="nn">4 videos · 3 carruseles</span></div>
-  <div><span class="k">Extras gráficos</span><b class="g">2</b><span class="nn">Navidad y fin de año · fuera del plan</span></div>
-  <div><span class="k">Prioridad</span><b>Suelo pélvico</b><span class="nn">1 video + 1 carrusel · lo pidió Chris</span></div>
-  <div><span class="k">Primera publicación</span><b>1 dic</b><span class="nn">Tras 99 días sin publicar</span></div>
+  <div><span class="k">Piezas del plan</span><b>7</b><span class="nn">4 videos · 3 carruseles · más 2 artes</span></div>
+  <div><span class="k">Referencias analizadas</span><b class="g">105</b><span class="nn">TikTok · 7 búsquedas · 6 meses</span></div>
+  <div><span class="k">Duración media nueva</span><b>19 s</b><span class="nn">Los reels de Recovery pasan de 40</span></div>
+  <div><span class="k">Territorio nuevo</span><b>Hombres</b><span class="nn">44,5 % de la audiencia · 0 piezas hasta hoy</span></div>
 </div></div>
 
 <div class="wrap">
+
+<section>
+  <div class="sh"><hr class="gr"><h2>Lo que dicen {MUESTRA["piezas"]} piezas del nicho</h2>
+  <p>Antes de escribir una sola idea se revisaron {MUESTRA["piezas"]} publicaciones reales de fisioterapia y suelo pélvico en TikTok —{MUESTRA["busquedas"]} búsquedas, {MUESTRA["ventana"]}, ordenadas por rendimiento— para no proponer desde la intuición. Seis cosas cambiaron el plan.</p></div>
+  <div class="hallazgos">{hall}</div>
+  <div class="nota" style="margin-top:20px"><b>Cómo leer esto</b> Las cifras son de la muestra tomada el {MUESTRA["fecha"]} y cada pieza del plan enlaza la referencia concreta en la que se apoya, con sus números. Ninguna idea de este documento sale de una corazonada.</div>
+</section>
 
 <section>
   <div class="sh"><hr class="gr"><h2>La decisión de fondo</h2>
@@ -363,8 +423,9 @@ HTML = f"""<!doctype html>
   <p>Nueve publicaciones: las siete del plan más los dos artes de temporada, que van aparte y no consumen ninguno de los siete espacios.</p></div>
   <div class="cal">{cal}</div>
   <div class="caja" style="margin-top:16px"><b>Por qué este orden</b>
-    <p>La máquina abre el mes porque es la noticia y porque necesita todo diciembre por delante para generar agenda. El carrusel de suelo pélvico va tres días después, mientras el video sigue circulando, para que quien dudó tenga dónde volver.</p>
-    <p>Del 9 al 19 se atienden los ángulos que ya rindieron: cuello, tiempo y creencias. El 19 entra la venta de temporada, con refuerzo en historias hasta el 23. El 24 y el 25 Recovery no publica contenido clínico. El cierre va el 28, nunca el 31.</p>
+    <p>Las tres primeras piezas forman un solo arco sobre suelo pélvico: el 1 se muestra lo que la máquina ve, el 4 se derriban los mitos y se dice por primera vez que también le pasa a los hombres, y el 9 se abre la línea masculina. Cada una recoge a quien dudó con la anterior.</p>
+    <p>El 12 y el 16 son las piezas de alcance: el autodiagnóstico y el video de diez segundos. El 19 entra la venta de temporada, con refuerzo en historias hasta el 23. El 24 y el 25 Recovery no publica contenido clínico. El cierre va el 28, nunca el 31.</p>
+    <p><b>La duración media del mes baja de 44 a 19 segundos.</b> Es el cambio más grande del plan y el que la muestra respalda con más claridad.</p>
   </div>
 </section>
 
