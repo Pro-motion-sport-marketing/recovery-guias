@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovery · Plan de contenido de diciembre 2026</title>
+<meta name="description" content="Las 7 piezas de diciembre de Recovery, con guion escena por escena, láminas y ganchos. Metodología FÓRMULA 100K.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&subset=latin,latin-ext&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap">
+<style>
+:root{
+ --negro:#0A0A0B;--carbon:#131315;--carbon2:#1B1B1E;--borde:rgba(255,255,255,.12);
+ --blanco:#fff;--txt:#EFECE6;--txt2:#A29E97;--txt3:#6E6A64;
+ --rojo:#E41B2B;--rojo-cl:#F2555F;--ambar:#FFD102;--naranja:#F4782A;
+ --grad:linear-gradient(90deg,#F4782A 0%,#FFD102 28%,#E41B2B 62%,#8B2828 100%);
+ --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+ --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+ --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--negro);color:var(--txt);font-family:var(--body);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.19em;text-transform:uppercase;color:var(--txt3)}
+.gr{height:3px;width:44px;border:0;border-radius:99px;background:var(--grad);margin:0 0 22px}
+
+/* portada */
+.hero{position:relative;overflow:hidden;background:var(--negro);padding:40px 0 0}
+.hero .aura{position:absolute;right:-8%;top:-10%;width:min(70%,760px);aspect-ratio:1;pointer-events:none;
+ background:radial-gradient(closest-side,rgba(228,27,43,.26),rgba(244,120,42,.11) 48%,transparent 72%)}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative}
+.top img{width:62px}
+.top .marca{font-family:var(--display);font-stretch:80%;font-weight:800;font-size:21px;letter-spacing:.05em;text-transform:uppercase;color:#fff;line-height:1}
+.top .et{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.52);padding-left:14px;border-left:1px solid rgba(255,255,255,.17)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.6fr);gap:48px;align-items:center;padding:52px 0 56px;position:relative}
+h1{font-family:var(--display);font-stretch:76%;font-weight:860;font-size:clamp(34px,5vw,58px);line-height:1.02;
+ margin:0 0 18px;text-transform:uppercase;color:#fff;letter-spacing:-.012em}
+.hsub{font-size:clamp(17px,2vw,21px);line-height:1.42;color:rgba(255,255,255,.82);margin:0 0 24px;max-width:34ch}
+.hsub b{color:#fff;font-weight:600}
+.hnota{font-size:13.8px;color:rgba(239,236,230,.52);line-height:1.6;padding-top:18px;border-top:1px solid rgba(255,255,255,.10);max-width:44ch;margin:0}
+.hfoto{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.09)}
+.hfoto img{width:100%;height:100%;object-fit:cover;object-position:52% 72%;display:block}
+
+/* tira de cifras */
+.tirawrap{background:var(--carbon);border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
+.tira{max-width:1080px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tira>div{padding:20px 22px;border-left:1px solid var(--borde)}
+.tira>div:first-child{border-left:0}
+.tira .k{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--txt3);display:block}
+.tira b{font-family:var(--display);font-stretch:74%;font-weight:900;font-size:30px;line-height:1.1;display:block;color:#fff;margin:5px 0 2px}
+.tira b.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tira .nn{font-size:12px;color:var(--txt3);display:block;line-height:1.4}
+
+/* secciones */
+section{padding:64px 0 10px}
+.sh{margin-bottom:28px}
+.sh h2{font-family:var(--display);font-stretch:78%;font-weight:860;text-transform:uppercase;
+ font-size:clamp(25px,3.4vw,38px);line-height:1.05;margin:0 0 10px;color:#fff;letter-spacing:-.01em}
+.sh p{margin:0;color:var(--txt2);max-width:62ch;font-size:15.5px}
+
+.caja{background:var(--carbon);border:1px solid var(--borde);border-radius:4px;padding:18px 20px}
+.caja>b:first-child{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+ color:var(--txt3);display:block;margin-bottom:9px;font-weight:600}
+.caja p{margin:0 0 9px;font-size:14.4px;color:var(--txt2);line-height:1.6}
+.caja p:last-child{margin:0}
+.caja.idea{border-left:3px solid transparent;border-image:var(--grad) 1}
+.caja.por{background:var(--carbon2)}
+.caja.post p{color:var(--txt);white-space:pre-line}
+.caja h5{font-family:var(--display);font-stretch:82%;font-weight:840;text-transform:uppercase;font-size:17px;margin:4px 0 9px;color:#fff}
+.lprop{color:var(--txt)!important;font-style:italic}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:14px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+
+/* calendario */
+.cal{border:1px solid var(--borde);border-radius:4px;overflow:hidden;background:var(--carbon)}
+.crow{display:grid;grid-template-columns:86px 92px 1fr;gap:12px;align-items:center;
+ padding:13px 16px;border-bottom:1px solid var(--borde);font-size:14.4px}
+.crow:last-child{border-bottom:0}
+.crow .cd{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+.crow .ct{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;
+ padding:3px 8px;border-radius:99px;text-align:center;border:1px solid var(--borde);color:var(--txt3)}
+.crow.v .ct{color:#fff;border-color:rgba(242,85,95,.5);background:rgba(228,27,43,.16)}
+.crow.c .ct{color:#fff;border-color:rgba(255,209,2,.4);background:rgba(255,209,2,.12)}
+.crow .cn{color:var(--txt)}
+.crow.pri{background:rgba(228,27,43,.07)}
+.crow.pri .cn::after{content:" · prioridad";color:var(--rojo-cl);font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}
+.crow.x .cn{color:var(--txt3)}
+
+/* piezas */
+.pieza{display:grid;grid-template-columns:260px minmax(0,1fr);gap:30px;margin:0 0 54px;align-items:start}
+.pieza.caro{grid-template-columns:1fr}
+.pbody{min-width:0}
+.fechita{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--rojo-cl);display:block;margin-bottom:7px}
+.pieza h4{font-family:var(--display);font-stretch:78%;font-weight:860;text-transform:uppercase;
+ font-size:clamp(21px,2.6vw,28px);line-height:1.08;margin:0 0 13px;color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+ padding:4px 9px;border:1px solid var(--borde);border-radius:99px;color:var(--txt3)}
+.tag.c{border-color:rgba(74,147,206,.45);color:#8FC0E4}
+.tag.pri{border:0;background:var(--grad);color:#111;font-weight:700}
+
+/* maqueta de celular */
+.fono{position:sticky;top:18px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;position:relative;
+ background:#111;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)}
+.fbg{position:absolute;inset:0;background:
+  radial-gradient(120% 80% at 70% 15%,rgba(228,27,43,.42),transparent 60%),
+  radial-gradient(90% 60% at 10% 90%,rgba(244,120,42,.3),transparent 62%),#141416}
+.fid{position:absolute;top:14px;left:14px;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;
+ text-transform:uppercase;color:rgba(255,255,255,.72);background:rgba(0,0,0,.42);padding:4px 8px;border-radius:99px}
+.fhook{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);
+ font-family:var(--display);font-stretch:72%;font-weight:900;text-transform:uppercase;
+ font-size:clamp(17px,2.1vw,21px);line-height:1.04;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.fbar{position:absolute;left:14px;right:14px;bottom:40px;height:2px;background:rgba(255,255,255,.26);border-radius:9px}
+.fbar i{display:block;width:22%;height:100%;background:#fff;border-radius:9px}
+.fft{position:absolute;left:14px;right:14px;bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.fft span{font-family:var(--mono);font-size:9px;color:rgba(255,255,255,.8)}
+.fft img{width:26px;opacity:.9}
+
+.subt{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--txt3);
+ margin:22px 0 11px;padding-bottom:8px;border-bottom:1px solid var(--borde)}
+.escenas{display:grid;gap:10px}
+.escena{background:var(--carbon);border:1px solid var(--borde);border-radius:4px;padding:14px 16px}
+.eh{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);
+ margin-bottom:9px;display:flex;gap:9px;align-items:center}
+.eh span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.escena dl{margin:0;display:grid;grid-template-columns:106px minmax(0,1fr);gap:5px 12px}
+.escena dt{font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--txt3);padding-top:3px}
+.escena dd{margin:0;font-size:14.2px;color:var(--txt2);line-height:1.55}
+.escena dd.say{color:var(--txt);font-style:italic}
+.escena dd.ot{font-family:var(--display);font-stretch:76%;font-weight:800;text-transform:uppercase;
+ color:#fff;letter-spacing:.02em;font-size:14px}
+.texto{margin-top:12px;background:var(--carbon2);border:1px solid var(--borde);border-radius:4px;padding:12px 16px}
+.texto summary{cursor:pointer;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--txt2)}
+.texto p{margin:11px 0 0;font-size:14.4px;color:var(--txt);line-height:1.7}
+.caja.post{margin-top:16px}
+
+.ganchos{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:13px}
+.gk{background:var(--carbon);border:1px solid var(--borde);border-top:3px solid transparent;border-image:var(--grad) 1;
+ border-image-slice:1;padding:15px 17px}
+.gk b{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--rojo-cl);margin-bottom:9px}
+.gk .gf{display:block;font-size:15px;font-weight:600;color:#fff;line-height:1.35;margin-bottom:8px}
+.gk .gp{display:block;font-size:13.2px;color:var(--txt2);line-height:1.5;margin-bottom:7px}
+.gk .gn{display:block;font-size:12.2px;color:var(--txt3);line-height:1.45}
+
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1px;background:var(--borde);
+ border:1px solid var(--borde);border-radius:4px;overflow:hidden;margin-top:18px}
+.ficha span{background:var(--negro);padding:12px 15px;font-size:13.4px;color:var(--txt2);line-height:1.5}
+.ficha span.ancho{grid-column:1/-1}
+.ficha b{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--txt3);margin-bottom:4px;font-weight:600}
+.nota{margin-top:14px;font-size:13.4px;color:var(--txt3);line-height:1.55;padding-left:13px;border-left:2px solid rgba(255,209,2,.4)}
+.nota b{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ambar);margin-right:6px}
+
+/* laminas de carrusel */
+.tira{display:flex;gap:13px;overflow-x:auto;padding:3px 3px 16px;scroll-snap-type:x mandatory}
+.tira::-webkit-scrollbar{height:7px}
+.tira::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:9px}
+.lam{flex:0 0 232px;aspect-ratio:4/5;border-radius:9px;padding:19px 17px;position:relative;scroll-snap-align:start;
+ display:flex;flex-direction:column;justify-content:center;border:1px solid var(--borde)}
+.lam.l0{background:linear-gradient(160deg,#1a1012,#0d0d0e)}
+.lam.l1{background:#141416}
+.lam.l2{background:linear-gradient(160deg,#16120a,#0d0d0e)}
+.lam:first-child{background:linear-gradient(155deg,#E41B2B 0%,#8B2828 58%,#2a0e10 100%)}
+.lam:last-child{background:linear-gradient(155deg,#F4782A 0%,#E41B2B 70%,#2a0e10 100%)}
+.lk{position:absolute;top:11px;left:15px;font-family:var(--mono);font-size:8px;letter-spacing:.13em;
+ text-transform:uppercase;color:rgba(255,255,255,.5)}
+.lt{font-family:var(--display);font-stretch:84%;font-weight:600;font-size:13.2px;line-height:1.38;color:#fff;white-space:normal}
+.llg{position:absolute;bottom:12px;right:14px;width:24px;opacity:.65}
+
+/* cierre */
+.pasos{counter-reset:pp;list-style:none;padding:0;margin:0}
+.pasos li{counter-increment:pp;position:relative;padding:0 0 0 40px;margin:15px 0;font-size:14.8px;color:var(--txt2);line-height:1.6}
+.pasos li::before{content:counter(pp);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;
+ background:var(--grad);color:#111;font-family:var(--mono);font-size:11px;font-weight:700;
+ display:flex;align-items:center;justify-content:center}
+.pasos li b{color:#fff}
+footer{border-top:1px solid var(--borde);margin-top:70px;padding:28px 0 60px;color:var(--txt3);font-size:13px}
+
+@media(max-width:860px){
+ .hgrid{grid-template-columns:1fr;gap:28px;padding:30px 0 34px}
+ .hfoto{max-width:320px;margin:0 auto}
+ .pieza{grid-template-columns:1fr;gap:20px}
+ .fono{position:relative;top:0;max-width:260px;margin:0 auto}
+ .escena dl{grid-template-columns:1fr;gap:2px 0}
+ .escena dt{padding-top:7px}
+ .crow{grid-template-columns:70px 80px;row-gap:6px}
+ .crow .cn{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="aura"></div>
+  <div class="wrap">
+    <div class="top"><img src="assets/recovery-logo.svg" alt=""><span class="marca">Recovery</span>
+      <span class="et">Plan de contenido · Diciembre 2026</span></div>
+    <div class="hgrid">
+      <div>
+        <hr class="gr">
+        <h1>Siete piezas<br>y una prioridad</h1>
+        <p class="hsub">El mes en que llega la <b>máquina de suelo pélvico</b> y en que arranca la primera campaña pagada de Recovery.</p>
+        <p class="hnota">Cada pieza va con su guion escena por escena, sus láminas, tres ganchos alternativos y la ficha de metodología. Listo para producir.</p>
+      </div>
+      <figure class="hfoto"><img src="assets/equipo-portada-45.webp" alt="Equipo de fisioterapeutas de Recovery"></figure>
+    </div>
+  </div>
+</div>
+
+<div class="tirawrap"><div class="tira">
+  <div><span class="k">Piezas del plan</span><b>7</b><span class="nn">4 videos · 3 carruseles</span></div>
+  <div><span class="k">Extras gráficos</span><b class="g">2</b><span class="nn">Navidad y fin de año · fuera del plan</span></div>
+  <div><span class="k">Prioridad</span><b>Suelo pélvico</b><span class="nn">1 video + 1 carrusel · lo pidió Chris</span></div>
+  <div><span class="k">Primera publicación</span><b>1 dic</b><span class="nn">Tras 99 días sin publicar</span></div>
+</div></div>
+
+<div class="wrap">
+
+<section>
+  <div class="sh"><hr class="gr"><h2>La decisión de fondo</h2>
+  <p>Antes del calendario hay una decisión que cambia cómo se escriben tres de las siete piezas. Conviene explicarla, porque no es obvia.</p></div>
+  <div class="caja idea" style="margin-bottom:16px">
+    <b>Suelo pélvico no puede pedir comentarios</b>
+    <p>Las dos publicaciones de suelo pélvico que Recovery hizo en 2026 obtuvieron <b>0 y 1 comentario</b>. Es el peor resultado del año, y es fácil leerlo mal: parece que el tema no interesa.</p>
+    <p>No es eso. El perfil de clienta que Recovery tiene definido —el del ejercicio de design thinking— dice textualmente que esa paciente <b>siente vergüenza</b>. Pedirle que escriba «ME PASA» debajo de una publicación pública es pedirle que lo cuente delante de sus conocidos, de su cuñada y de la mamá del colegio. No lo va a hacer. Y el silencio en los comentarios se interpreta como desinterés cuando en realidad es pudor.</p>
+    <p>Por eso <b>toda la comunicación de suelo pélvico de diciembre va a mensaje directo y a pauta</b>, nunca a comentario público. El contenido se diseña para guardarse en silencio y abrir una conversación privada. Es el mismo contenido con otra puerta, y es la diferencia entre medir cero y medir de verdad.</p>
+  </div>
+  <div class="g2">
+    <div class="caja"><b>Lo que sí pide comentario</b>
+      <p>Cuello, espalda, tiempo y las creencias sobre ejercicios de internet. Son los cuatro ángulos con mejor tasa de comentarios del año —entre 9,7 y 14,4 por cada mil de alcance— y nadie siente vergüenza de admitir que le duele el cuello.</p></div>
+    <div class="caja"><b>Lo que va por privado</b>
+      <p>Suelo pélvico, incontinencia y el bono de regalo. Los dos primeros por pudor; el tercero porque la compra de un regalo es una conversación con preguntas, y esas preguntas se hacen en el mensaje directo.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><hr class="gr"><h2>El mes completo</h2>
+  <p>Nueve publicaciones: las siete del plan más los dos artes de temporada, que van aparte y no consumen ninguno de los siete espacios.</p></div>
+  <div class="cal"><div class="crow v pri"><span class="cd">Mar 1</span><span class="ct">Video</span><span class="cn">V1 · Lo que llegó a Recovery</span></div><div class="crow c pri"><span class="cd">Vie 4</span><span class="ct">Carrusel</span><span class="cn">C1 · Lo que nadie te dice de la incontinencia</span></div><div class="crow v"><span class="cd">Mié 9</span><span class="ct">Video</span><span class="cn">V2 · Tu dolor de cuello no nace en el cuello</span></div><div class="crow c"><span class="cd">Sáb 12</span><span class="ct">Carrusel</span><span class="cn">C2 · Diciembre no te va a dar tiempo</span></div><div class="crow v"><span class="cd">Mié 16</span><span class="ct">Video</span><span class="cn">V3 · Lo que ves en internet no reemplaza una valoración</span></div><div class="crow c"><span class="cd">Sáb 19</span><span class="ct">Carrusel</span><span class="cn">C3 · Regala movimiento</span></div><div class="crow x"><span class="cd">Jue 24</span><span class="ct">Extra</span><span class="cn">Arte · Feliz Navidad</span></div><div class="crow v"><span class="cd">Lun 28</span><span class="ct">Video</span><span class="cn">V4 · Nuestro año en movimiento</span></div><div class="crow x"><span class="cd">Jue 31</span><span class="ct">Extra</span><span class="cn">Arte · Feliz Fin de Año</span></div></div>
+  <div class="caja" style="margin-top:16px"><b>Por qué este orden</b>
+    <p>La máquina abre el mes porque es la noticia y porque necesita todo diciembre por delante para generar agenda. El carrusel de suelo pélvico va tres días después, mientras el video sigue circulando, para que quien dudó tenga dónde volver.</p>
+    <p>Del 9 al 19 se atienden los ángulos que ya rindieron: cuello, tiempo y creencias. El 19 entra la venta de temporada, con refuerzo en historias hasta el 23. El 24 y el 25 Recovery no publica contenido clínico. El cierre va el 28, nunca el 31.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><hr class="gr"><h2>Los cuatro videos</h2>
+  <p>Guion completo, escena por escena, con lo que se ve, lo que se dice y el texto en pantalla. La maqueta muestra el primer fotograma: el gancho es lo único que decide si alguien se queda.</p></div>
+  <article class="pieza" id="v1">
+  <div class="fono">
+    <div class="fbg"></div>
+    <div class="fid">Video 1</div>
+    <div class="fhook">DEJASTE DE SALTAR CON TUS HIJOS Y LE ECHASTE LA CULPA A LA EDAD</div>
+    <div class="fbar"><i></i></div>
+    <div class="fft"><span>0:00 / 0:50</span><img src="assets/recovery-logo.svg" alt=""></div>
+  </div>
+  <div class="pbody">
+    <span class="fechita">Martes 1 de diciembre · Semana 1</span>
+    <h4>Video 1 · Lo que llegó a Recovery</h4>
+    <div class="tags"><span class="tag pri">Prioridad del mes</span><span class="tag">Reel a cámara + demostración</span><span class="tag">50 s</span>
+      <span class="tag c">Insegura · siente vergüenza → palanca: confianza y privacidad</span><span class="tag">Valor con destino comercial</span></div>
+    <div class="caja idea"><b>La idea</b><p>La máquina nueva no se presenta como máquina. Se presenta como el final de un problema que la paciente cree que es culpa suya y que nunca ha dicho en voz alta. Primero se nombra el problema con sus señales cotidianas —no con vocabulario clínico—, después aparece la tecnología como la respuesta, y recién al final se muestra el equipo.</p></div>
+    <div class="caja por"><b>Por qué esta pieza y no otra</b><p>Es el único ángulo del mapa de empatía de Mónica que nadie en Cuenca está comunicando, y es el que ella jamás va a buscar en Google porque le da vergüenza. El video tiene que llegarle sin que ella lo pida: por eso esta pieza es, además, la creatividad principal de la pauta de diciembre. La estructura del Problema Invisible existe exactamente para esto: la persona no sabe que lo que tiene tiene nombre y tratamiento.</p></div>
+    <div class="dos">
+      <div class="caja"><b>Quién aparece</b><p>Una de las dos fisioterapeutas, con el uniforme nuevo. Debe ser la misma que aparezca en el carrusel del 4 para que el tema tenga una cara.</p></div>
+      <div class="caja"><b>Música y sonido</b><p>Nada épico. Base instrumental baja y continua, sin caída dramática al revelar el equipo. El tono es de consulta, no de lanzamiento de producto.</p></div>
+    </div>
+    <div class="subt">Guion completo, escena por escena</div>
+    <div class="escenas"><div class="escena"><div class="eh"><span>Escena 1</span>0 – 4 s</div><dl><dt>Qué se ve</dt><dd>Plano medio corto de la fisioterapeuta mirando a cámara. Consultorio desenfocado detrás. Luz natural.</dd><dt>Qué se dice</dt><dd class="say">Dejaste de saltar en los juegos con tus hijos y le echaste la culpa a la edad.</dd><dt>Texto en pantalla</dt><dd class="ot">NO ES LA EDAD</dd></dl></div><div class="escena"><div class="eh"><span>Escena 2</span>4 – 12 s</div><dl><dt>Qué se ve</dt><dd>Mismo plano, la cámara se acerca despacio.</dd><dt>Qué se dice</dt><dd class="say">Se te escapa un poquito cuando toses. Cuando te ríes fuerte. Cuando corres a alcanzar el bus. Y aprendiste a vivir con eso: ya sabes dónde está cada baño al que vas.</dd></dl></div><div class="escena"><div class="eh"><span>Escena 3</span>12 – 19 s</div><dl><dt>Qué se ve</dt><dd>Corte a plano más abierto. Ella se sienta en el borde de la camilla.</dd><dt>Qué se dice</dt><dd class="say">Eso tiene nombre. Se llama disfunción del suelo pélvico, y le pasa a una de cada tres mujeres que tuvo un parto. No se arregla con el tiempo. Se trata.</dd><dt>Texto en pantalla</dt><dd class="ot">SE TRATA</dd></dl></div><div class="escena"><div class="eh"><span>Escena 4</span>19 – 30 s</div><dl><dt>Qué se ve</dt><dd>Primera aparición del equipo. Plano detalle del panel, luego plano general con luz lateral. Sin música épica: sonido ambiente.</dd><dt>Qué se dice</dt><dd class="say">Esto llegó a Recovery este mes. Trabaja los músculos que tú no sabes contraer sola, los que no se entrenan yendo al gimnasio.</dd><dt>Texto en pantalla</dt><dd class="ot">TECNOLOGÍA NUEVA EN CUENCA</dd></dl></div><div class="escena"><div class="eh"><span>Escena 5</span>30 – 41 s</div><dl><dt>Qué se ve</dt><dd>Una de las fisioterapeutas sentada en el equipo, vestida, relajada, con el celular en la mano.</dd><dt>Qué se dice</dt><dd class="say">Te sientas. Vestida. No duele. La sesión hace el trabajo por ti.</dd><dt>Texto en pantalla</dt><dd class="ot">SENTADA · VESTIDA · SIN DOLOR</dd></dl></div><div class="escena"><div class="eh"><span>Escena 6</span>41 – 50 s</div><dl><dt>Qué se ve</dt><dd>Vuelta al plano a cámara del inicio. Ella sonríe.</dd><dt>Qué se dice</dt><dd class="say">Si mientras veías esto pensaste «a mí me pasa», escríbenos por mensaje directo. No hace falta que lo pongas en los comentarios.</dd><dt>Texto en pantalla</dt><dd class="ot">ESCRÍBENOS EN PRIVADO</dd></dl></div></div>
+    <details class="texto"><summary>Texto corrido para leer en cámara</summary><p>Dejaste de saltar en los juegos con tus hijos y le echaste la culpa a la edad. Se te escapa un poquito cuando toses. Cuando te ríes fuerte. Cuando corres a alcanzar el bus. Y aprendiste a vivir con eso: ya sabes dónde está cada baño al que vas. Eso tiene nombre. Se llama disfunción del suelo pélvico, y le pasa a una de cada tres mujeres que tuvo un parto. No se arregla con el tiempo. Se trata. Esto llegó a Recovery este mes. Trabaja los músculos que tú no sabes contraer sola, los que no se entrenan yendo al gimnasio. Te sientas. Vestida. No duele. La sesión hace el trabajo por ti. Si mientras veías esto pensaste «a mí me pasa», escríbenos por mensaje directo. No hace falta que lo pongas en los comentarios.</p></details>
+    <div class="caja post"><b>Texto del post</b><p>Hay cosas que no se preguntan ni a la mejor amiga.</p><p>Que se te escape un poquito al reír, al toser o al cargar a tu hijo no es «parte de ser mamá» ni «cosa de la edad». Tiene nombre, tiene causa y tiene tratamiento.</p><p>Este mes llegó a Recovery tecnología específica para suelo pélvico: trabajas sentada, vestida y sin dolor.</p><p>Si te pasa, escríbenos por mensaje directo. Lo conversamos en privado, sin que tengas que explicarlo delante de nadie. 🧡</p></div>
+    <div class="subt">Tres ganchos para probar · patrón viral, híbrido y giro propio</div>
+    <div class="ganchos"><div class="gk"><b>Patrón viral probado</b><span class="gf">««Una de cada tres mujeres vive con esto y cree que es normal.»»</span><span class="gp">Abre con dato + creencia derribada. Es el molde que en octubre dio 12,7 comentarios por mil en la cuenta.</span><span class="gn">Riesgo: el dato solo funciona si se dice en el primer segundo, sin preámbulo.</span></div><div class="gk"><b>Híbrido</b><span class="gf">««Ya sabes dónde está cada baño de los lugares a los que vas. Eso no es precaución, es un síntoma.»»</span><span class="gp">Usa un detalle cotidiano hiperespecífico en vez de una cifra. Más difícil de saltar porque describe una conducta real.</span><span class="gn">El mejor para pauta: no suena a publicidad médica.</span></div><div class="gk"><b>Giro propio</b><span class="gf">««Esto que acaba de llegar a Cuenca trata algo de lo que nadie habla.»»</span><span class="gp">Pone la novedad primero. Sirve para la versión corta de historias y para el anuncio de retargeting.</span><span class="gn">Flojo en frío, fuerte con quien ya vio el video completo.</span></div></div>
+    <div class="ficha">
+      <span><b>Estructura F100K</b>Estructura 6 · El Problema Invisible</span>
+      <span><b>Pilar</b>Problema</span>
+      <span><b>Gatillos</b>Vergüenza nombrada · Novedad · Autoridad por tecnología · Especificidad cotidiana</span>
+      <span><b>Llamado a la acción</b>Mensaje directo · nunca comentario público</span>
+      <span><b>A dónde alimenta</b>Alimenta la destacada «Tecnología» y la de «Servicios»</span>
+      <span><b>Escala Viral</b>idea 9 · gancho 9 · estructura 8</span>
+      <span class="ancho"><b>Palanca neurológica</b>Alivio por identificación — la paciente reconoce su conducta exacta antes de que se mencione un diagnóstico</span>
+    </div>
+    <div class="nota"><b>Nota de producción</b> Grabar el día que se instale el equipo, con luz de tarde. No mostrar pacientes reales: usar al propio equipo. Verificar con Chris la cifra de «1 de cada 3» y el tiempo exacto de la sesión antes de grabar — si no se confirma, se quita la cifra y se dice «le pasa a muchísimas mujeres».</div>
+  </div>
+</article><article class="pieza" id="v2">
+  <div class="fono">
+    <div class="fbg"></div>
+    <div class="fid">Video 2</div>
+    <div class="fhook">LLEVAS TRES MESES DE MASAJES Y EL CUELLO SIGUE IGUAL</div>
+    <div class="fbar"><i></i></div>
+    <div class="fft"><span>0:00 / 0:42</span><img src="assets/recovery-logo.svg" alt=""></div>
+  </div>
+  <div class="pbody">
+    <span class="fechita">Miércoles 9 de diciembre · Semana 2</span>
+    <h4>Video 2 · Tu dolor de cuello no nace en el cuello</h4>
+    <div class="tags"><span class="tag">Reel explicativo con demostración sobre el cuerpo</span><span class="tag">42 s</span>
+      <span class="tag c">Saturada de soluciones que no funcionan → palanca: dirección</span><span class="tag">Valor puro</span></div>
+    <div class="caja idea"><b>La idea</b><p>Explicar, señalando sobre el cuerpo de una persona real, por qué el dolor de cuello persistente casi nunca se origina en el cuello: viene de la mandíbula, del hombro o de cómo respira. Tres causas, treinta segundos, ninguna receta casera.</p></div>
+    <div class="caja por"><b>Por qué esta pieza y no otra</b><p>El taller de cuello fue la pieza con mejor tasa de comentarios de todo 2026 —14,4 por cada mil de alcance—. El tema ya está validado por la audiencia de Recovery; lo que cambia aquí es que en vez de anunciar un taller se entrega el conocimiento, que es lo que hace que la gente guarde y escriba. Es también el contenido que mejor responde a la creencia de Mónica de que «con unos ejercicios de internet se arregla».</p></div>
+    <div class="dos">
+      <div class="caja"><b>Quién aparece</b><p>Las dos fisioterapeutas: una explica, la otra es el cuerpo sobre el que se señala. Nadie habla de precios.</p></div>
+      <div class="caja"><b>Música y sonido</b><p>Sin música bajo la voz en las tres causas. Solo una base suave en la entrada y en el cierre, para que el dato se escuche limpio.</p></div>
+    </div>
+    <div class="subt">Guion completo, escena por escena</div>
+    <div class="escenas"><div class="escena"><div class="eh"><span>Escena 1</span>0 – 4 s</div><dl><dt>Qué se ve</dt><dd>Plano medio. La fisioterapeuta con la mano en la nuca de una compañera sentada de espaldas.</dd><dt>Qué se dice</dt><dd class="say">Llevas tres meses haciéndote masajes en el cuello y el cuello sigue igual. El masaje no está fallando.</dd><dt>Texto en pantalla</dt><dd class="ot">EL MASAJE NO ESTÁ FALLANDO</dd></dl></div><div class="escena"><div class="eh"><span>Escena 2</span>4 – 10 s</div><dl><dt>Qué se ve</dt><dd>Corte a primer plano de la mano señalando.</dd><dt>Qué se dice</dt><dd class="say">Está fallando el lugar. Porque un dolor de cuello que no se va casi nunca nace en el cuello.</dd><dt>Texto en pantalla</dt><dd class="ot">CASI NUNCA NACE AHÍ</dd></dl></div><div class="escena"><div class="eh"><span>Escena 3</span>10 – 19 s</div><dl><dt>Qué se ve</dt><dd>Señala la mandíbula de la compañera.</dd><dt>Qué se dice</dt><dd class="say">Primera causa: la mandíbula. Si aprietas los dientes al dormir, esa tensión sube y se queda acá.</dd><dt>Texto en pantalla</dt><dd class="ot">1 · LA MANDÍBULA</dd></dl></div><div class="escena"><div class="eh"><span>Escena 4</span>19 – 27 s</div><dl><dt>Qué se ve</dt><dd>Señala el hombro y el omóplato.</dd><dt>Qué se dice</dt><dd class="say">Segunda: el hombro. Si no se mueve bien, el cuello hace el trabajo de los dos. Y se cansa.</dd><dt>Texto en pantalla</dt><dd class="ot">2 · EL HOMBRO</dd></dl></div><div class="escena"><div class="eh"><span>Escena 5</span>27 – 35 s</div><dl><dt>Qué se ve</dt><dd>Mano en las costillas, la compañera respira.</dd><dt>Qué se dice</dt><dd class="say">Y tercera: cómo respiras. Si respiras con el pecho y no con el diafragma, usas músculos del cuello para algo que hacen las costillas. Veinte mil veces al día.</dd><dt>Texto en pantalla</dt><dd class="ot">3 · LA RESPIRACIÓN</dd></dl></div><div class="escena"><div class="eh"><span>Escena 6</span>35 – 42 s</div><dl><dt>Qué se ve</dt><dd>Vuelta a cámara.</dd><dt>Qué se dice</dt><dd class="say">Por eso una valoración mira las tres. Si quieres la guía de cuello con los ejercicios, comenta GUÍA y te la mandamos.</dd><dt>Texto en pantalla</dt><dd class="ot">COMENTA: GUÍA</dd></dl></div></div>
+    <details class="texto"><summary>Texto corrido para leer en cámara</summary><p>Llevas tres meses haciéndote masajes en el cuello y el cuello sigue igual. El masaje no está fallando. Está fallando el lugar. Porque un dolor de cuello que no se va casi nunca nace en el cuello. Primera causa: la mandíbula. Si aprietas los dientes al dormir, esa tensión sube y se queda acá. Segunda: el hombro. Si no se mueve bien, el cuello hace el trabajo de los dos. Y se cansa. Y tercera: cómo respiras. Si respiras con el pecho y no con el diafragma, usas músculos del cuello para algo que hacen las costillas. Veinte mil veces al día. Por eso una valoración mira las tres. Si quieres la guía de cuello con los ejercicios, comenta GUÍA y te la mandamos.</p></details>
+    <div class="caja post"><b>Texto del post</b><p>Si te duele el cuello hace meses y los masajes te alivian dos días, no es que el masaje sea malo. Es que el origen está en otro lado.</p><p>Las tres causas que más vemos en consulta:</p><p>1. La mandíbula — apretar los dientes al dormir sube la tensión</p><p>2. El hombro — si no se mueve bien, el cuello trabaja por los dos</p><p>3. La respiración — respirar con el pecho usa músculos del cuello 20.000 veces al día</p><p>Comenta GUÍA y te enviamos la guía de cuello con los ejercicios y los tiempos. 🧡</p></div>
+    <div class="subt">Tres ganchos para probar · patrón viral, híbrido y giro propio</div>
+    <div class="ganchos"><div class="gk"><b>Patrón viral probado</b><span class="gf">««Tres meses de masajes y el cuello sigue igual.»»</span><span class="gp">Problema concreto con una línea de tiempo. Replica el molde del reel de estiramientos (9,7 comentarios por mil).</span><span class="gn">El más seguro de los tres.</span></div><div class="gk"><b>Híbrido</b><span class="gf">««Te estás masajeando el lugar equivocado.»»</span><span class="gp">Acusación directa en cinco palabras. Alta retención, algo de riesgo de sonar prepotente — lo compensa la explicación inmediata.</span><span class="gn">Buena opción para TikTok.</span></div><div class="gk"><b>Giro propio</b><span class="gf">««Tu cuello está haciendo el trabajo de tu hombro y de tu mandíbula.»»</span><span class="gp">Imagen mental rara que obliga a quedarse a entender. Es el gancho con más personalidad de Recovery.</span><span class="gn">Probar como variante A/B en pauta de enero.</span></div></div>
+    <div class="ficha">
+      <span><b>Estructura F100K</b>Estructura 23 · El Efecto Mariposa</span>
+      <span><b>Pilar</b>Problema</span>
+      <span><b>Gatillos</b>Vacío de información · Especificidad · Autoridad demostrada · Contraintuitivo</span>
+      <span><b>Llamado a la acción</b>Comentario público · palabra GUÍA</span>
+      <span><b>A dónde alimenta</b>Entrega la guía interactiva de cuello · alimenta la destacada «Guías»</span>
+      <span><b>Escala Viral</b>idea 8 · gancho 9 · estructura 9</span>
+      <span class="ancho"><b>Palanca neurológica</b>Curiosidad por desplazamiento — el problema estaba donde no miraba</span>
+    </div>
+    <div class="nota"><b>Nota de producción</b> Necesitamos la guía interactiva de cuello lista antes del 9. Si no alcanza, se cambia el CTA a mensaje directo y se entrega la del tendón mientras tanto.</div>
+  </div>
+</article><article class="pieza" id="v3">
+  <div class="fono">
+    <div class="fbg"></div>
+    <div class="fid">Video 3</div>
+    <div class="fhook">ESTE EJERCICIO QUE TIENE 2 MILLONES DE VISTAS TE PUEDE EMPEORAR</div>
+    <div class="fbar"><i></i></div>
+    <div class="fft"><span>0:00 / 0:38</span><img src="assets/recovery-logo.svg" alt=""></div>
+  </div>
+  <div class="pbody">
+    <span class="fechita">Miércoles 16 de diciembre · Semana 3</span>
+    <h4>Video 3 · Lo que ves en internet no reemplaza una valoración</h4>
+    <div class="tags"><span class="tag">Reacción en pantalla dividida</span><span class="tag">38 s</span>
+      <span class="tag c">Escéptica y autodidacta → palanca: certeza con prueba</span><span class="tag">Viral con remate de autoridad</span></div>
+    <div class="caja idea"><b>La idea</b><p>Reaccionar a dos o tres ejercicios virales reales de internet que la gente copia para el dolor de espalda o cuello: cuál sirve, cuál no hace nada y cuál puede empeorar según el caso. Sin ridiculizar a nadie: se tapa la cara y el usuario del video original.</p></div>
+    <div class="caja por"><b>Por qué esta pieza y no otra</b><p>Es la reversión del formato que en octubre hizo 12,7 comentarios por mil, el segundo mejor del año. Ataca de frente la creencia del mapa de empatía: «con unos videos de TikTok o unos ejercicios caseros se soluciona». Y es contenido atemporal, así que sirve de creatividad de pauta en enero sin volver a grabar.</p></div>
+    <div class="dos">
+      <div class="caja"><b>Quién aparece</b><p>Una fisioterapeuta. Los videos de referencia se eligen de cuentas grandes y se difumina la cara y el arroba de quien aparece.</p></div>
+      <div class="caja"><b>Música y sonido</b><p>El audio del video viral entra dos segundos y se baja. El resto, voz limpia.</p></div>
+    </div>
+    <div class="subt">Guion completo, escena por escena</div>
+    <div class="escenas"><div class="escena"><div class="eh"><span>Escena 1</span>0 – 5 s</div><dl><dt>Qué se ve</dt><dd>Pantalla dividida: arriba el video viral silenciado, abajo la fisioterapeuta mirándolo.</dd><dt>Qué se dice</dt><dd class="say">Este ejercicio tiene dos millones de vistas y a una de cada tres personas que lo hace le va a doler más.</dd><dt>Texto en pantalla</dt><dd class="ot">2 MILLONES DE VISTAS</dd></dl></div><div class="escena"><div class="eh"><span>Escena 2</span>5 – 14 s</div><dl><dt>Qué se ve</dt><dd>Pantalla completa de ella explicando, con el video chiquito en esquina.</dd><dt>Qué se dice</dt><dd class="say">No porque el ejercicio esté mal. Está bien hecho. Pero está grabado para una persona que no eres tú, con un problema que no sabemos si es el tuyo.</dd><dt>Texto en pantalla</dt><dd class="ot">NO ESTÁ MAL · NO ES PARA TI</dd></dl></div><div class="escena"><div class="eh"><span>Escena 3</span>14 – 24 s</div><dl><dt>Qué se ve</dt><dd>Segundo video viral.</dd><dt>Qué se dice</dt><dd class="say">Este otro sí sirve, y es gratis. Pero si tienes una hernia, este movimiento es justo el que no deberías hacer.</dd><dt>Texto en pantalla</dt><dd class="ot">DEPENDE DEL CASO</dd></dl></div><div class="escena"><div class="eh"><span>Escena 4</span>24 – 32 s</div><dl><dt>Qué se ve</dt><dd>Ella a cámara, sin división.</dd><dt>Qué se dice</dt><dd class="say">El problema no es internet. El problema es hacer un ejercicio sin saber qué tienes. Eso no es ahorrar: es probar.</dd><dt>Texto en pantalla</dt><dd class="ot">PROBAR NO ES AHORRAR</dd></dl></div><div class="escena"><div class="eh"><span>Escena 5</span>32 – 38 s</div><dl><dt>Qué se ve</dt><dd>Cierre.</dd><dt>Qué se dice</dt><dd class="say">Una valoración te dice cuál de todos estos es el tuyo. Comenta GUÍA si quieres las rutinas que sí damos nosotros.</dd><dt>Texto en pantalla</dt><dd class="ot">COMENTA: GUÍA</dd></dl></div></div>
+    <details class="texto"><summary>Texto corrido para leer en cámara</summary><p>Este ejercicio tiene dos millones de vistas y a una de cada tres personas que lo hace le va a doler más. No porque el ejercicio esté mal. Está bien hecho. Pero está grabado para una persona que no eres tú, con un problema que no sabemos si es el tuyo. Este otro sí sirve, y es gratis. Pero si tienes una hernia, este movimiento es justo el que no deberías hacer. El problema no es internet. El problema es hacer un ejercicio sin saber qué tienes. Eso no es ahorrar: es probar. Una valoración te dice cuál de todos estos es el tuyo. Comenta GUÍA si quieres las rutinas que sí damos nosotros.</p></details>
+    <div class="caja post"><b>Texto del post</b><p>No tenemos nada contra los ejercicios de internet. Varios son buenos.</p><p>El problema es otro: están grabados para un cuerpo que no es el tuyo, con un diagnóstico que no sabemos si es el tuyo. El mismo movimiento que a una persona la alivia, a otra con una hernia la empeora.</p><p>Hacer ejercicios sin saber qué tienes no es ahorrar. Es probar.</p><p>Comenta GUÍA y te mandamos las rutinas nuestras, con los tiempos y las series. 🧡</p></div>
+    <div class="subt">Tres ganchos para probar · patrón viral, híbrido y giro propio</div>
+    <div class="ganchos"><div class="gk"><b>Patrón viral probado</b><span class="gf">««Este ejercicio tiene 2 millones de vistas y te puede empeorar.»»</span><span class="gp">Cifra + amenaza concreta. Es el molde exacto del reel de octubre que rindió 12,7.</span><span class="gn">El de mayor alcance esperado.</span></div><div class="gk"><b>Híbrido</b><span class="gf">««Le hiciste caso a un video y llevas una semana peor.»»</span><span class="gp">Segunda persona y una consecuencia que mucha gente vivió. Menos alcance, más comentarios.</span><span class="gn">Buen candidato para el A/B.</span></div><div class="gk"><b>Giro propio</b><span class="gf">««No está mal el ejercicio. Está mal que sea para ti.»»</span><span class="gp">Desarma la expectativa de pelea con internet y suena justo, no arrogante.</span><span class="gn">El más alineado con el tono de Recovery.</span></div></div>
+    <div class="ficha">
+      <span><b>Estructura F100K</b>Estructura 3 · Reacción a Video o Comentario</span>
+      <span><b>Pilar</b>Creencia</span>
+      <span><b>Gatillos</b>Polémica medida · Prueba social ajena · Autoridad · Miedo concreto</span>
+      <span><b>Llamado a la acción</b>Comentario público · palabra GUÍA</span>
+      <span><b>A dónde alimenta</b>Creatividad reutilizable para la pauta de enero</span>
+      <span><b>Escala Viral</b>idea 9 · gancho 9 · estructura 8</span>
+      <span class="ancho"><b>Palanca neurológica</b>Disonancia — valida lo que la persona hace y acto seguido le muestra el agujero</span>
+    </div>
+    <div class="nota"><b>Nota de producción</b> Elegir los videos de referencia con Chris para no señalar nada que sea técnicamente correcto. Nunca nombrar al autor ni dejar visible su arroba.</div>
+  </div>
+</article><article class="pieza" id="v4">
+  <div class="fono">
+    <div class="fbg"></div>
+    <div class="fid">Video 4</div>
+    <div class="fhook">ESTE AÑO 11 PERSONAS VOLVIERON A CORRER</div>
+    <div class="fbar"><i></i></div>
+    <div class="fft"><span>0:00 / 0:45</span><img src="assets/recovery-logo.svg" alt=""></div>
+  </div>
+  <div class="pbody">
+    <span class="fechita">Lunes 28 de diciembre · Semana 4</span>
+    <h4>Video 4 · Nuestro año en movimiento</h4>
+    <div class="tags"><span class="tag">Recuento con voz en off</span><span class="tag">45 s</span>
+      <span class="tag c">Toda la audiencia → palanca: pertenencia</span><span class="tag">Conexión con puerta abierta a febrero</span></div>
+    <div class="caja idea"><b>La idea</b><p>No es un saludo de fin de año. Es el cierre de un año contado en movimientos recuperados: alguien que volvió a cargar a su nieto, alguien que volvió a entrenar, alguien que dejó de dormir con dolor. Termina abriendo febrero, que es el mes del aniversario de los 11 años.</p></div>
+    <div class="caja por"><b>Por qué esta pieza y no otra</b><p>El contenido humano rinde en esta cuenta sin vender nada: la publicación de la vacante de octubre hizo 1.925 vistas sin ninguna oferta. Y estratégicamente esta pieza no es un cierre, es una bisagra: planta la semilla del aniversario para que enero tenga de qué agarrarse.</p></div>
+    <div class="dos">
+      <div class="caja"><b>Quién aparece</b><p>Las dos fisioterapeutas y, si dan permiso por escrito, dos pacientes reales de espaldas o en plano de manos. Si no hay permiso, solo el equipo.</p></div>
+      <div class="caja"><b>Música y sonido</b><p>Instrumental cálida, sin letra. Que baje en la última frase para que «nos vemos en enero» se escuche sola.</p></div>
+    </div>
+    <div class="subt">Guion completo, escena por escena</div>
+    <div class="escenas"><div class="escena"><div class="eh"><span>Escena 1</span>0 – 6 s</div><dl><dt>Qué se ve</dt><dd>Montaje rápido de manos, pies, camillas, detalles del consultorio. Sin caras todavía.</dd><dt>Qué se dice</dt><dd class="say">Este año no contamos pacientes. Contamos movimientos que volvieron.</dd><dt>Texto en pantalla</dt><dd class="ot">MOVIMIENTOS QUE VOLVIERON</dd></dl></div><div class="escena"><div class="eh"><span>Escena 2</span>6 – 18 s</div><dl><dt>Qué se ve</dt><dd>Tres o cuatro clips cortos de ejercicios reales en el consultorio, con rótulo sobre cada uno.</dd><dt>Qué se dice</dt><dd class="say">Volver a subir las gradas sin pensarlo. Volver a cargar a un nieto. Volver a entrenar. Volver a dormir de un tirón.</dd><dt>Texto en pantalla</dt><dd class="ot">VOLVER A…</dd></dl></div><div class="escena"><div class="eh"><span>Escena 3</span>18 – 30 s</div><dl><dt>Qué se ve</dt><dd>Equipo completo con los uniformes nuevos, en el espacio.</dd><dt>Qué se dice</dt><dd class="say">Somos dos fisioterapeutas y un espacio en Cuenca que lleva once años haciendo esto.</dd><dt>Texto en pantalla</dt><dd class="ot">11 AÑOS</dd></dl></div><div class="escena"><div class="eh"><span>Escena 4</span>30 – 38 s</div><dl><dt>Qué se ve</dt><dd>Plano del equipo nuevo de suelo pélvico y del resto de la tecnología.</dd><dt>Qué se dice</dt><dd class="say">Este año sumamos tecnología que antes había que ir a buscar a otra ciudad.</dd></dl></div><div class="escena"><div class="eh"><span>Escena 5</span>38 – 45 s</div><dl><dt>Qué se ve</dt><dd>A cámara, las dos.</dd><dt>Qué se dice</dt><dd class="say">En febrero cumplimos once años. Y vamos a celebrarlo contigo. Nos vemos en enero.</dd><dt>Texto en pantalla</dt><dd class="ot">FEBRERO · 11 AÑOS</dd></dl></div></div>
+    <details class="texto"><summary>Texto corrido para leer en cámara</summary><p>Este año no contamos pacientes. Contamos movimientos que volvieron. Volver a subir las gradas sin pensarlo. Volver a cargar a un nieto. Volver a entrenar. Volver a dormir de un tirón. Somos dos fisioterapeutas y un espacio en Cuenca que lleva once años haciendo esto. Este año sumamos tecnología que antes había que ir a buscar a otra ciudad. En febrero cumplimos once años. Y vamos a celebrarlo contigo. Nos vemos en enero.</p></details>
+    <div class="caja post"><b>Texto del post</b><p>Once años haciendo que la gente vuelva a moverse.</p><p>Este año no queremos contarte cuántos pacientes atendimos. Queremos contarte qué recuperaron: subir gradas sin pensarlo, cargar a un nieto, volver a entrenar, dormir de un tirón.</p><p>Gracias por el 2026. En febrero cumplimos 11 años y lo vamos a celebrar contigo.</p><p>Nos vemos en enero. 🧡</p></div>
+    <div class="subt">Tres ganchos para probar · patrón viral, híbrido y giro propio</div>
+    <div class="ganchos"><div class="gk"><b>Patrón viral probado</b><span class="gf">««Este año 11 personas volvieron a correr.»»</span><span class="gp">Cifra concreta en vez de agradecimiento genérico. Frena el scroll porque promete historias.</span><span class="gn">Verificar la cifra con Chris antes de usarla.</span></div><div class="gk"><b>Híbrido</b><span class="gf">««No contamos pacientes. Contamos movimientos que volvieron.»»</span><span class="gp">Reencuadre que define la marca en una frase. Baja en alcance, alta en guardados y compartidos.</span><span class="gn">El preferido si se busca marca por encima de alcance.</span></div><div class="gk"><b>Giro propio</b><span class="gf">««En febrero cumplimos once años y empezamos así.»»</span><span class="gp">Abre con el futuro, no con el balance. Convierte el cierre en expectativa.</span><span class="gn">Úsalo si el Sport Fest de febrero se confirma antes del 28.</span></div></div>
+    <div class="ficha">
+      <span><b>Estructura F100K</b>Estructura 35 · Manifiesto de Serie</span>
+      <span><b>Pilar</b>Resultado</span>
+      <span><b>Gatillos</b>Pertenencia · Prueba social · Cuenta regresiva · Cierre de ciclo</span>
+      <span><b>Llamado a la acción</b>Sin CTA de conversión · solo «nos vemos en enero»</span>
+      <span><b>A dónde alimenta</b>Abre la narrativa del aniversario de febrero</span>
+      <span><b>Escala Viral</b>idea 7 · gancho 8 · estructura 8</span>
+      <span class="ancho"><b>Palanca neurológica</b>Cierre con deuda abierta — la última frase deja una cita pendiente</span>
+    </div>
+    <div class="nota"><b>Nota de producción</b> Publicar entre el 27 y el 30, nunca el 24 ni el 31: esos dos días la cuenta compite con todos los saludos del Ecuador. Los permisos de imagen de pacientes se piden por escrito con dos semanas de anticipación.</div>
+  </div>
+</article>
+</section>
+
+<section>
+  <div class="sh"><hr class="gr"><h2>Los tres carruseles</h2>
+  <p>Cada lámina con su texto final, en el orden en que se desliza. Los formatos salen del recetario de 37 formatos de carrusel de FÓRMULA 100K.</p></div>
+  <article class="pieza caro" id="c1">
+  <div class="pbody full">
+    <span class="fechita">Viernes 4 de diciembre · Semana 1</span>
+    <h4>Carrusel 1 · Lo que nadie te dice de la incontinencia</h4>
+    <div class="tags"><span class="tag pri">Prioridad del mes</span><span class="tag">8 láminas</span><span class="tag">G04 · Lo que nadie te dice de X (mito / realidad)</span>
+      <span class="tag">Objetivo: Guardado</span><span class="tag c">Insegura · siente vergüenza → palanca: confianza</span></div>
+    <div class="caja idea"><b>La idea</b><p>Siete creencias sobre las pérdidas de orina, cada una con su realidad al lado. No hay ni un chiste, ni un emoji de risa, ni una sola palabra que suene a burla. La última lámina no pide comentario: ofrece una conversación privada.</p></div>
+    <div class="caja por"><b>Por qué esta pieza y no otra</b><p>Los datos de la propia cuenta son tajantes: las dos publicaciones de suelo pélvico de 2026 obtuvieron 0 y 1 comentario. No fue por el tema — fue por el CTA. Pedirle a una mujer que escriba «ME PASA» debajo de una publicación pública, cuando el propio mapa de empatía dice que siente vergüenza, es pedirle que se exponga delante de sus conocidos. Este carrusel está diseñado para guardarse en silencio y abrir un mensaje directo, que son las dos acciones que esa persona sí está dispuesta a hacer.</p></div>
+    <div class="subt">Las láminas con su texto final · desliza →</div>
+    <div class="tira" tabindex="0"><div class="lam l0"><span class="lk">Lámina 1 de 8</span><div class="lt">LO QUE NADIE TE DICE DE<br>LAS PÉRDIDAS DE ORINA<br><br>7 cosas que probablemente<br>creíste toda tu vida</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l1"><span class="lk">Lámina 2 de 8</span><div class="lt">MITO<br>«Es normal después de tener hijos»<br><br>REALIDAD<br>Es frecuente. No es normal.<br>Frecuente quiere decir que le pasa<br>a muchas. Normal querría decir<br>que está bien que siga pasando.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l2"><span class="lk">Lámina 3 de 8</span><div class="lt">MITO<br>«Se arregla sola con el tiempo»<br><br>REALIDAD<br>Sin tratamiento tiende a ir<br>a más, no a menos. El músculo<br>que no se trabaja no vuelve solo.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l0"><span class="lk">Lámina 4 de 8</span><div class="lt">MITO<br>«Hacer Kegels es suficiente»<br><br>REALIDAD<br>Entre el 30 % y el 50 % de las<br>mujeres los hace mal sin saberlo,<br>y mal hechos pueden empeorarlo.<br>Primero hay que valorar.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l1"><span class="lk">Lámina 5 de 8</span><div class="lt">MITO<br>«Solo le pasa a las mayores»<br><br>REALIDAD<br>Las deportistas son uno de los<br>grupos con más casos. Saltar,<br>correr y levantar peso cargan<br>el suelo pélvico igual que un parto.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l2"><span class="lk">Lámina 6 de 8</span><div class="lt">MITO<br>«Es solo que se me escapa un poquito»<br><br>REALIDAD<br>También es dolor al tener<br>relaciones, pesadez al final del día<br>y dejar de hacer cosas que antes<br>hacías. Todo eso es el mismo tema.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l0"><span class="lk">Lámina 7 de 8</span><div class="lt">MITO<br>«El tratamiento es incómodo»<br><br>REALIDAD<br>Con la tecnología que llegó<br>este mes a Recovery te sientas,<br>vestida, y la sesión hace<br>el trabajo. No duele.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l1"><span class="lk">Lámina 8 de 8</span><div class="lt">Si leíste hasta aquí,<br>probablemente te pasa.<br><br>Guárdalo. Y cuando quieras,<br>escríbenos por mensaje directo.<br><br>No tienes que escribirlo<br>en los comentarios. 🧡</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div></div>
+    <div class="caja"><b>Soporte visual</b><p>S20 doble paleta · mitad oscura para el mito, mitad clara para la realidad</p></div>
+    <div class="caja post"><b>Texto del post</b><p>Siete cosas que casi todas las mujeres creen sobre las pérdidas de orina, y lo que de verdad pasa.</p><p>No es normal. No se va sola. No le pasa solo a las mayores. Y no, no es «solo un poquito».</p><p>Guarda este post para cuando quieras volver a leerlo. Y si te pasa, escríbenos por mensaje directo: lo conversamos en privado.</p><p>Este mes llegó a Recovery tecnología específica para tratarlo. 🧡</p></div>
+    <div class="ficha">
+      <span><b>Formato F100K</b>G04 · Lo que nadie te dice de X (mito / realidad)</span>
+      <span><b>Llamado a la acción</b>Guardar + mensaje directo · sin palabra clave pública</span>
+    </div>
+    <div class="nota"><b>Nota de producción</b> Chris tiene que validar los porcentajes antes de publicar. Si alguno no se puede sostener con fuente, se reemplaza por una formulación cualitativa («muchísimas mujeres los hacen mal sin saberlo»). Nunca publicar una cifra clínica sin respaldo.</div>
+  </div>
+</article><article class="pieza caro" id="c2">
+  <div class="pbody full">
+    <span class="fechita">Sábado 12 de diciembre · Semana 2</span>
+    <h4>Carrusel 2 · Diciembre no te va a dar tiempo</h4>
+    <div class="tags"><span class="tag">8 láminas</span><span class="tag">G01 · Checklist guardable</span>
+      <span class="tag">Objetivo: Guardado</span><span class="tag c">Sin tiempo → palanca: tiempo</span></div>
+    <div class="caja idea"><b>La idea</b><p>Una rutina de diez minutos para el mes más ocupado del año, en formato de casillas que se pueden ir marcando. Cada ítem dice cuánto dura y para qué sirve. Nada de «sácate media hora»: el carrusel asume que no la tiene.</p></div>
+    <div class="caja por"><b>Por qué esta pieza y no otra</b><p>«No tengo tiempo» es la creencia número uno del mapa de empatía de Mónica, y el reel de «¿crees que no tienes 40 minutos?» rindió 11,6 comentarios por mil. En diciembre esa objeción está en su punto más alto del año: compras, cierre de trabajo, familia. Es el único mes en que este contenido se siente escrito para hoy y no para cualquier día.</p></div>
+    <div class="subt">Las láminas con su texto final · desliza →</div>
+    <div class="tira" tabindex="0"><div class="lam l0"><span class="lk">Lámina 1 de 8</span><div class="lt">DICIEMBRE NO TE VA<br>A DAR TIEMPO<br><br>Así que tomamos 10 minutos<br>y los repartimos</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l1"><span class="lk">Lámina 2 de 8</span><div class="lt">Esta no es una rutina<br>de gimnasio.<br><br>Es lo mínimo para que tu<br>espalda llegue entera al 31.<br><br>Se hace en pijama.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l2"><span class="lk">Lámina 3 de 8</span><div class="lt">☐  2 min · Al despertar<br>Gato-camello en la cama<br><br>Despierta la columna antes<br>de que te levantes de golpe.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l0"><span class="lk">Lámina 4 de 8</span><div class="lt">☐  2 min · Antes de salir<br>Apertura de pecho en el marco<br>de la puerta<br><br>Compensa las horas que vas<br>a pasar encorvada hoy.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l1"><span class="lk">Lámina 5 de 8</span><div class="lt">☐  3 min · A media tarde<br>Movilidad de cuello en 4 puntos<br><br>El momento en que de verdad<br>se te acumula. Sirve hasta<br>en la fila del banco.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l2"><span class="lk">Lámina 6 de 8</span><div class="lt">☐  3 min · Antes de dormir<br>Respiración 4-6 tumbada<br><br>Baja el tono del cuello<br>y de la mandíbula. Es lo que<br>hace que no amanezcas peor.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l0"><span class="lk">Lámina 7 de 8</span><div class="lt">10 minutos.<br>No 40. No una hora.<br><br>Si haces solo uno,<br>que sea el de la tarde.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l1"><span class="lk">Lámina 8 de 8</span><div class="lt">¿Quieres la versión con<br>videos y temporizador?<br><br>Comenta GUÍA<br>y te la enviamos.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div></div>
+    <div class="caja"><b>Soporte visual</b><p>S21 casillas · fondo oscuro, casillas en degradado</p></div>
+    <div class="caja post"><b>Texto del post</b><p>Diciembre no te va a dar tiempo. Lo sabemos.</p><p>Así que en vez de pedirte media hora, armamos una rutina de 10 minutos repartidos en el día: 2 al despertar, 2 antes de salir, 3 a media tarde y 3 antes de dormir.</p><p>Se hace en pijama y sirve para que tu espalda llegue entera al 31.</p><p>Guárdalo. Y si quieres la versión con videos y temporizador, comenta GUÍA. 🧡</p></div>
+    <div class="ficha">
+      <span><b>Formato F100K</b>G01 · Checklist guardable</span>
+      <span><b>Llamado a la acción</b>Comentario público · palabra GUÍA</span>
+    </div>
+    <div class="nota"><b>Nota de producción</b> Es el carrusel que mejor alimenta la guía interactiva: cada casilla puede ser un video corto dentro de la micropágina. Si se produce la guía, esta pieza y el video del 9 apuntan al mismo lugar.</div>
+  </div>
+</article><article class="pieza caro" id="c3">
+  <div class="pbody full">
+    <span class="fechita">Sábado 19 de diciembre · Semana 3</span>
+    <h4>Carrusel 3 · Regala movimiento</h4>
+    <div class="tags"><span class="tag">7 láminas</span><span class="tag">G15 · Preguntas frecuentes en chat</span>
+      <span class="tag">Objetivo: Venta</span><span class="tag c">Indecisa → palanca: que decidan por ella</span></div>
+    <div class="caja idea"><b>La idea</b><p>El bono de regalo contado como la conversación que de verdad ocurre en el mensaje directo: «¿hasta cuándo vale?», «¿y si no sabe qué tiene?», «¿se puede para mi mamá?». Cada lámina es una pregunta con su respuesta, sin letra chica.</p></div>
+    <div class="caja por"><b>Por qué esta pieza y no otra</b><p>En diciembre la gente no está comprando terapia para sí misma: está buscando qué regalar. Un bono resuelve la objeción de precio sin descontar la terapia, que es lo que protege la tarifa de enero. Y el formato de chat funciona porque responde las objeciones en el mismo lugar donde se hacen, que además es el canal que queremos activar para poder medir.</p></div>
+    <div class="subt">Las láminas con su texto final · desliza →</div>
+    <div class="tira" tabindex="0"><div class="lam l0"><span class="lk">Lámina 1 de 7</span><div class="lt">EL REGALO QUE NADIE<br>SE COMPRA A SÍ MISMO<br><br>Bono de movimiento Recovery</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l1"><span class="lk">Lámina 2 de 7</span><div class="lt">«¿Qué incluye?»<br><br>Una valoración completa<br>+ [N] sesiones de fisioterapia.<br><br>La valoración es la parte<br>que la gente nunca se paga sola.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l2"><span class="lk">Lámina 3 de 7</span><div class="lt">«¿Hasta cuándo vale?»<br><br>Se puede usar hasta<br>el 31 de marzo.<br><br>Sin apuro de enero.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l0"><span class="lk">Lámina 4 de 7</span><div class="lt">«¿Y si no sé qué tiene?»<br><br>Mejor. Para eso es<br>la valoración.<br><br>Tú regalas el diagnóstico,<br>no un tratamiento a ciegas.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l1"><span class="lk">Lámina 5 de 7</span><div class="lt">«¿Sirve para mi mamá?»<br><br>Sirve para tu mamá, tu pareja,<br>tu hermana que carga niños<br>todo el día y tu amigo que<br>volvió a correr este año.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l2"><span class="lk">Lámina 6 de 7</span><div class="lt">«¿Cómo lo entrego?»<br><br>Tarjeta física para entregar<br>en mano o versión digital<br>para mandar por WhatsApp<br>el mismo día.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div><div class="lam l0"><span class="lk">Lámina 7 de 7</span><div class="lt">Pídelo por mensaje directo<br>hasta el 23 de diciembre<br><br>Te lo mandamos listo<br>con el nombre de quien lo recibe.</div><img class="llg" src="assets/recovery-logo.svg" alt=""></div></div>
+    <div class="caja"><b>Soporte visual</b><p>S22 chat · burbujas de conversación real, sin capturas falsas de pacientes</p></div>
+    <div class="caja post"><b>Texto del post</b><p>El regalo que nadie se compra a sí mismo.</p><p>Una valoración completa más [N] sesiones, en tarjeta física o digital, para usar hasta el 31 de marzo.</p><p>Sirve para tu mamá, tu pareja, tu hermana que carga niños todo el día. Y si no sabes qué tiene, mejor: para eso es la valoración.</p><p>Pídelo por mensaje directo hasta el 23 de diciembre y te lo mandamos listo con el nombre de quien lo recibe. 🧡</p></div>
+    <div class="ficha">
+      <span><b>Formato F100K</b>G15 · Preguntas frecuentes en chat</span>
+      <span><b>Llamado a la acción</b>Mensaje directo · cierre el 23 de diciembre</span>
+    </div>
+    <div class="nota"><b>Nota de producción</b> Faltan dos definiciones de Recovery antes de producirlo: cuántas sesiones incluye el bono y a qué precio. Las historias de refuerzo van del 20 al 23, que es la ventana real de compra de último minuto.</div>
+  </div>
+</article>
+</section>
+
+<section>
+  <div class="sh"><hr class="gr"><h2>Los dos extras de temporada</h2>
+  <p>Artes gráficos, no piezas de contenido. Van fuera de los siete espacios del plan y no llevan guion ni objetivo de conversión: su trabajo es estar presentes los días en que toda la ciudad saluda.</p></div>
+  <div class="g2"><div class="caja"><span class="fechita">Jueves 24 de diciembre</span><h5>Feliz Navidad</h5><span class="tag">Arte gráfico · 1 pieza</span><p>Saludo visual, sin contenido clínico y sin oferta. El 24 y el 25 Recovery no vende: solo saluda. Una sola imagen, el isotipo en grande, la paleta de la marca y una línea corta. Nada de stock navideño genérico.</p><p class="lprop">Propuesta de texto: «Que estos días te encuentren moviéndote. Feliz Navidad de parte de todo el equipo de Recovery.»</p></div><div class="caja"><span class="fechita">Jueves 31 de diciembre</span><h5>Feliz Fin de Año</h5><span class="tag">Arte gráfico · 1 pieza</span><p>Cierre de año. Se publica el 31 en la mañana, no en la noche. Puede llevar el guiño a los 11 años de febrero si el video del 28 ya lo abrió, para que el mensaje no muera en el saludo.</p><p class="lprop">Propuesta de texto: «2027: que sea el año en que dejes de aguantarte el dolor. Nos vemos en enero.»</p></div></div>
+</section>
+
+<section>
+  <div class="sh"><hr class="gr"><h2>Cómo vamos a saber si funcionó</h2>
+  <p>Diciembre es el primer mes de la historia de la cuenta con inversión publicitaria. Sin un número de retorno, esa inversión no se puede defender en enero.</p></div>
+  <ol class="pasos">
+    <li><b>Dos puertas separadas y medibles.</b> La palabra <b>GUÍA</b> en comentarios para los temas sin pudor, y el mensaje directo para suelo pélvico y el bono. Son dos canales distintos a propósito: así sabemos qué tema entra por dónde.</li>
+    <li><b>Una pregunta en WhatsApp.</b> «¿Cómo nos encontró?», con opciones fijas, antes de agendar. Tres segundos y resuelve la atribución.</li>
+    <li><b>Una etiqueta en el Google Calendar.</b> El título del evento arranca con IG, FB, WEB o REC. El canal viaja pegado a la cita sin que nadie tenga que acordarse después.</li>
+    <li><b>La hoja de registro.</b> Google Sheets conectado al calendario, con su tablero. Lo entregamos armado y está incluido en el plan.</li>
+  </ol>
+  <div class="caja idea" style="margin-top:20px"><b>El número que queremos tener el 31</b>
+    <p>Cuántos contactos entraron, cuántos se volvieron cita, cuántos llegaron, cuánto costó cada uno y qué pieza los trajo. <b>Con eso, enero se decide con datos y no con intuición.</b></p></div>
+</section>
+
+<section>
+  <div class="sh"><hr class="gr"><h2>Qué necesitamos para producir</h2>
+  <p>Seis definiciones. Las tres primeras bloquean la grabación de la primera semana.</p></div>
+  <div class="g2">
+    <div class="caja"><b>Bloquea el video del 1 de diciembre</b>
+      <p><b>1 · La fecha exacta de instalación de la máquina</b> y media hora para grabarla el mismo día, con luz de tarde.</p>
+      <p><b>2 · La ficha técnica en lenguaje humano:</b> qué hace, cuántos minutos dura la sesión, cuántas sesiones se recomiendan y si la paciente permanece vestida.</p>
+      <p><b>3 · Validación clínica de las cifras</b> del video y del carrusel. Sin respaldo, se quitan y se reemplazan por formulaciones cualitativas.</p></div>
+    <div class="caja"><b>Bloquea el resto del mes</b>
+      <p><b>4 · El bono de regalo:</b> cuántas sesiones incluye, a qué precio y hasta cuándo se puede usar.</p>
+      <p><b>5 · Permisos de imagen por escrito</b> si se quiere incluir pacientes reales en el video de cierre. Se piden con dos semanas de anticipación.</p>
+      <p><b>6 · Quién llena la hoja de registro</b> y el visto bueno para hacer la pregunta en WhatsApp.</p></div>
+  </div>
+  <div class="nota" style="margin-top:18px"><b>Sobre este documento</b> Las piezas de diciembre son una primera propuesta, construida sobre los datos de los once meses anteriores. Las afinamos juntos en la próxima reunión: lo que está aquí es el punto de partida, no el cierre.</div>
+</section>
+
+<footer><div>Pro Motion Sport Marketing · Plan de contenido Recovery · diciembre 2026<br>
+Metodología FÓRMULA 100K · 35 estructuras de guion y 37 formatos de carrusel</div></footer>
+</div>
+</body>
+</html>
