@@ -38,6 +38,15 @@ def ref_html(k):
             f'<a href="{E(r["u"])}" target="_blank" rel="noopener">Ver la pieza ↗</a></div>')
 
 
+def venta_html(x):
+    w = x.get("venta")
+    if not w: return ""
+    return (f'<div class="vta"><b>Qué le pedimos a quien lo ve</b>'
+            f'<span class="vp">{E(w["pide"])}</span>'
+            f'<div class="vg"><span><i>Cómo</i>{E(w["como"])}</span>'
+            f'<span><i>Por qué así</i>{E(w["por"])}</span></div></div>')
+
+
 def video_html(v):
     esc = "".join(
         f'<div class="escena"><div class="eh"><span>Escena {i+1}</span>{E(e[0])}</div>'
@@ -70,6 +79,7 @@ def video_html(v):
       <span class="tag c">{E(v['perfil'])}</span><span class="tag">{E(v['prop'])}</span></div>
     <div class="caja idea"><b>La idea</b>{P(v['idea'])}</div>
     <div class="caja por"><b>Por qué esta pieza y no otra</b>{P(v['por'])}</div>
+    {venta_html(v)}
     {ref_html(v.get('ref'))}
     <div class="dos">
       <div class="caja"><b>Quién aparece</b>{P(v['quien'])}</div>
@@ -111,6 +121,7 @@ def carro_html(c):
       <span class="tag">Objetivo: {E(c['obj'])}</span><span class="tag c">{E(c['perfil'])}</span></div>
     <div class="caja idea"><b>La idea</b>{P(c['idea'])}</div>
     <div class="caja por"><b>Por qué esta pieza y no otra</b>{P(c['por'])}</div>
+    {venta_html(c)}
     {ref_html(c.get('ref'))}
     <div class="subt">Las láminas con su texto final · desliza →</div>
     <div class="tira" tabindex="0">{sl}</div>
@@ -136,6 +147,15 @@ hall = "".join(
     f'<div class="hz"><span class="hn">{E(h["n"])}</span><div><h5>{E(h["t"])}</h5>'
     f'<p>{E(h["d"])}</p><p class="cav"><b>Matiz:</b> {E(h["c"])}</p></div></div>'
     for h in HALLAZGOS
+)
+
+PIEZAS = [(f"Video {v['n']}", v["t"], v["venta"]["pide"]) for v in VIDEOS] + \
+         [(f"Carrusel {c['n']}", c["t"], c["venta"]["pide"]) for c in CARRUSELES]
+pedidos = "".join(
+    f'<div class="crow" style="grid-template-columns:150px 1fr"><span class="cd">{E(a)}</span>'
+    f'<span class="cn"><b style="color:var(--blanco)">{E(c)}</b><br>'
+    f'<span style="color:var(--txt3);font-size:13px">{E(b)}</span></span></div>'
+    for a, b, c in PIEZAS
 )
 
 extras = "".join(
@@ -319,6 +339,19 @@ section{padding:64px 0 10px}
 .lt{font-family:var(--display);font-stretch:84%;font-weight:600;font-size:13.2px;line-height:1.38;color:#fff;white-space:normal}
 .llg{position:absolute;bottom:12px;right:14px;width:24px;opacity:.65}
 
+/* pedido comercial */
+.vta{margin-top:14px;background:color-mix(in srgb,var(--rojo) 7%,var(--carbon));
+ border:1px solid color-mix(in srgb,var(--rojo) 28%,transparent);
+ border-left:3px solid var(--rojo);border-radius:4px;padding:15px 17px}
+.vta>b{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--rojo);
+ display:block;margin-bottom:8px;font-weight:600}
+.vta .vp{display:block;font-family:var(--display);font-stretch:84%;font-weight:840;font-size:19px;
+ line-height:1.2;color:var(--blanco);margin-bottom:12px}
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+.vg span{font-size:13.6px;color:var(--txt2);line-height:1.55}
+.vg i{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;
+ color:var(--txt3);font-style:normal;margin-bottom:3px}
+
 /* referencia real */
 .refc{margin-top:14px;background:var(--carbon2);border:1px solid var(--borde);border-left:3px solid var(--azul);
  border-radius:4px;padding:15px 17px}
@@ -400,7 +433,7 @@ HTML = f"""<!doctype html>
         <hr class="gr">
         <h1>Siete piezas<br>y un cambio de formato</h1>
         <p class="hsub">Llega la <b>máquina de suelo pélvico</b>, arranca la pauta y cambia la forma de los videos: <b>la mitad de largos</b>.</p>
-        <p class="hnota">Construido sobre 105 piezas reales del nicho. Cada idea enlaza la referencia en que se apoya, con sus números. Guion escena por escena, láminas y tres ganchos por pieza.</p>
+        <p class="hnota">Las siete piezas piden algo concreto: cinco piden agendar una valoración, una pide comprar el bono. Construido sobre 105 piezas reales del nicho, con guion escena por escena y la referencia de cada idea.</p>
       </div>
       <figure class="hfoto"><img src="assets/equipo-portada-45.webp" alt="Equipo de fisioterapeutas de Recovery"></figure>
     </div>
@@ -411,7 +444,7 @@ HTML = f"""<!doctype html>
   <div><span class="k">Piezas del plan</span><b>7</b><span class="nn">4 videos · 3 carruseles · más 2 artes</span></div>
   <div><span class="k">Referencias analizadas</span><b class="g">105</b><span class="nn">TikTok · 7 búsquedas · 6 meses</span></div>
   <div><span class="k">Duración media nueva</span><b>25 s</b><span class="nn">Hoy el promedio de Recovery es 44</span></div>
-  <div><span class="k">Territorio nuevo</span><b>Hombres</b><span class="nn">44,5 % de la audiencia · 0 piezas hasta hoy</span></div>
+  <div><span class="k">Piezas que piden cita</span><b class="g">5 de 7</b><span class="nn">Más el bono y la guía, que también pide cita</span></div>
 </div></div>
 
 <div class="wrap">
@@ -468,6 +501,26 @@ HTML = f"""<!doctype html>
   <div class="sh"><hr class="gr"><h2>Los dos extras de temporada</h2>
   <p>Artes gráficos, no piezas de contenido. Van fuera de los siete espacios del plan y no llevan guion ni objetivo de conversión: su trabajo es estar presentes los días en que toda la ciudad saluda.</p></div>
   <div class="g2">{extras}</div>
+</section>
+
+<section>
+  <div class="sh"><hr class="gr"><h2>Cómo vende este mes</h2>
+  <p>Las siete piezas piden algo. No hay ninguna que termine en «gracias por vernos»: cinco piden agendar una valoración, una pide comprar el bono y una entrega una guía que a su vez pide la cita.</p></div>
+  <div class="cal" style="margin-bottom:18px">
+    <div class="crow hd" style="grid-template-columns:150px 1fr"><span>Pieza</span><span>Qué pide</span></div>
+    {pedidos}
+  </div>
+  <div class="g2">
+    <div class="caja acc"><b>Los tres argumentos de urgencia que da diciembre</b>
+      <p><b>1 · El décimo tercero.</b> En Ecuador se paga hasta el 24 de diciembre. Es la semana del año con más liquidez y la única en que la gente compra salud como regalo. El bono existe por eso y cierra el 23.</p>
+      <p><b>2 · El cierre de año.</b> Nadie quiere arrastrar al 2027 lo que viene aguantando desde marzo. Es el único mes en que «no lo dejes para el año que viene» no suena a frase de venta: suena a sentido común.</p>
+      <p><b>3 · El tiempo.</b> En diciembre hay vacaciones y agenda floja. En enero vuelve la prisa y la excusa cambia de nombre. Eso se dice literal en dos de las piezas.</p></div>
+    <div class="caja"><b>Por qué el pedido no es el mismo en todas</b>
+      <p>En suelo pélvico el freno no es el precio, es la vergüenza: por eso ahí se pide por privado y lo pide una persona con nombre, no la cuenta.</p>
+      <p>En cuello y espalda no hay pudor, así que la puerta puede ser pública y el comentario funciona como primer paso.</p>
+      <p>Y en el bono el freno es la duda operativa —hasta cuándo vale, para quién sirve—, por eso ese carrusel es literalmente un listado de objeciones respondidas.</p>
+      <p style="margin-top:9px"><b>Una pieza que pide lo que su audiencia no está dispuesta a dar no convierte, aunque tenga un millón de vistas.</b></p></div>
+  </div>
 </section>
 
 <section>
