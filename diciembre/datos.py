@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Plan de contenido · Recovery · diciembre 2026 — versión 3
-# Reformulado sobre la reunión con Chris y Cintia del 30 de noviembre de 2026.
+# Reformulado sobre la reunión con Cris y Cinthya del 30 de noviembre de 2026.
 
 REUNION = "30 de noviembre de 2026"
 
@@ -12,7 +12,7 @@ DEFINICIONES = [
  {"t":"La medición entra por el consentimiento informado",
   "d":"Jaime está incorporando la pregunta «¿cómo nos conoció?» al documento que todo paciente firma antes de la primera sesión. Es la vía más limpia: se contesta una sola vez, queda escrita y no depende de que alguien se acuerde de preguntar. La clínica recopila de dónde vienen los pacientes nuevos y con eso se calcula el costo de adquisición."},
  {"t":"Suelo pélvico se mueve a enero y febrero",
-  "d":"No desaparece: cambia de mes. Chris lo marcó como la prioridad del primer trimestre, junto con mostrar el abanico completo de especialidades para que la gente deje de ver a Recovery como un solo servicio. Diciembre es de las dos campañas; enero y febrero son de las especialidades."},
+  "d":"No desaparece: cambia de mes. Cris lo marcó como la prioridad del primer trimestre, junto con mostrar el abanico completo de especialidades para que la gente deje de ver a Recovery como un solo servicio. Diciembre es de las dos campañas; enero y febrero son de las especialidades."},
  {"t":"La producción de imágenes del sábado alimenta todo el año",
   "d":"Tres horas, un sábado, con los uniformes nuevos. De ahí salen las fotos de la web, el folleto corporativo y una biblioteca de material reutilizable por especialidad. También las cápsulas de las historias destacadas, que tienen que estar listas antes de enero."},
 ]
@@ -67,7 +67,7 @@ VIDEOS = [
  "musica":"Base cálida, sin estridencia. Nada de campanas ni villancicos: el tono es de alguien que te da una buena idea, no de un comercial de temporada.",
  "post":"Todos los años pasa lo mismo: compras algo, lo envuelves, y en marzo ya nadie se acuerda.\\n\\nPero hay algo que esa persona sí te va a agradecer, y probablemente ya sabes cuál es: le duele el cuello. Ya no aguanta la espalda. Amanece peor de lo que se acostó.\\n\\n🎁 REGALA SALUD · tres opciones\\n· Terapia de cuello\\n· Terapia de espalda\\n· Masaje descontracturante\\n\\nTarjeta física o digital, para entregar en mano o mandar por WhatsApp el mismo día.\\n\\nEscríbenos por mensaje directo y te la mandamos lista con el nombre de quien la recibe. 🧡",
  "cta":"Mensaje directo para pedir la tarjeta",
- "nec":"Chris tiene que enviar el texto exacto de la promoción: qué incluye cada opción, cuánto cuesta cada una, cuántas sesiones y hasta cuándo se puede usar. Sin eso no se graba el miércoles.",
+ "nec":"Cris tiene que enviar el texto exacto de la promoción: qué incluye cada opción, cuánto cuesta cada una, cuántas sesiones y hasta cuándo se puede usar. Sin eso no se graba el miércoles.",
 },
 {
  "n":2, "fecha":"Miércoles 9 de diciembre", "sem":"Campaña Plan Anual",
@@ -86,11 +86,11 @@ VIDEOS = [
   ["30 – 39 s","Rótulos de beneficios, uno por uno.","Más descuento en SmartFit. Acceso sin costo extra a los servicios nuevos que lleguen a Recovery este año. Y si te lesionas en serio, 25 % de descuento en el plan de tratamiento.","+ SMARTFIT · SERVICIOS NUEVOS · 25 % SI TE LESIONAS"],
   ["39 – 45 s","A cámara, cierre con la cifra en pantalla.","Trescientos veinte dólares por todo el año. Si vas suelto, solo un par de visitas ya te cuestan cuatrocientos. Escríbenos y asegura tu cupo antes de que cierre enero.","$320 AL AÑO · CIERRA EN ENERO"],
  ],
- "quien":"Chris o Andrés, que es el área deportiva y biomecánica. Si se graba en SmartFit, que se vea el gimnasio de fondo sin que parezca publicidad del gimnasio.",
+ "quien":"Cris o Andrés, que es el área deportiva y biomecánica. Si se graba en SmartFit, que se vea el gimnasio de fondo sin que parezca publicidad del gimnasio.",
  "musica":"Ritmo de entrenamiento, pero que baje cuando se dicen las cifras. El número tiene que escucharse limpio.",
  "post":"¿Ya sabes qué vas a correr el próximo año?\\n\\nLa media maratón de Cuenca. Tu primer 21K. Un Ironman. Perfecto. Ahora la otra pregunta: ¿sabes cómo está tu cuerpo hoy, después de todo lo que entrenaste este año?\\n\\nCasi nadie lo sabe. Y casi todos se enteran lesionados, a mitad de la preparación.\\n\\n🏃 PLAN ANUAL RECOVERY · $320\\n· Evaluación completa al empezar el año\\n· Una atención cada mes, los 12 meses — tratamiento de dolor o descarga, según cómo llegues\\n· Descuento en SmartFit\\n· Acceso sin costo extra a los servicios nuevos que lleguen este año\\n· 25 % de descuento en el plan de tratamiento si te lesionas en serio\\n\\nUn par de visitas sueltas durante el año ya te cuestan cerca de $400. Esto cuesta $320 y alguien te está mirando antes de que duela.\\n\\nEscríbenos y asegura tu cupo. La promoción cierra a finales de enero. 🧡",
  "cta":"Mensaje directo para asegurar el cupo · cierra fin de enero",
- "nec":"Hace falta confirmar con Chris el texto definitivo del plan y resolver el acceso a SmartFit antes de agendar la grabación. También si hay cupos limitados: si los hay, es el argumento de urgencia más fuerte que tiene la campaña.",
+ "nec":"Hace falta confirmar con Cris el texto definitivo del plan y resolver el acceso a SmartFit antes de agendar la grabación. También si hay cupos limitados: si los hay, es el argumento de urgencia más fuerte que tiene la campaña.",
 },
 {
  "n":3, "fecha":"Miércoles 16 de diciembre", "sem":"Campaña Plan Anual",
@@ -100,7 +100,7 @@ VIDEOS = [
  "obj":"Convencer a quien ya vio el Plan Anual y no se decidió. Es la pieza de remarketing de la campaña.",
  "jus":"El plan deportivo es la oferta más fuerte del mes y un solo video se queda corto. Un testimonio hace lo que ningún guion: lo dice alguien que no cobra por decirlo. Y Recovery tiene deportistas con resultados reales de este año.",
  "estr":"Testimonios muy cortos, uno detrás de otro, con un cierre único que relanza la promoción. El ángulo es el trabajo invisible: todo el mundo ve el campeonato, nadie ve los doce meses de mantenimiento que lo hicieron posible.",
- "din":"Tres o cuatro testimonios de 10 a 15 segundos cada uno, grabados en video —no audio— en un lugar iluminado y sin movimiento. Una sola frase por deportista. Si Chris consigue ocho, salen dos videos de cuatro con el mismo cierre, y eso duplica la frecuencia de la campaña sin producir nada nuevo.",
+ "din":"Tres o cuatro testimonios de 10 a 15 segundos cada uno, grabados en video —no audio— en un lugar iluminado y sin movimiento. Una sola frase por deportista. Si Cris consigue ocho, salen dos videos de cuatro con el mismo cierre, y eso duplica la frecuencia de la campaña sin producir nada nuevo.",
  "gancho":"ESTE AÑO GANÉ DOS CAMPEONATOS. NADIE VIO LO OTRO.",
  "esc":[
   ["0 – 4 s","Rótulo de entrada sobre un plano del espacio.","","ESTE AÑO GANARON. ESTO ES LO QUE NO SE VIO."],
@@ -113,7 +113,7 @@ VIDEOS = [
  "musica":"Instrumental baja bajo los testimonios, sin competir con las voces. El audio de cámara se limpia en edición, así que no hace falta micrófono.",
  "post":"Todos vieron el podio. Nadie vio los doce meses.\\n\\n[Nombre] ganó dos campeonatos este año que no esperaba. Y como ella, varios de los deportistas que atendemos cerraron un año grande.\\n\\nLo que no se ve es lo otro: las molestias que aparecieron a mitad de temporada, las descargas de cada mes, las veces que se frenó algo antes de que se volviera una lesión.\\n\\nEso es el Plan Anual: $320 por una evaluación inicial y una atención cada mes durante todo el año. Para que el 2027 se construya mes a mes y no a punta de emergencias.\\n\\nCupos abiertos hasta fin de enero. Escríbenos. 🧡",
  "cta":"Mensaje directo · relanza el Plan Anual",
- "nec":"Chris tiene que empezar a pedir los testimonios esta semana, a los deportistas que ya estén viniendo. Les damos la frase guía para que no se vayan por las ramas: qué lograron este año y qué problema resolvieron para lograrlo.",
+ "nec":"Cris tiene que empezar a pedir los testimonios esta semana, a los deportistas que ya estén viniendo. Les damos la frase guía para que no se vayan por las ramas: qué lograron este año y qué problema resolvieron para lograrlo.",
 },
 {
  "n":4, "fecha":"Lunes 28 de diciembre", "sem":"Cierre de año",
@@ -136,7 +136,7 @@ VIDEOS = [
  "musica":"Sobria. Que desaparezca en el cierre para que el llamado se escuche como una conversación.",
  "post":"Las frases que más escuchamos este año, y lo que de verdad había detrás:\\n\\n«Pensé que se iba solo» → seis meses de evolución y una lesión instalada que ya le había cambiado la forma de caminar.\\n\\n«Me dijeron que era normal» → dos años aguantando algo que tenía nombre y tratamiento.\\n\\n«Ya me hice de todo» → se había hecho de todo menos una valoración que mirara el origen y no el síntoma.\\n\\nTodos llegaron tarde. Pero llegaron, y hoy se mueven distinto.\\n\\nSi alguna de estas frases es la tuya, no la lleves al 2027. En enero la agenda se llena y la excusa cambia de nombre: «ya pasaron las fiestas», «apenas arranque el trabajo», «el próximo mes».\\n\\nAgenda tu valoración antes del 31. 🧡",
  "cta":"Agendar valoración antes del 31 de diciembre",
- "nec":"Chris y Cintia tienen que elegir las tres o cuatro frases reales y, por cada una, qué había detrás y de qué especialidad fue. Sin datos identificables del paciente. Son los casos los que dan el peso: inventarlos sería lo único que arruinaría esta pieza.",
+ "nec":"Los tres casos del guion son una propuesta nuestra, armada sobre lo que salió en la reunión. Cris y Cinthya solo tienen que confirmarlos o corregirlos: si alguno no corresponde a un caso real de la clínica, nos dicen cuál ponemos en su lugar. Nunca van datos identificables del paciente, solo el caso.",
 },
 ]
 
@@ -158,7 +158,7 @@ CARRUSELES = [
  ],
  "post":"Tres opciones de Regala Salud, para tres personas que ya sabes quiénes son.\\n\\n🎁 Terapia de cuello — para quien vive con el celular hacia abajo\\n🎁 Terapia de espalda — para quien carga niños, cajas o una silla de oficina\\n🎁 Masaje descontracturante — para quien lleva el año con los hombros en las orejas\\n\\nTarjeta física o digital. Nos escribes, eliges la opción y te la mandamos lista con el nombre de quien la recibe.\\n\\nEscríbenos por mensaje directo. 🧡",
  "cta":"Mensaje directo para pedir la tarjeta",
- "nec":"Los corchetes se llenan con el texto que mande Chris: qué incluye cada opción, cuántas sesiones, precio y hasta cuándo vale.",
+ "nec":"Los corchetes se llenan con el texto que mande Cris: qué incluye cada opción, cuántas sesiones, precio y hasta cuándo vale.",
 },
 {
  "n":2, "fecha":"Sábado 12 de diciembre", "camp":"Plan Anual Deportivo", "pri":True,
@@ -177,7 +177,7 @@ CARRUSELES = [
  ],
  "post":"Todo el 2027 por $320.\\n\\n✓ Evaluación completa al empezar el año\\n✓ Una atención cada mes, los 12 meses — tratamiento del dolor que tengas o descarga muscular, según cómo llegues\\n✓ Descuento en SmartFit\\n✓ Los servicios nuevos que lleguen este año, sin costo extra\\n✓ 25 % de descuento en el plan de tratamiento si te lesionas en serio\\n\\nLa cuenta: un par de visitas sueltas durante el año ya te cuestan cerca de $400. El plan cuesta $320 — y vienes todos los meses, no solo cuando ya te duele.\\n\\nCupos abiertos hasta fin de enero. Escríbenos. 🧡",
  "cta":"Mensaje directo · cierra fin de enero",
- "nec":"Confirmar con Chris si los cupos son limitados y cuántos. También el precio real del plan terapéutico para la lámina 6 — ahí está puesto $150 como referencia de la reunión.",
+ "nec":"Confirmar con Cris si los cupos son limitados y cuántos. También el precio real del plan terapéutico para la lámina 6 — ahí está puesto $150 como referencia de la reunión.",
 },
 {
  "n":3, "fecha":"Sábado 19 de diciembre", "camp":"Plan Anual Deportivo", "pri":False,
@@ -214,7 +214,7 @@ EXTRAS = [
   "d":"Reorganizar las destacadas sueltas en una estructura: Servicios, Ubicación, Promociones del mes, y una de Reserva con horarios y el enlace directo para agendar. Material de la producción del sábado 12.",
   "l":"Tiene que estar listo antes de enero: todo el tráfico que llegue en enero va a buscar justamente eso."},
  {"t":"Presentaciones del equipo","fecha":"Producción del sábado 12","tipo":"Cápsulas por profesional",
-  "d":"Cada profesional se presenta por lo que puede resolver, no por los años que lleva. Cynthia (mandíbula y deportiva), Andrés (deportiva y biomecánica), Andrea (trauma y mano), Tania (deportiva general y mantenimiento de adultos mayores). Alimentan enero y febrero, cuando toca mostrar el abanico de especialidades.",
+  "d":"Cada profesional se presenta por lo que puede resolver, no por los años que lleva. Cinthya (mandíbula y deportiva), Andrés (deportiva y biomecánica), Andrea (trauma y mano), Tania (deportiva general y mantenimiento de adultos mayores). Alimentan enero y febrero, cuando toca mostrar el abanico de especialidades.",
   "l":"Cada uno manda primero un audio con su propia presentación; nosotros lo pulimos y devolvemos el guion listo para grabar."},
 ]
 
