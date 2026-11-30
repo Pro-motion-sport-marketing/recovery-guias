@@ -253,7 +253,7 @@ section{padding:64px 0 10px}
 .tag.pri{border:0;background:var(--grad);color:#17171A;font-weight:700}
 
 /* maqueta de celular */
-.fono{position:sticky;top:18px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;position:relative;
+.fono{position:sticky;top:18px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;
  background:#111;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)}
 .fbg{position:absolute;inset:0;background:
   radial-gradient(120% 80% at 70% 15%,rgba(228,27,43,.42),transparent 60%),
