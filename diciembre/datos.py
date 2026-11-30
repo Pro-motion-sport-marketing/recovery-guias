@@ -96,6 +96,8 @@ VIDEOS = [
    "cta":"Mensaje directo · nunca comentario público","destino":"Creatividad principal de la pauta · destacada «Tecnología»",
    "kpi":"Compartidos y guardados, no comentarios"},
  "nota":"De esta misma grabación sale un segundo montaje de 15 segundos, solo con las dos curvas y los rótulos, sin voz: ese es el que va a pauta en frío, donde la muestra dice que lo mudo y corto rinde más. Un rodaje, dos versiones. · Confirmar con Chris que el equipo muestra una curva en pantalla y que se puede grabar; si no la muestra, el contraste tiene que ser físico y hay que saberlo antes del 1. · Verificar el dato del copy: sin respaldo publicable, se sustituye por «una parte importante» sin cifra.",
+},
+{
  "n":2, "fecha":"Miércoles 9 de diciembre", "sem":"Semana 2",
  "t":"El músculo que ningún hombre entrena",
  "pri":True,
@@ -139,7 +141,7 @@ VIDEOS = [
  "prop":"Alcance puro",
  "gancho":"SI ESTÁS LEYENDO ESTO CON EL CUELLO AGACHADO",
  "ref":"jorobita",
- "idea":"Un solo ejercicio de cuello, un plano fijo, diez segundos, sin hablar. Se hace con una toalla o con las manos. Es la pieza más barata de producir del mes y, según la muestra, la de mayor alcance potencial.",
+ "idea":"Un solo ejercicio de cuello, un plano fijo, diez segundos, sin hablar. Se hace con una toalla o con las manos. Según la muestra, es la pieza con mayor alcance potencial de todo el mes.",
  "por":"Es el formato con más vistas de las 105 piezas: 27 millones con siete segundos y una toalla, y 4,3 millones con catorce segundos y la joroba cervical. Las dos de la misma cuenta, las dos sin una palabra. Recovery nunca ha publicado un video de menos de treinta segundos: esta pieza existe para probar si ese es el techo real de la cuenta.",
  "esc":[
    ["0 – 2 s","Plano fijo, torso y cabeza, fondo liso del consultorio. Rótulo.","","SI ESTÁS LEYENDO ESTO CON EL CUELLO AGACHADO"],
@@ -157,7 +159,7 @@ VIDEOS = [
  "ficha":{"pilar":"Solución","gat":["Acusación postural","Costo cero","Inmediatez","Utilidad guardable"],
    "cta":"Guardar + comentario GUÍA · aquí sí funciona el comentario público","destino":"Entrega la guía interactiva de cuello",
    "kpi":"Vistas y guardados · es la prueba de formato del mes"},
- "nota":"Se graba en quince minutos, el mismo día que el video 2. Es deliberadamente la pieza más barata del mes: su trabajo es probar si el formato corto levanta el alcance de la cuenta. Si funciona, enero se reconstruye alrededor de esto.",
+ "nota":"Se graba el mismo día que el video 2, para aprovechar el montaje de luz y el uniforme. Su función dentro del plan es medir: es la prueba controlada de si el formato corto levanta el alcance de la cuenta. Si lo levanta, enero se reconstruye alrededor de esto.",
 },
 {
  "n":4, "fecha":"Lunes 28 de diciembre", "sem":"Semana 4",
