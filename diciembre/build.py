@@ -9,7 +9,7 @@ BR = lambda t: E(t).replace("\n", "<br>")
 P = lambda t: "".join(f"<p>{E(x)}</p>" for x in str(t).split("\n") if x.strip())
 
 CAL = [
-    ("Mar 1",  "v", "V1 · Lo que la máquina ve · 18 s", True),
+    ("Mar 1",  "v", "V1 · Lo que la máquina ve · 40 s", True),
     ("Vie 4",  "c", "C1 · Lo que nadie te dice de la incontinencia", True),
     ("Mié 9",  "v", "V2 · El músculo que ningún hombre entrena · 22 s", True),
     ("Sáb 12", "c", "C2 · Cinco pruebas que puedes hacer ahora mismo", False),
@@ -399,7 +399,7 @@ HTML = f"""<!doctype html>
       <div>
         <hr class="gr">
         <h1>Siete piezas<br>y un cambio de formato</h1>
-        <p class="hsub">Llega la <b>máquina de suelo pélvico</b>, arranca la pauta y cambia la forma de los videos: <b>más cortos, sin hablar</b>.</p>
+        <p class="hsub">Llega la <b>máquina de suelo pélvico</b>, arranca la pauta y cambia la forma de los videos: <b>la mitad de largos</b>.</p>
         <p class="hnota">Construido sobre 105 piezas reales del nicho. Cada idea enlaza la referencia en que se apoya, con sus números. Guion escena por escena, láminas y tres ganchos por pieza.</p>
       </div>
       <figure class="hfoto"><img src="assets/equipo-portada-45.webp" alt="Equipo de fisioterapeutas de Recovery"></figure>
@@ -410,7 +410,7 @@ HTML = f"""<!doctype html>
 <div class="tirawrap"><div class="tira">
   <div><span class="k">Piezas del plan</span><b>7</b><span class="nn">4 videos · 3 carruseles · más 2 artes</span></div>
   <div><span class="k">Referencias analizadas</span><b class="g">105</b><span class="nn">TikTok · 7 búsquedas · 6 meses</span></div>
-  <div><span class="k">Duración media nueva</span><b>19 s</b><span class="nn">Los reels de Recovery pasan de 40</span></div>
+  <div><span class="k">Duración media nueva</span><b>25 s</b><span class="nn">Hoy el promedio de Recovery es 44</span></div>
   <div><span class="k">Territorio nuevo</span><b>Hombres</b><span class="nn">44,5 % de la audiencia · 0 piezas hasta hoy</span></div>
 </div></div>
 
@@ -447,7 +447,8 @@ HTML = f"""<!doctype html>
   <div class="caja" style="margin-top:16px"><b>Por qué este orden</b>
     <p>Las tres primeras piezas forman un solo arco sobre suelo pélvico: el 1 se muestra lo que la máquina ve, el 4 se derriban los mitos y se dice por primera vez que también le pasa a los hombres, y el 9 se abre la línea masculina. Cada una recoge a quien dudó con la anterior.</p>
     <p>El 12 y el 16 son las piezas de alcance: el autodiagnóstico y el video de diez segundos. El 19 entra la venta de temporada, con refuerzo en historias hasta el 23. El 24 y el 25 Recovery no publica contenido clínico. El cierre va el 28, nunca el 31.</p>
-    <p><b>La duración media del mes baja de 44 a 19 segundos.</b> Es el cambio más grande del plan y el que la muestra respalda con más claridad.</p>
+    <p><b>La duración media del mes baja de 44 a 25 segundos.</b> Es el cambio más grande del plan y el que la muestra respalda con más claridad.</p>
+    <p>Pero no todo va mudo. El video del 1 lleva voz en off y cierra con Chris a cámara, porque un equipo nuevo no se vende sin que alguien del equipo dé la cara. De esa misma grabación sale un montaje corto y sin voz para la pauta en frío: <b>un rodaje, dos versiones, cada una para lo que sirve.</b></p>
   </div>
 </section>
 
