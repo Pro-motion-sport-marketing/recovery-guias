@@ -3,7 +3,7 @@
 import html, io, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from datos import (REUNION, DEFINICIONES, CAMPANAS, CAL, VIDEOS,
-                   CARRUSELES, EXTRAS, ENERO)
+                   CARRUSELES, EXTRAS, ENERO, REPARTO, EMBUDO, PENDIENTE)
 
 E = lambda t: html.escape(str(t))
 BR = lambda t: E(t).replace("\n", "<br>")
@@ -56,8 +56,9 @@ def video_html(v):
 
 def carro_html(c):
     n = len(c["lam"])
+    oro = " oro" if c.get("paleta") == "oro" else ""
     sl = "".join(
-        f'<div class="lam l{i%3}"><span class="lk">Lámina {i+1} de {n}</span>'
+        f'<div class="lam l{i%3}{oro}"><span class="lk">Lámina {i+1} de {n}</span>'
         f'<div class="lt">{BR(t)}</div>'
         f'<img class="llg" src="assets/recovery-logo.svg" alt=""></div>'
         for i, t in enumerate(c["lam"])
@@ -98,6 +99,25 @@ camps = "".join(
     f'<div><i>Cuándo</i>{E(x["cuando"])}</div>'
     f'<div><i>Piezas</i>{E(x["piezas"])}</div></div></div>'
     for x in CAMPANAS
+)
+
+reparto = "".join(
+    f'<div class="rep"><div class="rl"><span class="rp">{E(x["pieza"])}</span>'
+    f'<span class="rr">{E(x["rol"])}</span></div>'
+    f'<div class="rc"><div><i>Qué lleva</i>{E(x["lleva"])}</div>'
+    f'<div class="no"><i>Qué no lleva</i>{E(x["nolleva"])}</div></div></div>'
+    for x in REPARTO
+)
+
+embudo = "".join(
+    f'<div class="emb"><span class="en">{i+1}</span><div>'
+    f'<h5>{E(a)} <em>· {E(b)}</em></h5>'
+    f'<blockquote>{E(c)}</blockquote><p>{E(d)}</p></div></div>'
+    for i, (a, b, c, d) in enumerate(EMBUDO)
+)
+
+pend = "".join(
+    f'<div class="caja"><b>{E(a)}</b><p>{E(b)}</p></div>' for a, b in PENDIENTE
 )
 
 extras = "".join(
@@ -288,10 +308,41 @@ section{padding:62px 0 10px}
 .lam.l2{background:linear-gradient(160deg,#16120a,#0d0d0e)}
 .lam:first-child{background:linear-gradient(155deg,#E41B2B 0%,#8B2828 58%,#2a0e10 100%)}
 .lam:last-child{background:linear-gradient(155deg,#F4782A 0%,#E41B2B 70%,#2a0e10 100%)}
+.lam.oro,.lam.oro:first-child,.lam.oro:last-child{background:#0C0C0D}
+.lam.oro .lt{color:#F3EFE6}
+.lam.oro:first-child{background:linear-gradient(160deg,#161310,#0a0a0b)}
+.lam.oro:first-child .lt,.lam.oro:last-child .lt{color:#D9B36A}
+.lam.oro:last-child{background:linear-gradient(160deg,#141109,#0a0a0b)}
+.lam.oro{border-color:rgba(217,179,106,.34)}
+.lam.oro .lk{color:rgba(217,179,106,.72)}
 .lk{position:absolute;top:11px;left:15px;font-family:var(--mono);font-size:8px;letter-spacing:.13em;
  text-transform:uppercase;color:rgba(255,255,255,.5)}
 .lt{font-family:var(--display);font-stretch:84%;font-weight:600;font-size:13.2px;line-height:1.38;color:#fff}
 .llg{position:absolute;bottom:12px;right:14px;width:24px;opacity:.65}
+
+/* reparto de información */
+.rep{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--borde)}
+.rep:last-child{border-bottom:0}
+.rp{display:block;font-family:var(--display);font-stretch:82%;font-weight:840;text-transform:uppercase;
+ font-size:16px;line-height:1.15;color:var(--blanco)}
+.rr{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;
+ color:var(--rojo);margin-top:5px}
+.rc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.rc div{font-size:14.2px;color:var(--txt2);line-height:1.56}
+.rc i{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;
+ color:var(--txt3);font-style:normal;margin-bottom:4px}
+.rc .no{opacity:.82;padding-left:13px;border-left:2px solid var(--borde)}
+
+/* embudo */
+.emb{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;margin-bottom:18px}
+.en{width:34px;height:34px;border-radius:50%;background:var(--grad);color:#17171A;
+ font-family:var(--mono);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.emb h5{font-family:var(--display);font-stretch:82%;font-weight:840;text-transform:uppercase;font-size:16px;
+ margin:4px 0 10px;color:var(--blanco)}
+.emb h5 em{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--txt3);text-transform:uppercase}
+.emb blockquote{margin:0 0 9px;padding:14px 16px;background:var(--carbon);border:1px solid var(--borde);
+ border-left:3px solid var(--azul);border-radius:4px;font-size:14.4px;color:var(--txt);line-height:1.58}
+.emb p{margin:0;font-size:13.6px;color:var(--txt3);line-height:1.55}
 
 .pasos{counter-reset:pp;list-style:none;padding:0;margin:0}
 .pasos li{counter-increment:pp;position:relative;padding:0 0 0 40px;margin:15px 0;font-size:14.8px;color:var(--txt2);line-height:1.6}
@@ -302,6 +353,7 @@ section{padding:62px 0 10px}
 footer{border-top:1px solid var(--borde);margin-top:70px;padding:28px 0 60px;color:var(--txt3);font-size:13px}
 
 @media(max-width:860px){
+ .rep{grid-template-columns:1fr;gap:12px}
  .hgrid{grid-template-columns:1fr;gap:28px;padding:30px 0 34px}
  .hfoto{max-width:320px;margin:0 auto}
  .pieza{grid-template-columns:1fr;gap:20px}
@@ -346,6 +398,7 @@ HTML = f"""<!doctype html>
         <hr class="gr">
         <h1>Dos campañas<br>y un mes corto</h1>
         <p class="hsub"><b>Regala Salud</b> y el <b>Plan Anual Deportivo</b>. Todo lo que se publica en diciembre sostiene una de las dos.</p>
+        <p class="hsub" style="font-size:16px;color:var(--txt2);margin-bottom:0">Actualizado con el brief comercial de Regala Salud.</p>
         <p class="hnota">Reformulado sobre la reunión del {E(REUNION)}. Cada pieza va con su objetivo, su justificación, la estrategia, la dinámica y el guion completo. Al final, las fechas de producción y lo que necesitamos de ustedes.</p>
       </div>
       <figure class="hfoto"><img src="assets/equipo-portada-45.webp" alt="Equipo de fisioterapeutas de Recovery"></figure>
@@ -357,7 +410,7 @@ HTML = f"""<!doctype html>
   <div><span class="k">Campañas</span><b>2</b><span class="nn">Regala Salud · Plan Anual</span></div>
   <div><span class="k">Piezas del plan</span><b class="g">7</b><span class="nn">4 videos · 3 carruseles</span></div>
   <div><span class="k">Inversión en pauta</span><b>$0</b><span class="nn">Diciembre va 100 % orgánico</span></div>
-  <div><span class="k">Primera grabación</span><b>Mié 2</b><span class="nn">14:00 · Regala Salud</span></div>
+  <div><span class="k">Regala Salud</span><b>$30 · $39</b><span class="nn">Neck · Back · Relax · 60 min</span></div>
 </div></div>
 
 <div class="wrap">
@@ -372,6 +425,19 @@ HTML = f"""<!doctype html>
   <div class="sh"><hr class="gr"><h2>Las dos campañas</h2>
   <p>Diciembre no se organiza por temas sino por ofertas. Cada pieza del mes pertenece a una de estas dos, o es un extra que no consume espacio del plan.</p></div>
   <div class="camps">{camps}</div>
+</section>
+
+<section>
+  <div class="sh"><hr class="gr"><h2>Cómo se reparte la información</h2>
+  <p>Regala Salud tiene tres experiencias, tres precios, dos formatos y cuatro condiciones. Todo eso no cabe en una pieza, y meterlo en el video sería la forma más rápida de que no se recuerde nada. Cada dato tiene un sitio.</p></div>
+  <div>{reparto}</div>
+  <div class="nec" style="margin-top:20px"><b>La regla</b> El video instala, el carrusel informa, el mensaje directo cierra y las historias apuran. Cuando una pieza intenta hacer el trabajo de otra, las dos pierden.</div>
+</section>
+
+<section>
+  <div class="sh"><hr class="gr"><h2>El embudo de respuestas</h2>
+  <p>Es donde se cierra la venta, y el brief ya trae los textos escritos. Van cargados en las respuestas automáticas antes del viernes 4, porque de nada sirve que el video traiga mensajes si del otro lado nadie contesta en el momento.</p></div>
+  <div>{embudo}</div>
 </section>
 
 <section>
@@ -408,6 +474,12 @@ HTML = f"""<!doctype html>
     <li><b>Testimonios de deportistas · sobre la marcha.</b> Se graban a los deportistas que vayan viniendo durante el mes. Con cuatro alcanza para el video 3; con ocho salen dos videos.</li>
     <li><b>La medición.</b> La pregunta «¿cómo nos conoció?» entra en el consentimiento informado que arma Jaime. La clínica recopila de dónde vienen los pacientes nuevos y con eso calculamos el costo de adquisición.</li>
   </ol>
+</section>
+
+<section>
+  <div class="sh"><hr class="gr"><h2>Pendiente de aprobación</h2>
+  <p>El brief es explícito: es un documento comercial, no una autorización de publicación. Estas cuatro cosas tienen que quedar cerradas antes del miércoles 2.</p></div>
+  <div class="g2">{pend}</div>
 </section>
 
 <section>
