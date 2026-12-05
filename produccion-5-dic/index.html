@@ -16,8 +16,31 @@ body{margin:0;background:var(--bg);color:var(--t);line-height:1.62;
 .mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:11px;
   font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--t3)}
 
+/* navegacion */
+.nav{position:sticky;top:0;z-index:50;background:rgba(246,242,234,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);margin:0 -20px}
+.navin{max-width:940px;margin:0 auto;padding:9px 20px;display:flex;gap:6px;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.navin::-webkit-scrollbar{display:none}
+.navin a{flex:0 0 auto;text-decoration:none;color:var(--t2);font-size:13.5px;font-weight:600;
+  padding:7px 13px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.navin a:hover{background:#fff;border-color:var(--bd);color:var(--t)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:4px 0 8px}
+.pick a{text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bd);
+  border-radius:16px;padding:22px 22px 20px;box-shadow:var(--sh);display:block;
+  border-top:4px solid var(--rj)}
+.pick a:nth-child(2){border-top-color:var(--az)}
+.pick a:hover{transform:translateY(-2px);transition:transform .14s}
+.pick b{display:block;font-size:20px;letter-spacing:-.01em;margin:0 0 5px}
+.pick span{display:block;font-size:14.5px;color:var(--t2);line-height:1.5}
+.pick em{display:block;font-style:normal;margin-top:12px;font-size:13px;font-weight:700;
+  color:var(--rj)}
+.pick a:nth-child(2) em{color:var(--az)}
+section{scroll-margin-top:62px}
+@media(max-width:700px){.pick{grid-template-columns:1fr}}
+
 /* portada */
-.hero{padding:62px 0 34px}
+.hero{padding:46px 0 26px}
 .hero .et{margin:0 0 16px}
 h1{font-size:clamp(30px,5.4vw,50px);line-height:1.04;letter-spacing:-.025em;margin:0 0 14px;font-weight:800}
 .hsub{font-size:clamp(17px,2.1vw,20px);color:var(--t2);max-width:660px;margin:0}
@@ -125,61 +148,65 @@ td.rt{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;let
 }
 </style></head><body><div class="w">
 
+<div class="nav"><div class="navin">
+  <a href="#guion">Guion de Chris</a>
+  <a href="#creativo">Mímicas y hooks</a>
+  <a href="#tecnica">Cámara, sonido y luz</a>
+  <a href="#agenda">Minuto a minuto</a>
+  <a href="#v1">Video 1</a>
+  <a href="#v2">Video 2</a>
+  <a href="#antes">Antes de empezar</a>
+</div></div>
+
 <div class="hero">
   <p class="mono et">Pro Motion · Recovery Therapy · Dirección de producción</p>
   <h1>Sábado 5 de diciembre<br>8:00 a 9:30</h1>
-  <p class="hsub">Dos videos con <b>Chris</b> frente a cámara, <b>Adrián</b> en cámara y sonido.
-    Noventa minutos para los dos. Todo lo que hay que decidir ya está decidido aquí abajo:
-    mañana solo se ejecuta.</p>
+  <p class="hsub">Dos videos con <b>Chris</b> frente a cámara y <b>Adrián</b> en cámara y sonido.
+    Noventa minutos para los dos. Todo está decidido: hoy solo se ejecuta.</p>
 </div>
 
-<section>
-  <hr class="g"><h2><span class="n">01</span>Lo que bloquea la grabación</h2>
-  <p class="intro">Casi nada, y a propósito. Los guiones se rehicieron para que mañana no dependa
-    de ningún material que haya que conseguir esta noche.</p>
+<div class="pick">
+  <a href="#guion"><b>Chris</b><span>El texto que tienes que decir, limpio: sin planos, sin tiempos,
+    sin indicaciones técnicas.</span><em>Ir a mi guion →</em></a>
+  <a href="#creativo"><b>Adrián</b><span>Los hooks, las mímicas y las perspectivas de cada frase.
+    Y abajo, cámara, sonido, luz y recursos.</span><em>Ir a la dirección técnica →</em></a>
+</div>
+
+<section id="antes">
+  <hr class="g"><h2><span class="n">01</span>Antes de empezar</h2>
 
   <div class="alerta">
-    <h3>Resolver esta noche o apenas lleguen</h3>
-    <ul>
-      <li><b>Chris tiene que confirmar los tres precios.</b> Van en rótulo, no en voz, así que un
-        cambio no obliga a regrabar. Pero quedan publicados: $30, $30 y $39.</li>
-      <li><b>Falta el porcentaje del descuento de SmartFit.</b> Es el único dato que no existe en
-        ningún lado: en las definiciones de la reunión solo consta «descuento en SmartFit», sin cifra.
-        Ese bloque del video 2 se graba en <b>dos versiones</b>, con y sin el porcentaje, para que el
-        video no dependa de la respuesta. La cuenta de los $400 contra los $320 <b>sí</b> está
-        confirmada —salió de la reunión del 30 de noviembre— y va en la toma principal.</li>
-    </ul>
-    <p style="margin:14px 0 0;font-size:15px;color:var(--t2)">Nada más. <b>Mañana no hace falta
-      ningún objeto, ninguna impresión y ningún material preparado.</b> Los dos videos se graban
-      con Chris, el uniforme y la clínica.</p>
+    <h3>Nadie tiene que traer nada</h3>
+    <p style="margin:0">Ningún objeto, ninguna impresión, ningún material. Los dos videos se graban
+      con Chris, la ropa y la clínica. Las tarjetas y los precios entran como gráfico en edición.</p>
   </div>
 
   <div class="card">
-    <h3>La tarjeta no se graba: se diseña</h3>
-    <p>El guion anterior dependía de una tarjeta impresa en la mano. Eso queda fuera. En su lugar
-      <b>las tres tarjetas aparecen como gráfico en edición</b> — yo armo el arte digital antes del
-      lunes, con la misma línea de los demás posts, y sirve para el video, para el carrusel del
-      sábado y para mandárselo por WhatsApp a quien la compre.</p>
-    <p>Es la única dependencia que queda, y no toca la grabación: <b>el arte tiene que existir
-      antes de que el video publique el lunes</b>, no antes de que se grabe mañana.</p>
+    <h3>Lo único pendiente</h3>
+    <p style="margin:0"><b>El porcentaje del descuento de SmartFit</b>, que solo Chris sabe. Ese
+      bloque del video 2 se graba <b>dos veces</b>: una diciendo el porcentaje y otra diciendo solo
+      «un descuento directo en SmartFit». Así el video no depende de la respuesta.</p>
   </div>
 
   <div class="card">
-    <h3>Vestuario y espacio</h3>
-    <p>Dos vestuarios: <b>ropa deportiva</b> solo para el hook del video 2, y el
-      <b>uniforme nuevo</b> para absolutamente todo lo demás. No hace falta nada navideño: ese disfraz
-      lo pone la IA. Fuera del hook deportivo la ropa no cambia, porque si cambiara se notaría que es
-      la misma sesión partida. Fondo con profundidad — que se vea la clínica detrás,
-      no una pared plana a treinta centímetros. Para el video 2, si se puede, la camilla o la zona
-      de evaluación en segundo plano.</p>
+    <h3>Ropa</h3>
+    <p style="margin:0"><b>Chris:</b> su uniforme habitual de Recovery para todo. Lo único aparte es
+      <b>ropa deportiva</b> para el hook del video 2, que son dos minutos de grabación. Nada navideño:
+      ese disfraz se pone después por computadora.</p>
+  </div>
+
+  <div class="card">
+    <h3>Espacio</h3>
+    <p style="margin:0">Fondo <b>con profundidad</b> — que se vea la clínica detrás, no una pared plana
+      a treinta centímetros. Para el video 2, si se puede, la camilla o la zona de evaluación en
+      segundo plano. Sin ruido ni gente pasando.</p>
   </div>
 </section>
 
-<section>
+<section id="agenda">
   <hr class="g"><h2><span class="n">02</span>Minuto a minuto</h2>
-  <p class="intro">El orden cambió: <b>el hook actuado del video 2 va primero</b>, porque es lo
-    único que depende de ropa, locación y continuidad. Todo lo demás es Chris frente a cámara y se
-    puede apretar. Si el tiempo se va, se sacrifica un encuadre, nunca el hook.</p>
+  <p class="intro">Los hooks se graban primero: son lo único que depende de ropa y continuidad.
+    Si el tiempo se va, se sacrifica un encuadre, nunca un hook.</p>
 
   <div class="ag">
     <div class="row"><div class="h">7:45</div><div>
@@ -209,7 +236,7 @@ td.rt{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;let
   </div>
 </section>
 
-<section>
+<section id="v1">
   <hr class="g"><h2><span class="n">03</span>Video 1 · Regala Salud</h2>
 
   <div class="vid">
@@ -222,33 +249,9 @@ td.rt{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;let
     </div>
     <div class="bd">
 
-      <div class="meta">
-        <div><i>Objetivo</i><span>Vender tarjetas de regalo durante todo diciembre y captar pacientes
-          nuevos: <b>quien recibe la tarjeta casi nunca es quien ya viene a Recovery</b>.</span></div>
-        <div><i>A quién le habla</i><span>Al que compra, no al que se trata. Una persona que en
-          diciembre tiene que resolver un regalo y no sabe qué dar. <b>No sabe que Recovery es una
-          opción</b>, así que el video no puede empezar hablando de Recovery.</span></div>
-        <div><i>La idea</i><span>El regalo ya te lo pidió esa persona, solo que no sonaba a pedido:
-          sonaba a queja. <b>«Me duele la espalda» dicho treinta veces en el año es un regalo
-          esperando a que alguien lo escuche.</b> Eso es todo lo que instala el video.</span></div>
-        <div><i>Qué no hace</i><span>No es el catálogo. Los precios, las condiciones y el para quién
-          de cada tarjeta <b>viven en el carrusel del sábado</b>, que es donde la gente compara y
-          guarda. El video solo abre la puerta y manda al mensaje directo.</span></div>
-        <div><i>Por qué sin utilería</i><span>Se cayó la tarjeta impresa y resultó una mejora.
-          El regalo deja de ser un cartón y pasa a ser <b>lo que ese cartón compra</b>. Chris no
-          sostiene un producto: muestra el suyo.</span></div>
-      </div>
 
-      <div class="gan">
-        <div class="mono">Gancho · segundo 0</div>
-        <p class="f">«Es diciembre… y yo sé que aún no sabes qué regalar.»</p>
-        <p style="margin:14px 0 0;font-size:14.5px;color:rgba(255,255,255,.62);line-height:1.5">
-          Abre con <b style="color:#fff">diciembre</b> y cierra con <b style="color:#fff">regalar</b>,
-          sin decir a quién. Eso es lo que la hace funcionar en frío: no hay nadie que adivinar, le
-          habla a todo el que tiene un regalo pendiente. Lo que cambió: <b style="color:#fff">el punto del video llega antes del segundo 17</b> —
-          «sesenta minutitos de alivio»— y la persona con dolor entra después, ya no como
-          planteamiento sino como la prueba de por qué ese regalo sí le hace falta.</p>
-      </div>
+
+
 
       <div class="scroll"><table>
         <thead><tr><th style="width:74px">Tiempo</th><th style="width:30%">Qué se ve</th>
@@ -321,7 +324,7 @@ RECOVERY RELAX · $39</td></tr>
   </div>
 </section>
 
-<section>
+<section id="v2">
   <hr class="g"><h2><span class="n">04</span>Video 2 · Plan Anual Deportivo</h2>
 
   <div class="vid">
@@ -333,25 +336,9 @@ RECOVERY RELAX · $39</td></tr>
     </div>
     <div class="bd">
 
-      <div class="meta">
-        <div><i>Objetivo</i><span>Vender membresías de $320 entre diciembre y el cierre de enero,
-          aprovechando que <b>el deportista planifica su año justo en estas semanas</b>.</span></div>
-        <div><i>A quién le habla</i><span>Al que corre o entrena en serio y va al fisio solo cuando
-          ya le duele. <b>No sabe que tiene un problema</b>, y por eso el video no abre vendiendo:
-          abre abriéndole un hueco.</span></div>
-        <div><i>Estrategia</i><span>No se vende como descuento, se vende como previsión. El área
-          deportiva es el fuerte de Recovery y hoy no tiene ninguna oferta recurrente: cada paciente
-          vuelve cuando se lesiona. <b>La membresía convierte una relación reactiva en una de
-          mantenimiento</b> — más barata para él, más estable para la clínica.</span></div>
-        <div><i>Por qué así</i><span>El problema invisible. La objeción real no es el precio, es
-          «yo no me he lesionado». El guion la mata en el segundo ocho, antes de que alcance a
-          formularse: <b>el cuerpo avisa tarde</b>.</span></div>
-      </div>
 
-      <div class="gan">
-        <div class="mono">Gancho · segundo 0</div>
-        <p class="f">«De seguro ya sabes qué vas a correr en el 2027. Pero no sabes con qué cuerpo vas a llegar.»</p>
-      </div>
+
+
 
       <div class="scroll"><table>
         <thead><tr><th style="width:74px">Tiempo</th><th style="width:30%">Qué se ve</th>
@@ -414,7 +401,7 @@ CIERRA EN ENERO</td></tr>
   </div>
 </section>
 
-<section>
+<section id="guion">
   <hr class="g"><h2><span class="n">05</span>Solo guion</h2>
   <p class="intro">Esta sección es para Chris. Nada de planos, nada de rótulos, nada de tiempos.
     Solo lo que tiene que decir. Las líneas vacías son pausas: ahí respira.</p>
@@ -465,12 +452,13 @@ CIERRA EN ENERO</td></tr>
   </div>
 </section>
 
-<section>
+<section id="creativo">
   <hr class="g"><h2><span class="n">06</span>Mímicas, perspectivas y el hook actuado</h2>
-  <p class="intro">Esta sección es para Adrián. La regla que manda sobre todo lo demás:
-    <b>la inteligencia artificial no actúa</b>. Extiende el entorno, nada más. Todo lo que se ve
-    en el cuerpo de Chris —el cansancio, el sudor, la falta de aire, el dolor— se graba de verdad.
-    Si eso no está en cámara, ninguna herramienta lo pone después.</p>
+  <p class="intro">Tres momentos construidos, uno al inicio de cada video. Todo el resto son
+    perspectivas distintas de Chris y pantallas divididas.</p>
+  <p class="intro" style="margin-top:-8px"><b>La regla:</b> la computadora pone el entorno y la ropa.
+    No actúa. El cansancio, el sudor, la falta de aire y el dolor se graban de verdad — si no están en
+    cámara, no hay herramienta que los ponga después. <b>Y el rostro no se toca nunca.</b></p>
   <p class="intro" style="margin-top:-8px">Y el alcance es corto a propósito: <b>la IA se usa solo en
     los arranques</b> —tres bloques entre los dos videos— para que el hook sea más interesante.
     Todo lo demás se resuelve con perspectivas distintas de Chris y con pantallas divididas. No es un
@@ -603,17 +591,7 @@ CIERRA EN ENERO</td></tr>
         </ul></div>
       </div>
 
-      <div class="meta">
-        <div><i>Qué sí hace la IA</i><span>Extender el fondo del Plano A para que se lea como llegada
-          de carrera: gente desenfocada, vallas, arco de meta, cielo. Y movimiento de cámara sutil que
-          no se grabó. Con <b>Genjutsu / motion control</b>, que respeta el rostro.</span></div>
-        <div><i>Qué no hace</i><span>No corre, no suda, no se agota y <b>no toca la cara</b>. Si una
-          herramienta propone cambiar el rostro, se descarta la toma, no la cara. El parecido de Chris
-          es el activo de la marca.</span></div>
-        <div><i>Consecuencia para el encuadre</i><span>El Plano A se graba <b>afuera o contra el fondo
-          más abierto y neutro</b> que haya. Un pasillo cerrado no se convierte en meta de maratón:
-          no hay herramienta que arregle un fondo sin profundidad.</span></div>
-      </div>
+
 
     </div>
   </div>
@@ -684,10 +662,10 @@ CIERRA EN ENERO</td></tr>
   </div>
 </section>
 
-<section>
+<section id="tecnica">
   <hr class="g"><h2><span class="n">07</span>Para Adrián</h2>
-  <p class="intro">Un solo talento, una sola cámara y noventa minutos. Todo lo de abajo existe para
-    que el montaje no dependa de la suerte.</p>
+  <p class="intro">Una cámara, noventa minutos. Esto es lo que hace que el montaje no dependa
+    de la suerte.</p>
 
   <div class="tec">
     <div class="b"><h4>Cámara</h4><ul>
@@ -723,29 +701,7 @@ CIERRA EN ENERO</td></tr>
   </div>
 </section>
 
-<section>
-  <hr class="g"><h2><span class="n">08</span>Cómo queda el mes</h2>
-  <p class="intro">El video 1 estaba previsto para hoy viernes 4 y no se grabó a tiempo. Así se
-    recupera sin perder la campaña.</p>
 
-  <div class="ag">
-    <div class="row"><div class="h">Sáb 5</div><div>
-      <div class="q">Grabación · 8:00 a 9:30</div>
-      <div class="d">Los dos videos.</div></div></div>
-    <div class="row b"><div class="h">Sáb 5</div><div>
-      <div class="q">C1 · El catálogo de Regala Salud</div>
-      <div class="d">Se publica igual, como estaba. No depende de la grabación y evita que la campaña quede muda el fin de semana, que es justo cuando la gente decide qué regala.</div></div></div>
-    <div class="row"><div class="h">Lun 7</div><div>
-      <div class="q">V1 · Regala Salud</div>
-      <div class="d">Se edita sábado y domingo. Lunes por la mañana rinde más que un domingo.</div></div></div>
-    <div class="row b"><div class="h">Mié 9</div><div>
-      <div class="q">V2 · Plan Anual Deportivo</div>
-      <div class="d">Sin cambios: ya queda grabado con tres días de margen.</div></div></div>
-    <div class="row"><div class="h">Sáb 12</div><div>
-      <div class="q">C2 · Qué incluye el Plan Anual · y producción de imágenes</div>
-      <div class="d">Sin cambios.</div></div></div>
-  </div>
-</section>
 
 <p class="pie">Pro Motion Sport Marketing · Dirección de producción · Recovery Therapy ·
   Preparado el 4 de diciembre de 2026 para la grabación del sábado 5.</p>
