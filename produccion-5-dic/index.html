@@ -1,0 +1,464 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recovery · Producción sábado 5 de diciembre</title>
+<style>
+:root{
+  --bg:#F6F2EA; --card:#FFFFFF; --card2:#FBF8F2; --bd:rgba(26,26,28,.14);
+  --t:#232120; --t2:#5E5951; --t3:#8B857B;
+  --rj:#C8102E; --am:#B07A00; --az:#1E6BA8; --vd:#1E7A4B;
+  --grad:linear-gradient(90deg,#F4782A,#FFD102 28%,#E41B2B 70%,#B3202C);
+  --sh:0 1px 2px rgba(26,26,28,.04),0 14px 34px -22px rgba(26,26,28,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);line-height:1.62;
+  font-family:"IBM Plex Sans","Helvetica Neue",Arial,system-ui,sans-serif;font-size:16.5px}
+.w{max-width:940px;margin:0 auto;padding:0 20px 110px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:11px;
+  font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--t3)}
+
+/* portada */
+.hero{padding:62px 0 34px}
+.hero .et{margin:0 0 16px}
+h1{font-size:clamp(30px,5.4vw,50px);line-height:1.04;letter-spacing:-.025em;margin:0 0 14px;font-weight:800}
+.hsub{font-size:clamp(17px,2.1vw,20px);color:var(--t2);max-width:660px;margin:0}
+.hsub b{color:var(--t);font-weight:600}
+hr.g{height:5px;border:0;border-radius:99px;background:var(--grad);width:88px;margin:0 0 26px}
+
+/* bloques */
+h2{font-size:clamp(21px,3vw,27px);letter-spacing:-.018em;margin:0 0 6px;font-weight:800}
+h2 .n{color:var(--rj);margin-right:10px;font-variant-numeric:tabular-nums}
+section{margin-top:52px}
+.intro{color:var(--t2);margin:0 0 22px;max-width:700px}
+
+.card{background:var(--card);border:1px solid var(--bd);border-radius:15px;
+  padding:24px 26px;box-shadow:var(--sh);margin-bottom:16px}
+.card h3{margin:0 0 8px;font-size:17px;letter-spacing:-.01em}
+.card p:last-child{margin-bottom:0}
+
+/* alerta */
+.alerta{background:#FFF6F3;border:1px solid rgba(200,16,46,.26);border-left:4px solid var(--rj);
+  border-radius:12px;padding:20px 24px;margin-bottom:16px}
+.alerta h3{margin:0 0 10px;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--rj)}
+.alerta ul{margin:0;padding-left:20px}
+.alerta li{margin:8px 0}
+
+/* agenda */
+.ag{border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--card)}
+.ag .row{display:grid;grid-template-columns:118px 1fr;gap:18px;padding:15px 22px;
+  border-top:1px solid var(--bd);align-items:start}
+.ag .row:first-child{border-top:0}
+.ag .h{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:14px;color:var(--rj);
+  font-variant-numeric:tabular-nums;padding-top:1px}
+.ag .row.b{background:var(--card2)}
+.ag .q{font-weight:650}
+.ag .d{color:var(--t2);font-size:15px;margin-top:2px}
+
+/* ficha de video */
+.vid{border:1px solid var(--bd);border-radius:16px;background:var(--card);
+  box-shadow:var(--sh);overflow:hidden;margin-bottom:26px}
+.vid .top{padding:22px 26px 20px;border-bottom:1px solid var(--bd);background:var(--card2)}
+.vid .top .k{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.11em;
+  text-transform:uppercase;padding:5px 11px;border-radius:99px;border:1px solid var(--bd);color:var(--t2)}
+.tag.r{border-color:rgba(200,16,46,.4);color:var(--rj)}
+.vid .top h3{margin:0 0 4px;font-size:23px;letter-spacing:-.018em;font-weight:800}
+.vid .top .du{color:var(--t3);font-size:14px}
+.vid .bd{padding:24px 26px}
+
+.meta{display:grid;gap:14px;margin:0 0 24px}
+.meta>div{border-left:2px solid var(--bd);padding-left:16px}
+.meta i{display:block;font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:10px;
+  font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--t3);margin-bottom:3px}
+.meta span{font-size:15.5px;color:var(--t2)}
+.meta b{color:var(--t)}
+
+.gan{background:#111113;color:#fff;border-radius:12px;padding:20px 24px;margin:0 0 24px}
+.gan .mono{color:rgba(255,255,255,.5)}
+.gan .f{font-size:clamp(19px,2.8vw,25px);font-weight:800;letter-spacing:-.015em;line-height:1.2;margin:8px 0 0}
+
+/* escaleta */
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead th{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--t3);padding:0 12px 9px;border-bottom:1px solid var(--bd)}
+tbody td{padding:14px 12px;border-bottom:1px solid var(--bd);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+td.tm{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--rj);white-space:nowrap;font-size:13px}
+td.dc{color:var(--t2)}
+td.dl{font-weight:600}
+td.rt{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--t2);white-space:pre-line;line-height:1.5}
+.scroll{overflow-x:auto}
+.scroll table{min-width:660px}
+
+/* solo guion */
+.lectura{background:#FFFDF8;border:2px solid var(--bd);border-radius:18px;padding:40px 42px;
+  box-shadow:var(--sh)}
+.lectura .tt{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--rj);margin:0 0 6px}
+.lectura h3{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
+.lectura .du{color:var(--t3);font-size:14px;margin:0 0 26px}
+.lectura p{font-size:clamp(20px,2.7vw,25px);line-height:1.55;margin:0 0 22px;color:#1A1A1C;
+  max-width:33em;font-weight:450}
+.lectura p:last-child{margin-bottom:0}
+.lectura .pausa{display:block;height:1px;background:var(--bd);margin:30px 0;max-width:120px}
+.lectura hr{border:0;border-top:1px dashed var(--bd);margin:44px 0 38px}
+
+/* lista tecnica */
+.tec{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.tec .b{background:var(--card);border:1px solid var(--bd);border-radius:13px;padding:20px 22px}
+.tec h4{margin:0 0 9px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--rj)}
+.tec ul{margin:0;padding-left:18px;font-size:15px;color:var(--t2)}
+.tec li{margin:7px 0}
+.tec b{color:var(--t)}
+
+.pie{margin-top:72px;padding-top:26px;border-top:1px solid var(--bd);color:var(--t3);font-size:14px}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .card,.vid,.ag,.tec .b,.lectura{box-shadow:none;break-inside:avoid}
+  section{break-inside:avoid-page}
+  .gan{background:#eee;color:#000}
+}
+@media(max-width:620px){
+  .ag .row{grid-template-columns:1fr;gap:4px}
+  .lectura{padding:28px 24px}
+  .vid .bd,.vid .top{padding-left:20px;padding-right:20px}
+}
+</style></head><body><div class="w">
+
+<div class="hero">
+  <p class="mono et">Pro Motion · Recovery Therapy · Dirección de producción</p>
+  <h1>Sábado 5 de diciembre<br>8:00 a 9:30</h1>
+  <p class="hsub">Dos videos con <b>Chris</b> frente a cámara, <b>Adrián</b> en cámara y sonido.
+    Noventa minutos para los dos. Todo lo que hay que decidir ya está decidido aquí abajo:
+    mañana solo se ejecuta.</p>
+</div>
+
+<section>
+  <hr class="g"><h2><span class="n">01</span>Lo que bloquea la grabación</h2>
+  <p class="intro">Tres cosas. Si alguna no está resuelta a las 8:00, el bloque se graba igual
+    pero hay que volver por él.</p>
+
+  <div class="alerta">
+    <h3>Resolver esta noche o apenas lleguen</h3>
+    <ul>
+      <li><b>La tarjeta física de Regala Salud tiene que estar impresa.</b> El video 1 se sostiene
+        sobre el objeto en la mano: sin tarjeta, el regalo no se ve real y la pieza pierde la mitad
+        de su fuerza. Si no llegó la impresión definitiva, sirve una muestra presentable —
+        pero tiene que haber algo que Chris sostenga.</li>
+      <li><b>Chris tiene que confirmar los tres precios.</b> Van en rótulo, no en voz, así que
+        un cambio no obliga a regrabar. Pero quedan publicados: $30, $30 y $39.</li>
+      <li><b>La comparación de precio del Plan Anual sigue sin confirmar.</b> El guion principal
+        no la usa. Hay una toma alternativa marcada más abajo que solo se graba si Chris confirma
+        el dato, y solo se monta si lo confirma por escrito.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Vestuario y espacio</h3>
+    <p>Uniforme nuevo, el mismo en los dos videos: se graban el mismo día y si cambia la ropa se
+      nota que es la misma sesión partida. Fondo con profundidad — que se vea la clínica detrás,
+      no una pared plana a treinta centímetros. Para el video 2, si se puede, la camilla o la zona
+      de evaluación en segundo plano.</p>
+  </div>
+</section>
+
+<section>
+  <hr class="g"><h2><span class="n">02</span>Minuto a minuto</h2>
+  <p class="intro">El orden importa: Regala Salud va primero porque es el que tiene fecha
+    encima y el que necesita la tarjeta en mano. Si el tiempo se va, el que se sacrifica es el 2.</p>
+
+  <div class="ag">
+    <div class="row"><div class="h">7:45</div><div>
+      <div class="q">Adrián monta</div>
+      <div class="d">Trípode, luz, micro. Que a las 8:00 esté listo para grabar, no empezando a armar.</div></div></div>
+    <div class="row b"><div class="h">8:00 – 8:10</div><div>
+      <div class="q">Encuadre y prueba de sonido</div>
+      <div class="d">Chris en posición. Se graban treinta segundos de prueba y se escuchan con audífonos antes de seguir. Nadie revisa el audio al final.</div></div></div>
+    <div class="row"><div class="h">8:10 – 8:20</div><div>
+      <div class="q">Chris lee los dos guiones en voz alta, dos veces</div>
+      <div class="d">No es para memorizar. Es para que las frases le salgan con su propio ritmo. Si alguna línea no le suena natural, se cambia ahora — no durante la toma.</div></div></div>
+    <div class="row b"><div class="h">8:20 – 8:50</div><div>
+      <div class="q">Video 1 · Regala Salud</div>
+      <div class="d">Cuatro bloques, tres tomas por bloque. Plano medio primero, después el cerrado del mismo bloque.</div></div></div>
+    <div class="row"><div class="h">8:50 – 9:20</div><div>
+      <div class="q">Video 2 · Plan Anual Deportivo</div>
+      <div class="d">Cinco bloques, tres tomas por bloque. Más la toma alternativa de precio, solo si Chris confirmó el dato.</div></div></div>
+    <div class="row b"><div class="h">9:20 – 9:30</div><div>
+      <div class="q">Recursos</div>
+      <div class="d">Tarjeta sobre la camilla, manos escribiendo la dedicatoria, detalle del uniforme, Chris caminando por el pasillo. Sin audio, cinco segundos cada uno. Esto es lo que salva el montaje.</div></div></div>
+  </div>
+</section>
+
+<section>
+  <hr class="g"><h2><span class="n">03</span>Video 1 · Regala Salud</h2>
+
+  <div class="vid">
+    <div class="top">
+      <div class="k"><span class="tag r">Prioritario</span><span class="tag">35 segundos</span>
+        <span class="tag">Vertical 9:16</span><span class="tag">Publica lunes 7</span></div>
+      <h3>La que nunca pide nada</h3>
+      <div class="du">Chris a cámara · tarjeta física en mano · cuatro bloques</div>
+    </div>
+    <div class="bd">
+
+      <div class="meta">
+        <div><i>Objetivo</i><span>Vender tarjetas de regalo durante todo diciembre y captar pacientes
+          nuevos: <b>quien recibe la tarjeta casi nunca es quien ya viene a Recovery</b>.</span></div>
+        <div><i>A quién le habla</i><span>Al que compra, no al que se trata. Alguien que está trabado
+          con un regalo y no sabe qué dar. <b>El valor que recibe es dejar de dar vueltas.</b></span></div>
+        <div><i>Estrategia</i><span>El video no lleva el catálogo, lleva el concepto. En treinta y cinco
+          segundos no caben tres precios, tres duraciones y las condiciones; si entra todo, no queda nada.
+          El video instala una sola idea y manda al mensaje directo. <b>El detalle completo vive en el
+          carrusel.</b></span></div>
+        <div><i>Por qué así</i><span>Regla de 3: tres personas reconocibles, tres tarjetas, una sola
+          acción. El arranque no vende, <b>describe a alguien</b> — y quien la reconoce ya no se va.</span></div>
+      </div>
+
+      <div class="gan">
+        <div class="mono">Gancho · segundo 0</div>
+        <p class="f">«La persona más difícil de tu lista es la que nunca pide nada.»</p>
+      </div>
+
+      <div class="scroll"><table>
+        <thead><tr><th style="width:74px">Tiempo</th><th style="width:30%">Qué se ve</th>
+          <th style="width:38%">Qué dice Chris</th><th>Rótulo</th></tr></thead>
+        <tbody>
+        <tr><td class="tm">0 – 5 s</td>
+          <td class="dc">Plano medio. Chris sostiene las tres tarjetas en abanico y las baja fuera de cuadro al terminar la frase.</td>
+          <td class="dl">La persona más difícil de tu lista es la que nunca pide nada.</td>
+          <td class="rt">LA QUE NUNCA PIDE NADA</td></tr>
+        <tr><td class="tm">5 – 8 s</td>
+          <td class="dc">Mismo plano. Tono bajo, casi en confianza.</td>
+          <td class="dl">Esto no es para toda tu lista. Es para esa.</td>
+          <td class="rt">SOLO PARA ESA</td></tr>
+        <tr><td class="tm">8 – 17 s</td>
+          <td class="dc">Plano cerrado, hombros arriba. Tres frases, tres respiraciones. Que mire a cámara en la última.</td>
+          <td class="dl">La que lleva meses diciendo que le duele el cuello. La que termina el día con la espalda dura. La que cuida a todos. Y nadie la cuida a ella.</td>
+          <td class="rt">YA SABES QUIÉN ES</td></tr>
+        <tr><td class="tm">17 – 27 s</td>
+          <td class="dc">Vuelve a plano medio. Levanta una tarjeta por nombre, tres movimientos limpios y separados. Pausa entre nombre y nombre.</td>
+          <td class="dl">Para cada una hay una tarjeta. Recovery Neck. Recovery Back. Y Recovery Relax, masaje de cuerpo completo.</td>
+          <td class="rt">RECOVERY NECK · $30
+RECOVERY BACK · $30
+RECOVERY RELAX · $39</td></tr>
+        <tr><td class="tm">27 – 32 s</td>
+          <td class="dc">Detalle de la tarjeta: el espacio de la dedicatoria en cuadro. Se puede montar sobre el recurso de las manos escribiendo.</td>
+          <td class="dl">Una hora. Con su nombre y tu dedicatoria. Tres meses para usarla.</td>
+          <td class="rt">60 MIN · 3 MESES DE VIGENCIA</td></tr>
+        <tr><td class="tm">32 – 35 s</td>
+          <td class="dc">De vuelta a cámara. Sonrisa corta, nada de cierre vendedor.</td>
+          <td class="dl">Escríbenos y te la dejamos lista hoy.</td>
+          <td class="rt">ESCRÍBENOS POR MENSAJE DIRECTO</td></tr>
+        </tbody></table></div>
+
+      <div class="card" style="margin-top:22px;background:var(--card2)">
+        <h3>Dos cosas que no se pueden perder en la toma</h3>
+        <p>La tarjeta tiene que <b>entrar y salir de cuadro</b>, no quedarse quieta: el movimiento
+          es lo que hace que el objeto se lea como regalo y no como folleto. Y los tres nombres van
+          <b>separados por una pausa real</b> — si se dicen de corrido, el espectador no retiene ninguno.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <hr class="g"><h2><span class="n">04</span>Video 2 · Plan Anual Deportivo</h2>
+
+  <div class="vid">
+    <div class="top">
+      <div class="k"><span class="tag r">Prioritario</span><span class="tag">45 segundos</span>
+        <span class="tag">Vertical 9:16</span><span class="tag">Publica miércoles 9</span></div>
+      <h3>¿Con qué cuerpo?</h3>
+      <div class="du">Chris a cámara · zona de evaluación al fondo · cinco bloques</div>
+    </div>
+    <div class="bd">
+
+      <div class="meta">
+        <div><i>Objetivo</i><span>Vender membresías de $320 entre diciembre y el cierre de enero,
+          aprovechando que <b>el deportista planifica su año justo en estas semanas</b>.</span></div>
+        <div><i>A quién le habla</i><span>Al que corre o entrena en serio y va al fisio solo cuando
+          ya le duele. <b>No sabe que tiene un problema</b>, y por eso el video no abre vendiendo:
+          abre abriéndole un hueco.</span></div>
+        <div><i>Estrategia</i><span>No se vende como descuento, se vende como previsión. El área
+          deportiva es el fuerte de Recovery y hoy no tiene ninguna oferta recurrente: cada paciente
+          vuelve cuando se lesiona. <b>La membresía convierte una relación reactiva en una de
+          mantenimiento</b> — más barata para él, más estable para la clínica.</span></div>
+        <div><i>Por qué así</i><span>El problema invisible. La objeción real no es el precio, es
+          «yo no me he lesionado». El guion la mata en el segundo ocho, antes de que alcance a
+          formularse: <b>el cuerpo avisa tarde</b>.</span></div>
+      </div>
+
+      <div class="gan">
+        <div class="mono">Gancho · segundo 0</div>
+        <p class="f">«Ya sabes qué vas a correr el próximo año. No sabes con qué cuerpo.»</p>
+      </div>
+
+      <div class="scroll"><table>
+        <thead><tr><th style="width:74px">Tiempo</th><th style="width:30%">Qué se ve</th>
+          <th style="width:38%">Qué dice Chris</th><th>Rótulo</th></tr></thead>
+        <tbody>
+        <tr><td class="tm">0 – 5 s</td>
+          <td class="dc">Plano cerrado desde el primer fotograma, hombros arriba. Directo, sin saludo. La segunda frase baja de volumen.</td>
+          <td class="dl">Ya sabes qué vas a correr el próximo año. No sabes con qué cuerpo.</td>
+          <td class="rt">¿CON QUÉ CUERPO?</td></tr>
+        <tr><td class="tm">5 – 8 s</td>
+          <td class="dc">Mismo plano. Que lo diga como quien reconoce un límite, no como quien se disculpa.</td>
+          <td class="dl">Y no, una evaluación no te evita lesionarte.</td>
+          <td class="rt">—</td></tr>
+        <tr><td class="tm">8 – 16 s</td>
+          <td class="dc">Abre a plano medio. Se ve la camilla o la zona de evaluación detrás.</td>
+          <td class="dl">Te avisa antes. El cuerpo no avisa cuando se está sobrecargando. Avisa cuando ya se rompió.</td>
+          <td class="rt">AVISA CUANDO YA SE ROMPIÓ</td></tr>
+        <tr><td class="tm">16 – 20 s</td>
+          <td class="dc">Mismo plano. Una pausa antes de «quédate».</td>
+          <td class="dl">Si este año te lesionaste una vez y lo dejaste pasar, quédate.</td>
+          <td class="rt">—</td></tr>
+        <tr><td class="tm">20 – 32 s</td>
+          <td class="dc">Montaje sobre rótulos y recursos de la clínica. La voz sigue corrida: se graba de un tirón aunque después se cubra.</td>
+          <td class="dl">Por eso armamos el Plan Anual. Una evaluación al empezar el año. Y una atención cada mes, los doce meses: tratamiento o descarga, según cómo llegues.</td>
+          <td class="rt">EVALUACIÓN INICIAL
++ 12 ATENCIONES MENSUALES</td></tr>
+        <tr><td class="tm">32 – 39 s</td>
+          <td class="dc">Rótulos uno por uno, entrando con la voz. Que no se adelanten.</td>
+          <td class="dl">Descuento en SmartFit. Los servicios nuevos que lleguen este año, sin costo extra. Y si te lesionas, veinticinco por ciento menos en el tratamiento.</td>
+          <td class="rt">SMARTFIT · SERVICIOS NUEVOS
+25 % SI TE LESIONAS</td></tr>
+        <tr><td class="tm">39 – 45 s</td>
+          <td class="dc">Vuelve a cámara, plano medio. La cifra se dice limpia, con la música abajo.</td>
+          <td class="dl">Trescientos veinte dólares por los doce meses. Escríbenos y asegura tu cupo: cierra a fin de enero.</td>
+          <td class="rt">$320 AL AÑO
+CIERRA EN ENERO</td></tr>
+        </tbody></table></div>
+
+      <div class="alerta" style="margin-top:22px">
+        <h3>Toma alternativa · solo si Chris confirma</h3>
+        <p style="margin:0">Si Chris confirma que un deportista que va suelto gasta cerca de $400 al año,
+          se graba esta versión del cierre como <b>toma aparte</b>, sin borrar la principal:</p>
+        <p style="margin:12px 0 0"><b>«Trescientos veinte dólares por los doce meses. Si vas suelto,
+          un par de visitas ya te cuestan casi cuatrocientos.»</b></p>
+        <p style="margin:12px 0 0;font-size:15px;color:var(--t2)">Se monta <b>solo</b> si el dato queda
+          confirmado por escrito. Si alguien saca la cuenta y no cuadra, el daño es peor que no haber
+          dado cifras. Cuesta diez segundos grabarla y deja la decisión para después.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <hr class="g"><h2><span class="n">05</span>Solo guion</h2>
+  <p class="intro">Esta sección es para Chris. Nada de planos, nada de rótulos, nada de tiempos.
+    Solo lo que tiene que decir. Las líneas vacías son pausas: ahí respira.</p>
+
+  <div class="lectura">
+    <p class="tt">Video 1</p>
+    <h3>Regala Salud</h3>
+    <p class="du">Tarjetas en la mano. Tono de quien da una idea, no de quien vende.</p>
+
+    <p>La persona más difícil de tu lista es la que nunca pide nada.</p>
+    <span class="pausa"></span>
+    <p>Esto no es para toda tu lista. Es para esa.</p>
+    <span class="pausa"></span>
+    <p>La que lleva meses diciendo que le duele el cuello. La que termina el día con la espalda dura.
+      La que cuida a todos. Y nadie la cuida a ella.</p>
+    <span class="pausa"></span>
+    <p>Para cada una hay una tarjeta. Recovery Neck. Recovery Back. Y Recovery Relax, masaje de
+      cuerpo completo.</p>
+    <span class="pausa"></span>
+    <p>Una hora. Con su nombre y tu dedicatoria. Tres meses para usarla.</p>
+    <span class="pausa"></span>
+    <p>Escríbenos y te la dejamos lista hoy.</p>
+
+    <hr>
+
+    <p class="tt">Video 2</p>
+    <h3>Plan Anual Deportivo</h3>
+    <p class="du">Tono directo, de colega a colega. La cifra del final se dice despacio.</p>
+
+    <p>Ya sabes qué vas a correr el próximo año. No sabes con qué cuerpo.</p>
+    <span class="pausa"></span>
+    <p>Y no, una evaluación no te evita lesionarte.</p>
+    <span class="pausa"></span>
+    <p>Te avisa antes. El cuerpo no avisa cuando se está sobrecargando. Avisa cuando ya se rompió.</p>
+    <span class="pausa"></span>
+    <p>Si este año te lesionaste una vez y lo dejaste pasar, quédate.</p>
+    <span class="pausa"></span>
+    <p>Por eso armamos el Plan Anual. Una evaluación al empezar el año. Y una atención cada mes,
+      los doce meses: tratamiento o descarga, según cómo llegues.</p>
+    <span class="pausa"></span>
+    <p>Descuento en SmartFit. Los servicios nuevos que lleguen este año, sin costo extra.
+      Y si te lesionas, veinticinco por ciento menos en el tratamiento.</p>
+    <span class="pausa"></span>
+    <p>Trescientos veinte dólares por los doce meses. Escríbenos y asegura tu cupo:
+      cierra a fin de enero.</p>
+  </div>
+</section>
+
+<section>
+  <hr class="g"><h2><span class="n">06</span>Para Adrián</h2>
+  <p class="intro">Un solo talento, una sola cámara y noventa minutos. Todo lo de abajo existe para
+    que el montaje no dependa de la suerte.</p>
+
+  <div class="tec">
+    <div class="b"><h4>Cámara</h4><ul>
+      <li>Vertical <b>9:16</b>, 4K si da, <b>25 fps</b> fijo — no automático.</li>
+      <li><b>Dos encuadres por bloque:</b> plano medio y plano cerrado del mismo texto. Es la única
+        forma de cortar sin saltos teniendo una cámara.</li>
+      <li>Ojos en el <b>tercio superior</b>, aire arriba pero poco. Nada de aire a los lados.</li>
+      <li>Enfoque <b>manual</b> una vez fijado. El autofoco busca justo cuando ella gesticula.</li>
+      <li><b>Tres tomas por bloque.</b> La tercera suele ser la buena: para entonces ya dejó de leer.</li>
+    </ul></div>
+
+    <div class="b"><h4>Sonido</h4><ul>
+      <li>Micro de solapa en Chris. Si no hay, cámara a menos de un metro y <b>nada de aire acondicionado</b>.</li>
+      <li>Prueba real a las 8:05, <b>escuchada con audífonos</b>. No se revisa al final.</li>
+      <li><b>Dos segundos de silencio</b> antes y después de cada toma. Sin eso no hay dónde cortar.</li>
+      <li>Treinta segundos de <b>sala vacía</b> al terminar, para limpiar ruido en edición.</li>
+    </ul></div>
+
+    <div class="b"><h4>Luz</h4><ul>
+      <li>Ventana a <b>45 grados</b>, Chris mirando hacia la luz. Nunca la ventana detrás.</li>
+      <li>Fondo con <b>profundidad</b>: que se vea clínica, no pared.</li>
+      <li>Ojo con los <b>reflejos del uniforme</b> y con cualquier superficie brillante detrás.</li>
+    </ul></div>
+
+    <div class="b"><h4>Recursos · 9:20 a 9:30</h4><ul>
+      <li>Tarjeta apoyada sobre la camilla, cámara acercándose.</li>
+      <li>Manos escribiendo la dedicatoria.</li>
+      <li>Las tres tarjetas en abanico, giro lento.</li>
+      <li>Chris caminando por el pasillo, de espaldas.</li>
+      <li>Detalle del logo en el uniforme nuevo.</li>
+      <li>Cinco segundos cada uno, <b>sin audio</b>.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <hr class="g"><h2><span class="n">07</span>Cómo queda el mes</h2>
+  <p class="intro">El video 1 estaba previsto para hoy viernes 4 y no se grabó a tiempo. Así se
+    recupera sin perder la campaña.</p>
+
+  <div class="ag">
+    <div class="row"><div class="h">Sáb 5</div><div>
+      <div class="q">Grabación · 8:00 a 9:30</div>
+      <div class="d">Los dos videos.</div></div></div>
+    <div class="row b"><div class="h">Sáb 5</div><div>
+      <div class="q">C1 · El catálogo de Regala Salud</div>
+      <div class="d">Se publica igual, como estaba. No depende de la grabación y evita que la campaña quede muda el fin de semana, que es justo cuando la gente decide qué regala.</div></div></div>
+    <div class="row"><div class="h">Lun 7</div><div>
+      <div class="q">V1 · Regala Salud</div>
+      <div class="d">Se edita sábado y domingo. Lunes por la mañana rinde más que un domingo.</div></div></div>
+    <div class="row b"><div class="h">Mié 9</div><div>
+      <div class="q">V2 · Plan Anual Deportivo</div>
+      <div class="d">Sin cambios: ya queda grabado con tres días de margen.</div></div></div>
+    <div class="row"><div class="h">Sáb 12</div><div>
+      <div class="q">C2 · Qué incluye el Plan Anual · y producción de imágenes</div>
+      <div class="d">Sin cambios.</div></div></div>
+  </div>
+</section>
+
+<p class="pie">Pro Motion Sport Marketing · Dirección de producción · Recovery Therapy ·
+  Preparado el 4 de diciembre de 2026 para la grabación del sábado 5.</p>
+
+</div></body></html>
