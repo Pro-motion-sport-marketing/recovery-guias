@@ -56,6 +56,15 @@ padding:4px 10px 5px;border-radius:99px;white-space:nowrap}
 .c-n{background:#F0EDE6;color:var(--t2);border:1px solid var(--bd)}
 .c-pov{background:#111113;color:#fff;border:1px solid #111113}
 
+.pct{display:grid;gap:11px;margin:0 0 16px}
+.pct .f{display:grid;grid-template-columns:52px 160px 1fr;gap:15px;align-items:center}
+.pct .n{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:18px;color:var(--rj);
+text-align:right;font-variant-numeric:tabular-nums}
+.pct .bar{height:21px;border-radius:7px;background:#EDE7DC;overflow:hidden;position:relative}
+.pct .bar i{position:absolute;inset:0 auto 0 0;display:block;border-radius:7px}
+.pct .lb{font-size:14.5px;font-weight:600;color:var(--t);line-height:1.35}
+@media(max-width:620px){.pct .f{grid-template-columns:46px 1fr;row-gap:5px}.pct .lb{grid-column:2}}
+
 .proy{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;
 margin:0 0 12px;box-shadow:var(--sh)}
 .proy .ct{padding:15px 20px;border-bottom:1px solid var(--bd);background:var(--card2)}
@@ -140,6 +149,7 @@ details.es li b{color:var(--t)}
 font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
 .tomas .u b{display:block;font-size:15px;letter-spacing:-.01em;margin-bottom:4px}
 .tomas .u span{display:block;font-size:13.5px;color:var(--t2);line-height:1.42}
+.tomas .u u{display:block;text-decoration:none;margin-top:10px;padding-top:9px;border-top:1px solid var(--bd);font-size:11px;font-weight:700;font-family:"IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--t3)}
 
 .card{background:var(--card);border:1px solid var(--bd);border-radius:13px;padding:18px 20px;
 box-shadow:var(--sh);margin-bottom:12px}
@@ -342,11 +352,11 @@ Lo que tienen que decir a cámara se graba después de las 10, cuando ya no depe
 se llega, se sacan las cinco, se pasa a la siguiente.</p>
 
 <div class="tomas">
-<div class="u"><i>Toma A</i><b>El equipo solo</b><span>Plano general, encendido y limpio. Sin nadie en cuadro.</span></div>
-<div class="u"><i>Toma B</i><b>Otro ángulo</b><span>El mismo equipo lateral, picado o desde atrás.</span></div>
-<div class="u"><i>Toma C</i><b>El detalle en uso</b><span>Manos con el aplicador, el cabezal o la pantalla. Sin rostro.</span></div>
-<div class="u"><i>Toma D</i><b>Con el paciente</b><span>Plano abierto, especialista y paciente. De perfil o desde atrás.</span></div>
-<div class="u"><i>Toma E</i><b>POV Action Cam</b><span>Punto de vista de quien recibe o usa el equipo. Una o dos, no más.</span></div>
+<div class="u"><i>Toma A</i><b>El equipo solo</b><span>Plano general, encendido y limpio. Sin nadie en cuadro.</span><u>Va al 30 %</u></div>
+<div class="u"><i>Toma B</i><b>Otro ángulo</b><span>El mismo equipo lateral, picado o desde atrás.</span><u>Va al 30 %</u></div>
+<div class="u"><i>Toma C</i><b>El detalle en uso</b><span>Manos con el aplicador, el cabezal o la pantalla. Sin rostro.</span><u>Va al 35 %</u></div>
+<div class="u"><i>Toma D</i><b>Con el paciente</b><span>Plano abierto, especialista y paciente. De perfil o desde atrás.</span><u>Va al 25 %</u></div>
+<div class="u"><i>Toma E</i><b>POV Action Cam</b><span>Punto de vista de quien recibe o usa el equipo. Una o dos, no más.</span><u>Va al 35 %</u></div>
 </div>
 
 <div class="card" style="margin-top:14px">
@@ -358,6 +368,33 @@ La C, la D y la E se anotan como pendientes.</p>
 
 <section id="camara">
 <hr class="g"><h2><span class="n">05</span>Cámaras y reglas fijas</h2>
+<p class="intro">Esta es la mezcla que pidió Recovery, y es la que manda sobre todo lo demás.
+No hay que ir contándola durante la jornada: si cada estación se graba con las cinco tomas
+de la sección 04, la proporción sale sola.</p>
+
+<div class="pct">
+<div class="f"><div class="n">30 %</div><div class="bar">
+<i style="width:30%;background:linear-gradient(90deg,#F4782A,#E8902A)"></i></div>
+<div class="lb">Instalaciones y equipos sin personas</div></div>
+<div class="f"><div class="n">35 %</div><div class="bar">
+<i style="width:35%;background:linear-gradient(90deg,#E41B2B,#B3202C)"></i></div>
+<div class="lb">Manos, procedimientos, uniformes y detalles</div></div>
+<div class="f"><div class="n">25 %</div><div class="bar">
+<i style="width:25%;background:linear-gradient(90deg,#1E6BA8,#17507D)"></i></div>
+<div class="lb">Perfiles, espaldas e interacción con la paciente</div></div>
+<div class="f"><div class="n">10 %</div><div class="bar">
+<i style="width:10%;background:linear-gradient(90deg,#1E7A4B,#155A37)"></i></div>
+<div class="lb">Rostros identificables y equipo completo</div></div>
+</div>
+
+<div class="card">
+<h3>Dónde sale cada porcentaje</h3>
+<p>El <b>30 %</b> sale de las tomas A y B de cada estación, y se completa con los espacios
+vacíos de después de las 10. El <b>35 %</b> es la toma C y la POV. El <b>25 %</b> es la toma D.
+Y el <b>10 %</b> es el bloque de retratos y la foto de equipo de las 9:45 — por eso es el
+único que tiene hora fija.</p>
+</div>
+
 
 <div class="tec">
 <div class="b"><h4>Adrián</h4><ul>
@@ -450,7 +487,7 @@ Noventa segundos entre ambas. No hay que memorizarlo: se lee en voz alta un par 
 <p>Y en diez años aprendes algo: que detrás de cada dolor hay una historia distinta. Por eso
 aquí nadie recibe el mismo tratamiento que el de al lado.</p>
 <span class="pausa"></span>
-<p>No somos un consultorio con un fisioterapeuta que hace de todo. Somos un equipo.</p>
+<p>No somos un consultorio con un fisioterapeuta que hace de todo. Somos un equipo multidisciplinario, y eso en la práctica significa algo muy concreto.</p>
 <p>Cada especialidad tiene a alguien formado específicamente en eso: terapia de mano, suelo
 pélvico, biomecánica, traumatología, articulación temporomandibular, fisioterapia deportiva.</p>
 <p>Cuando tu caso necesita dos miradas, las dos están en el mismo lugar.</p>
