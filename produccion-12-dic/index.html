@@ -56,6 +56,25 @@ padding:4px 10px 5px;border-radius:99px;white-space:nowrap}
 .c-n{background:#F0EDE6;color:var(--t2);border:1px solid var(--bd)}
 .c-pov{background:#111113;color:#fff;border:1px solid #111113}
 
+.doce{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
+@media(max-width:700px){.doce{grid-template-columns:1fr}}
+.doce .cj{background:var(--card);border:1px solid var(--bd);border-radius:14px;
+padding:17px 19px;box-shadow:var(--sh)}
+.doce .cj.m{border-top:4px solid var(--mt)} .doce .cj.d{border-top:4px solid var(--dn)}
+.doce .cj h4{margin:0 0 2px;font-size:15.5px;letter-spacing:-.01em}
+.doce .cj .hh{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:700;
+color:var(--t3);letter-spacing:.05em;margin-bottom:11px}
+.doce ol{margin:0;padding-left:0;list-style:none}
+.doce .cj.m ol{counter-reset:e 0}
+.doce .cj.d ol{counter-reset:e 8}
+.doce li{counter-increment:e;position:relative;padding:6px 0 6px 31px;font-size:14.5px;
+border-bottom:1px solid var(--bd)}
+.doce li:last-child{border-bottom:0}
+.doce li::before{content:counter(e);position:absolute;left:0;top:6px;width:21px;height:21px;
+border-radius:6px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;
+display:flex;align-items:center;justify-content:center;color:#fff}
+.doce .cj.m li::before{background:var(--mt)} .doce .cj.d li::before{background:var(--dn)}
+
 .pct{display:grid;gap:11px;margin:0 0 16px}
 .pct .f{display:grid;grid-template-columns:52px 160px 1fr;gap:15px;align-items:center}
 .pct .n{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:18px;color:var(--rj);
@@ -279,6 +298,43 @@ limpios de barrido.</span></div>
 <div class="c"><i>Lo que sí entra</i><b>12</b>
 <span>Doce estaciones completas, con sus cinco tomas cada una. Son las de la
 sección 06, en ese orden.</span></div>
+</div>
+
+<div class="card">
+<h3>Lo que sugerimos cubrir mañana</h3>
+<p>Estas doce salen primero por una razón: son <b>los equipos que más diferencian a Recovery</b>,
+las especialidades de quienes van a estar, y las áreas que se pueden mostrar en uso. Lo que no
+está en esta lista no es menos importante — es lo que no cabe hoy.</p>
+</div>
+
+<div class="doce">
+<div class="cj m"><h4>Con Martina · dos cámaras</h4>
+<div class="hh">8:05 – 9:15 · 8 estaciones</div>
+<ol>
+<li>Tecarterapia</li>
+<li>Láser de alta intensidad</li>
+<li>Ondas de choque</li>
+<li>Crioterapia focalizada con CO₂</li>
+<li>Ecografía musculoesquelética</li>
+<li>Presoterapia</li>
+<li>ATM y región craneocervical · Chris</li>
+<li>Suelo pélvico · Cintia</li>
+</ol></div>
+
+<div class="cj d"><h4>Con Daniel · solo Adrián</h4>
+<div class="hh">9:15 – 9:45 · 4 estaciones</div>
+<ol>
+<li>Evaluación deportiva</li>
+<li>Área cardiovascular en uso</li>
+<li>Musculación</li>
+<li>Descarga muscular y percusión</li>
+</ol>
+<p style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--bd);
+font-size:13.5px;color:var(--t2)"><b>9:45 – 10:00</b> · retratos de cada profesional
+y foto de equipo completo. Es lo único que exige a todos a la vez.</p>
+<p style="margin:9px 0 0;font-size:13.5px;color:var(--t2)"><b>Después de las 10:00</b>, ya sin
+el equipo de Recovery: los espacios vacíos y los guiones de Chris y Cintia.</p>
+</div>
 </div>
 
 <div class="card">
