@@ -56,6 +56,33 @@ padding:4px 10px 5px;border-radius:99px;white-space:nowrap}
 .c-n{background:#F0EDE6;color:var(--t2);border:1px solid var(--bd)}
 .c-pov{background:#111113;color:#fff;border:1px solid #111113}
 
+.proy{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;
+margin:0 0 12px;box-shadow:var(--sh)}
+.proy .ct{padding:15px 20px;border-bottom:1px solid var(--bd);background:var(--card2)}
+.proy .ct b{font-size:15.5px;letter-spacing:-.01em}
+.proy .ct span{display:block;font-size:13.5px;color:var(--t2);margin-top:2px}
+.proy .fl{display:grid;grid-template-columns:1fr 72px;gap:14px;padding:9px 20px;
+border-bottom:1px solid var(--bd);font-size:14.5px;align-items:baseline}
+.proy .fl:last-child{border-bottom:0}
+.proy .fl i{font-style:normal;color:var(--t2)}
+.proy .fl em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-weight:700;
+font-size:13.5px;text-align:right;color:var(--t);white-space:nowrap}
+.proy .fl.tot{background:#FFF4F2}
+.proy .fl.tot i{color:var(--t);font-weight:650}
+.proy .fl.tot em{color:var(--rj);font-size:15.5px}
+
+.sumas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(192px,1fr));margin:0 0 12px}
+.sumas div{background:var(--card);border:1px solid var(--bd);border-radius:12px;
+padding:15px 17px;border-top:4px solid var(--t3)}
+.sumas div.a{border-top-color:var(--rj)} .sumas div.b{border-top-color:var(--am)}
+.sumas div.c{border-top-color:var(--vd)}
+.sumas i{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.14em;
+text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.sumas b{display:block;font-family:"IBM Plex Mono",monospace;font-size:25px;font-weight:700;
+line-height:1;margin-bottom:6px}
+.sumas div.a b{color:var(--rj)} .sumas div.b b{color:var(--am)} .sumas div.c b{color:var(--vd)}
+.sumas span{display:block;font-size:13.5px;color:var(--t2);line-height:1.42}
+
 .leyenda{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .leyenda div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px}
 .leyenda p{margin:8px 0 0;font-size:14px;color:var(--t2);line-height:1.45}
@@ -191,11 +218,44 @@ Nunca más de dos: es el cierre, no el plato fuerte.</p></div>
 </div>
 
 <div class="aviso" style="margin-top:14px">
-<h3>En dos horas no entra la clínica completa</h3>
-<p>Hay unas 24 estaciones posibles entre equipos, especialidades y áreas. Mañana salen
-<b>doce</b>, más los espacios vacíos y la foto de equipo.</p>
-<p>Esto se dice <b>a las 8:00</b>, no a las 10:00. Lo que no se alcance queda en la lista
-de la sección 06 y se graba otro día.</p>
+<h3>En dos horas entran doce estaciones, no la clínica entera</h3>
+<p>Cuando se habló de dos horas todavía no teníamos el inventario completo. El brief trajo
+<b>once equipos, siete especialidades y seis áreas</b>, y cinco equipos más por confirmar.
+Eso son unas <b>24 estaciones</b>, casi el doble de lo que se podía suponer.</p>
+<p>No es que se grabe lento: es que hay más clínica de la que se pensaba. Y esto se dice
+<b>a las 8:00</b>, no a las 10:00.</p>
+</div>
+
+<div class="proy">
+<div class="ct"><b>Lo que toma una estación, con las dos cámaras encima</b>
+<span>Foto y video, horizontal y vertical, con y sin rostro.</span></div>
+<div class="fl"><i>Montar: encuadrar, encender el equipo, colocar a la paciente, cables fuera</i><em>2:00</em></div>
+<div class="fl"><i>Tomas A y B · el equipo solo, dos ángulos</i><em>1:30</em></div>
+<div class="fl"><i>Toma C · el detalle en manos, con rostro y sin rostro</i><em>1:30</em></div>
+<div class="fl"><i>Toma D · abierta con la paciente, con rostro y sin rostro</i><em>2:00</em></div>
+<div class="fl"><i>Toma E · POV con la Action Cam</i><em>1:00</em></div>
+<div class="fl"><i>Cambiar de sala y volver a montar</i><em>1:30</em></div>
+<div class="fl tot"><i>Una estación, de principio a fin</i><em>9:30</em></div>
+</div>
+
+<div class="sumas">
+<div class="a"><i>Lo que pide el brief</i><b>4 h 45</b>
+<span>24 estaciones a nueve minutos y medio, más montaje, espacios vacíos, retratos
+y foto de equipo. Eso es media jornada, no dos horas.</span></div>
+<div class="b"><i>La ventana de mañana</i><b>2 h 00</b>
+<span>Menos cinco minutos de arranque y quince de rostros, quedan cien minutos
+limpios de barrido.</span></div>
+<div class="c"><i>Lo que sí entra</i><b>12</b>
+<span>Doce estaciones completas, con sus cinco tomas cada una. Son las de la
+sección 06, en ese orden.</span></div>
+</div>
+
+<div class="card">
+<h3>La recomendación</h3>
+<p>Arrancamos por esas doce y no se negocia el orden. <b>Si el ritmo acompaña, seguimos
+bajando por la lista</b> — nadie tiene que parar a las 10 si el equipo puede seguir.
+Pero si se para en punto, la jornada igual cumplió: lo que quedó sin marcar es la lista
+de la siguiente producción, no una falla de esta.</p>
 </div>
 </section>
 
