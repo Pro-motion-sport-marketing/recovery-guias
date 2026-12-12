@@ -2,632 +2,434 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Recovery · Producción sábado 12 de diciembre</title>
 <style>
-:root{
-  --bg:#F6F2EA; --card:#FFFFFF; --card2:#FBF8F2; --bd:rgba(26,26,28,.14);
-  --t:#232120; --t2:#5E5951; --t3:#8B857B;
-  --rj:#C8102E; --am:#B07A00; --az:#1E6BA8; --vd:#1E7A4B;
-  --grad:linear-gradient(90deg,#F4782A,#FFD102 28%,#E41B2B 70%,#B3202C);
-  --sh:0 1px 2px rgba(26,26,28,.04),0 14px 34px -22px rgba(26,26,28,.35);
-}
+:root{--bg:#F6F2EA;--card:#FFF;--card2:#FBF8F2;--bd:rgba(26,26,28,.14);
+--t:#232120;--t2:#5E5951;--t3:#8B857B;--rj:#C8102E;--am:#B07A00;--az:#1E6BA8;--vd:#1E7A4B;
+--mt:#B4165C;--dn:#1E6BA8;
+--grad:linear-gradient(90deg,#F4782A,#FFD102 28%,#E41B2B 70%,#B3202C);
+--sh:0 1px 2px rgba(26,26,28,.04),0 14px 34px -22px rgba(26,26,28,.35)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--t);line-height:1.62;
-  font-family:"IBM Plex Sans","Helvetica Neue",Arial,system-ui,sans-serif;font-size:16.5px}
-.w{max-width:940px;margin:0 auto;padding:0 20px 110px}
-.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:11px;
-  font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--t3)}
+body{margin:0;background:var(--bg);color:var(--t);line-height:1.58;
+font-family:"IBM Plex Sans","Helvetica Neue",Arial,system-ui,sans-serif;font-size:16px}
+.w{max-width:940px;margin:0 auto;padding:0 18px 100px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
 
-/* marca y datos */
-.marca{display:flex;align-items:center;gap:14px;margin:0 0 26px}
-.marca img{height:46px;width:auto;display:block}
-.marca .div{width:1px;height:30px;background:var(--bd)}
-.marca .ag{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--t3);line-height:1.35;background:none;border:0;padding:0;box-shadow:none;display:block}
-.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:22px 0 4px;
-  background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;
-  box-shadow:var(--sh)}
-.datos div{padding:16px 18px;border-right:1px solid var(--bd)}
-.datos div:last-child{border-right:0}
-.datos i{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.15em;
-  text-transform:uppercase;color:var(--t3);margin-bottom:5px}
-.datos b{display:block;font-size:17px;line-height:1.3;letter-spacing:-.01em}
-.datos span{display:block;font-size:13.5px;color:var(--t2);margin-top:2px}
-@media(max-width:700px){.datos{grid-template-columns:1fr}
-  .datos div{border-right:0;border-bottom:1px solid var(--bd)}
-  .datos div:last-child{border-bottom:0}}
-
-/* navegacion */
-.nav{position:sticky;top:0;z-index:50;background:rgba(246,242,234,.94);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);margin:0 -20px}
-.navin{max-width:940px;margin:0 auto;padding:9px 20px;display:flex;gap:6px;
-  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav{position:sticky;top:0;z-index:50;background:rgba(246,242,234,.95);
+backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);margin:0 -18px}
+.navin{max-width:940px;margin:0 auto;padding:9px 18px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .navin::-webkit-scrollbar{display:none}
 .navin a{flex:0 0 auto;text-decoration:none;color:var(--t2);font-size:13.5px;font-weight:600;
-  padding:7px 13px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+padding:7px 13px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
 .navin a:hover{background:#fff;border-color:var(--bd);color:var(--t)}
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:4px 0 8px}
-.pick a{text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bd);
-  border-radius:16px;padding:22px 22px 20px;box-shadow:var(--sh);display:block;
-  border-top:4px solid var(--rj)}
-.pick a:nth-child(2){border-top-color:var(--az)}
-.pick a:hover{transform:translateY(-2px);transition:transform .14s}
-.pick b{display:block;font-size:20px;letter-spacing:-.01em;margin:0 0 5px}
-.pick span{display:block;font-size:14.5px;color:var(--t2);line-height:1.5}
-.pick em{display:block;font-style:normal;margin-top:12px;font-size:13px;font-weight:700;
-  color:var(--rj)}
-.pick a:nth-child(2) em{color:var(--az)}
-section{scroll-margin-top:62px}
-@media(max-width:700px){.pick{grid-template-columns:1fr}}
 
-/* portada */
-.hero{padding:46px 0 26px}
-.hero .et{margin:0 0 16px}
-h1{font-size:clamp(30px,5.4vw,50px);line-height:1.04;letter-spacing:-.025em;margin:0 0 14px;font-weight:800}
-.hsub{font-size:clamp(17px,2.1vw,20px);color:var(--t2);max-width:660px;margin:0}
+.marca{display:flex;align-items:center;gap:14px;margin:34px 0 22px}
+.marca img{height:44px;width:auto;display:block}
+.marca .div{width:1px;height:30px;background:var(--bd)}
+.marca .ag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);line-height:1.35}
+h1{font-size:clamp(29px,5.2vw,46px);line-height:1.04;letter-spacing:-.025em;margin:0 0 12px;font-weight:800}
+.hsub{font-size:17.5px;color:var(--t2);max-width:640px;margin:0 0 22px}
 .hsub b{color:var(--t);font-weight:600}
-hr.g{height:5px;border:0;border-radius:99px;background:var(--grad);width:88px;margin:0 0 26px}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);
+border:1px solid var(--bd);border-radius:15px;overflow:hidden;box-shadow:var(--sh)}
+.datos div{padding:15px 17px;border-right:1px solid var(--bd)}
+.datos div:last-child{border-right:0}
+.datos i{display:block;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.15em;
+text-transform:uppercase;color:var(--t3);margin-bottom:4px}
+.datos b{display:block;font-size:16px;line-height:1.28}
+.datos span{display:block;font-size:13px;color:var(--t2);margin-top:2px}
+@media(max-width:700px){.datos{grid-template-columns:1fr}
+.datos div{border-right:0;border-bottom:1px solid var(--bd)}.datos div:last-child{border-bottom:0}}
 
-/* bloques */
-h2{font-size:clamp(21px,3vw,27px);letter-spacing:-.018em;margin:0 0 6px;font-weight:800}
-h2 .n{color:var(--rj);margin-right:10px;font-variant-numeric:tabular-nums}
-section{margin-top:52px}
-.intro{color:var(--t2);margin:0 0 22px;max-width:700px}
+section{margin-top:46px;scroll-margin-top:58px}
+hr.g{height:5px;border:0;border-radius:99px;background:var(--grad);width:80px;margin:0 0 20px}
+h2{font-size:clamp(20px,3vw,26px);letter-spacing:-.018em;margin:0 0 16px;font-weight:800}
+h2 .n{color:var(--rj);margin-right:9px;font-variant-numeric:tabular-nums}
+.intro{color:var(--t2);margin:-8px 0 18px;max-width:680px;font-size:15.5px}
 
-.card{background:var(--card);border:1px solid var(--bd);border-radius:15px;
-  padding:24px 26px;box-shadow:var(--sh);margin-bottom:16px}
-.card h3{margin:0 0 8px;font-size:17px;letter-spacing:-.01em}
-.card p:last-child{margin-bottom:0}
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:5px;font-family:"IBM Plex Mono",monospace;
+font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+padding:4px 10px 5px;border-radius:99px;white-space:nowrap}
+.c-m{background:#FBE9F1;color:var(--mt);border:1px solid rgba(180,22,92,.3)}
+.c-d{background:#E8F1F9;color:var(--dn);border:1px solid rgba(30,107,168,.3)}
+.c-2{background:#E6F4EC;color:var(--vd);border:1px solid rgba(30,122,75,.3)}
+.c-1{background:#FFF1E6;color:#B5560E;border:1px solid rgba(181,86,14,.3)}
+.c-n{background:#F0EDE6;color:var(--t2);border:1px solid var(--bd)}
+.c-pov{background:#111113;color:#fff;border:1px solid #111113}
 
-/* alerta */
+.leyenda{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.leyenda div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px}
+.leyenda p{margin:8px 0 0;font-size:14px;color:var(--t2);line-height:1.45}
+
+/* timeline */
+.tl{display:grid;gap:10px}
+.fase{display:flex;align-items:center;gap:12px;margin:22px 0 2px}
+.fase b{font-size:15px;letter-spacing:-.01em}
+.fase .ln{flex:1;height:1px;background:var(--bd)}
+.fase .hr{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;color:var(--t3)}
+
+.blq{background:var(--card);border:1px solid var(--bd);border-radius:13px;box-shadow:var(--sh);overflow:hidden}
+.blq>.cab{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:14px 18px;align-items:start}
+.blq .h{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:13.5px;color:var(--rj);
+font-variant-numeric:tabular-nums;padding-top:2px;line-height:1.35}
+.blq .ti{font-weight:650;font-size:16px;letter-spacing:-.01em;margin-bottom:7px}
+.blq .bs{display:flex;flex-wrap:wrap;gap:6px}
+.blq.esp{border-left:4px solid var(--mt)}
+.blq.esd{border-left:4px solid var(--dn)}
+.blq.gris{background:var(--card2)}
+@media(max-width:620px){.blq>.cab{grid-template-columns:1fr;gap:6px}}
+
+details.es{border-top:1px solid var(--bd);background:var(--card2)}
+details.es summary{cursor:pointer;list-style:none;padding:10px 18px;font-size:13px;
+font-weight:650;color:var(--az);display:flex;align-items:center;gap:7px}
+details.es summary::-webkit-details-marker{display:none}
+details.es summary::before{content:"▸";font-size:11px;transition:transform .15s}
+details.es[open] summary::before{transform:rotate(90deg)}
+details.es .bd{padding:2px 18px 16px}
+details.es ol{margin:0;padding-left:20px;font-size:14.5px;color:var(--t2)}
+details.es li{margin:6px 0}
+details.es li b{color:var(--t)}
+
+/* reparto */
+.rep{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.rep{grid-template-columns:1fr}}
+.rep .p{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px 20px}
+.rep .p.m{border-top:4px solid var(--mt)}
+.rep .p.d{border-top:4px solid var(--dn)}
+.rep .p h4{margin:0 0 3px;font-size:17px;letter-spacing:-.01em}
+.rep .p .cu{font-family:"IBM Plex Mono",monospace;font-size:28px;font-weight:700;line-height:1;margin:8px 0 12px}
+.rep .p.m .cu{color:var(--mt)} .rep .p.d .cu{color:var(--dn)}
+.rep .p ul{margin:0;padding-left:17px;font-size:14.5px;color:var(--t2)}
+.rep .p li{margin:5px 0}
+.rep .p .nt{margin:12px 0 0;font-size:13.5px;color:var(--t2);padding-top:11px;border-top:1px solid var(--bd)}
+
+/* tomas */
+.tomas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
+.tomas .u{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:15px 16px;border-top:4px solid var(--rj)}
+.tomas .u:nth-child(2){border-top-color:#E8902A}
+.tomas .u:nth-child(3){border-top-color:var(--am)}
+.tomas .u:nth-child(4){border-top-color:var(--az)}
+.tomas .u:nth-child(5){border-top-color:#111113}
+.tomas .u i{display:block;font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:9.5px;
+font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.tomas .u b{display:block;font-size:15px;letter-spacing:-.01em;margin-bottom:4px}
+.tomas .u span{display:block;font-size:13.5px;color:var(--t2);line-height:1.42}
+
+.card{background:var(--card);border:1px solid var(--bd);border-radius:13px;padding:18px 20px;
+box-shadow:var(--sh);margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:16px;letter-spacing:-.01em}
+.card p{margin:0;font-size:15px;color:var(--t2)}
+.card p b{color:var(--t)}
 .alerta{background:#FFF6F3;border:1px solid rgba(200,16,46,.26);border-left:4px solid var(--rj);
-  border-radius:12px;padding:20px 24px;margin-bottom:16px}
-.alerta h3{margin:0 0 10px;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--rj)}
-.alerta ul{margin:0;padding-left:20px}
-.alerta li{margin:8px 0}
+border-radius:12px;padding:17px 20px;margin-bottom:12px}
+.alerta h3{margin:0 0 8px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--rj)}
+.alerta p,.alerta li{font-size:15px;color:var(--t2);margin:6px 0}
+.alerta ul{margin:0;padding-left:19px}
+.alerta b{color:var(--t)}
+.aviso{background:#111113;color:#fff;border-radius:14px;padding:22px 24px;margin:0 0 14px}
+.aviso h3{margin:0 0 8px;font-size:18px;color:#fff;letter-spacing:-.015em}
+.aviso p{margin:0 0 9px;color:rgba(255,255,255,.80);font-size:15.5px}
+.aviso p:last-child{margin-bottom:0}.aviso b{color:#fff}
 
-/* agenda */
-.ag{border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--card)}
-.ag .row{display:grid;grid-template-columns:118px 1fr;gap:18px;padding:15px 22px;
-  border-top:1px solid var(--bd);align-items:start}
-.ag .row:first-child{border-top:0}
-.ag .h{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:14px;color:var(--rj);
-  font-variant-numeric:tabular-nums;padding-top:1px}
-.ag .row.b{background:var(--card2)}
-.ag .q{font-weight:650}
-.ag .d{color:var(--t2);font-size:15px;margin-top:2px}
+.tec{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tec .b{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
+.tec h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rj)}
+.tec ul{margin:0;padding-left:17px;font-size:14.5px;color:var(--t2)}
+.tec li{margin:6px 0}.tec b{color:var(--t)}
 
-/* ficha de video */
-.vid{border:1px solid var(--bd);border-radius:16px;background:var(--card);
-  box-shadow:var(--sh);overflow:hidden;margin-bottom:26px}
-.vid .top{padding:22px 26px 20px;border-bottom:1px solid var(--bd);background:var(--card2)}
-.vid .top .k{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.11em;
-  text-transform:uppercase;padding:5px 11px;border-radius:99px;border:1px solid var(--bd);color:var(--t2)}
-.tag.r{border-color:rgba(200,16,46,.4);color:var(--rj)}
-.vid .top h3{margin:0 0 4px;font-size:23px;letter-spacing:-.018em;font-weight:800}
-.vid .top .du{color:var(--t3);font-size:14px}
-.vid .bd{padding:24px 26px}
+.prio{border:1px solid var(--bd);border-radius:13px;background:var(--card);overflow:hidden;margin-bottom:12px}
+.prio summary{cursor:pointer;list-style:none;padding:15px 18px;display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.prio summary::-webkit-details-marker{display:none}
+.prio summary b{font-size:16px;letter-spacing:-.01em}
+.prio summary em{font-style:normal;font-size:13.5px;color:var(--t2)}
+.prio ul{margin:0;padding:4px 18px 16px 36px;font-size:14.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.prio li{margin:7px 0}.prio li b{color:var(--t)}
 
-.meta{display:grid;gap:14px;margin:0 0 24px}
-.meta>div{border-left:2px solid var(--bd);padding-left:16px}
-.meta i{display:block;font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:10px;
-  font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--t3);margin-bottom:3px}
-.meta span{font-size:15.5px;color:var(--t2)}
-.meta b{color:var(--t)}
+.lectura{background:#FFFDF8;border:2px solid var(--bd);border-radius:16px;padding:30px 32px;box-shadow:var(--sh)}
+.lectura .tt{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.2em;
+text-transform:uppercase;color:var(--rj);margin:0 0 5px}
+.lectura h3{font-size:22px;margin:0 0 18px;letter-spacing:-.02em}
+.lectura p{font-size:clamp(18px,2.4vw,22px);line-height:1.52;margin:0 0 18px;color:#1A1A1C;max-width:33em;font-weight:450}
+.lectura .pausa{display:block;height:1px;background:var(--bd);margin:26px 0;max-width:110px}
+.lectura hr{border:0;border-top:1px dashed var(--bd);margin:34px 0 30px}
+@media(max-width:620px){.lectura{padding:24px 20px}}
 
-.gan{background:#111113;color:#fff;border-radius:12px;padding:20px 24px;margin:0 0 24px}
-.gan .mono{color:rgba(255,255,255,.5)}
-.gan .f{font-size:clamp(19px,2.8vw,25px);font-weight:800;letter-spacing:-.015em;line-height:1.2;margin:8px 0 0}
-
-/* escaleta */
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-thead th{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:700;
-  letter-spacing:.15em;text-transform:uppercase;color:var(--t3);padding:0 12px 9px;border-bottom:1px solid var(--bd)}
-tbody td{padding:14px 12px;border-bottom:1px solid var(--bd);vertical-align:top}
-tbody tr:last-child td{border-bottom:0}
-td.tm{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--rj);white-space:nowrap;font-size:13px}
-td.dc{color:var(--t2)}
-td.dl{font-weight:600}
-td.rt{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.05em;
-  text-transform:uppercase;color:var(--t2);white-space:pre-line;line-height:1.5}
-.scroll{overflow-x:auto}
-.scroll table{min-width:660px}
-
-/* solo guion */
-.lectura{background:#FFFDF8;border:2px solid var(--bd);border-radius:18px;padding:40px 42px;
-  box-shadow:var(--sh)}
-.lectura .tt{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--rj);margin:0 0 6px}
-.lectura h3{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
-.lectura .du{color:var(--t3);font-size:14px;margin:0 0 26px}
-.lectura p{font-size:clamp(20px,2.7vw,25px);line-height:1.55;margin:0 0 22px;color:#1A1A1C;
-  max-width:33em;font-weight:450}
-.lectura p:last-child{margin-bottom:0}
-.lectura .pausa{display:block;height:1px;background:var(--bd);margin:30px 0;max-width:120px}
-.lectura hr{border:0;border-top:1px dashed var(--bd);margin:44px 0 38px}
-
-/* lista tecnica */
-.tec{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
-.tec .b{background:var(--card);border:1px solid var(--bd);border-radius:13px;padding:20px 22px}
-.tec h4{margin:0 0 9px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--rj)}
-.tec ul{margin:0;padding-left:18px;font-size:15px;color:var(--t2)}
-.tec li{margin:7px 0}
-.tec b{color:var(--t)}
-
-.pie{margin-top:72px;padding-top:26px;border-top:1px solid var(--bd);color:var(--t3);font-size:14px}
-@media print{
-  body{background:#fff;font-size:12pt}
-  .card,.vid,.ag,.tec .b,.lectura{box-shadow:none;break-inside:avoid}
-  section{break-inside:avoid-page}
-  .gan{background:#eee;color:#000}
-}
-@media(max-width:620px){
-  .ag .row{grid-template-columns:1fr;gap:4px}
-  .lectura{padding:28px 24px}
-  .vid .bd,.vid .top{padding-left:20px;padding-right:20px}
-}
-</style>
-<style>
-.aviso{background:#111113;color:#fff;border-radius:16px;padding:28px 30px;margin:0 0 20px}
-.aviso h3{margin:0 0 10px;font-size:20px;letter-spacing:-.015em;color:#fff}
-.aviso p{margin:0 0 12px;color:rgba(255,255,255,.80);font-size:16px}
-.aviso p:last-child{margin-bottom:0}
-.aviso b{color:#fff}
-
-.pct{display:grid;gap:12px;margin:0 0 20px}
-.pct .f{display:grid;grid-template-columns:54px 168px 1fr;gap:16px;align-items:center}
-.pct .n{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:19px;color:var(--rj);
-  text-align:right;font-variant-numeric:tabular-nums}
-.pct .bar{height:22px;border-radius:7px;background:#EDE7DC;overflow:hidden;position:relative}
-.pct .bar i{position:absolute;inset:0 auto 0 0;display:block;border-radius:7px}
-.pct .lb{font-size:15px;font-weight:600;color:var(--t);line-height:1.35}
-@media(max-width:620px){.pct .f{grid-template-columns:48px 1fr;row-gap:5px}
-  .pct .lb{grid-column:2}}
-
-.prio{border:1px solid var(--bd);border-radius:16px;background:var(--card);
-  box-shadow:var(--sh);overflow:hidden;margin-bottom:18px}
-.prio .cab{padding:18px 24px;border-bottom:1px solid var(--bd);display:flex;
-  align-items:baseline;gap:14px;flex-wrap:wrap}
-.prio .cab b{font-size:19px;letter-spacing:-.015em}
-.prio .cab em{font-style:normal;font-size:14px;color:var(--t2)}
-.prio.p1 .cab{background:#FFF4F2;border-bottom-color:rgba(200,16,46,.22)}
-.prio.p2 .cab{background:#FFFAEE}
-.prio.p3 .cab{background:#F3F6FA}
-.prio .cab .pin{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:700;
-  letter-spacing:.16em;text-transform:uppercase;padding:5px 11px;border-radius:99px;color:#fff}
-.prio.p1 .pin{background:var(--rj)} .prio.p2 .pin{background:var(--am)}
-.prio.p3 .pin{background:var(--az)}
-.prio ul{margin:0;padding:12px 24px 20px 24px;list-style:none}
-.prio li{margin:0;padding:11px 0 11px 30px;border-bottom:1px solid var(--bd);position:relative;
-  font-size:15.5px}
-.prio li:last-child{border-bottom:0}
-.prio li::before{content:"";position:absolute;left:0;top:16px;width:15px;height:15px;
-  border:1.5px solid var(--t3);border-radius:4px}
-.prio li b{font-weight:650}
-.prio li span{display:block;color:var(--t2);font-size:14px;margin-top:2px}
-.prio li em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:11px;
-  font-weight:700;color:var(--rj);letter-spacing:.06em;margin-left:8px;white-space:nowrap}
-
-.unidad{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));margin:0 0 6px}
-.unidad .u{background:var(--card);border:1px solid var(--bd);border-radius:13px;padding:18px 20px;
-  border-top:4px solid var(--rj)}
-.unidad .u:nth-child(2){border-top-color:#E8902A}
-.unidad .u:nth-child(3){border-top-color:var(--am)}
-.unidad .u:nth-child(4){border-top-color:var(--az)}
-.unidad .u i{display:block;font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:10px;
-  font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--t3);margin-bottom:7px}
-.unidad .u b{display:block;font-size:16px;letter-spacing:-.01em;margin-bottom:5px}
-.unidad .u span{display:block;font-size:14px;color:var(--t2);line-height:1.48}
-.unidad .u u{display:block;text-decoration:none;margin-top:9px;font-size:11.5px;font-weight:700;
-  font-family:"IBM Plex Mono",monospace;letter-spacing:.07em;color:var(--t3)}
-
-.pick3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 8px}
-.pick3 a{text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bd);
-  border-radius:16px;padding:20px;box-shadow:var(--sh);display:block;border-top:4px solid var(--rj)}
-.pick3 a:nth-child(2){border-top-color:var(--az)}
-.pick3 a:nth-child(3){border-top-color:var(--vd)}
-.pick3 b{display:block;font-size:18px;letter-spacing:-.01em;margin:0 0 4px}
-.pick3 span{display:block;font-size:14px;color:var(--t2);line-height:1.45}
-.pick3 em{display:block;font-style:normal;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--rj)}
-.pick3 a:nth-child(2) em{color:var(--az)} .pick3 a:nth-child(3) em{color:var(--vd)}
-@media(max-width:700px){.pick3{grid-template-columns:1fr}}
-
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:700px){.dos{grid-template-columns:1fr}}
-.via{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px 22px}
-.via h4{margin:0 0 4px;font-size:15px;letter-spacing:-.01em}
-.via .q{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--rj);margin-bottom:9px}
-.via ul{margin:0;padding-left:17px;font-size:14.5px;color:var(--t2)}
-.via li{margin:6px 0}
-</style>
-</head><body><div class="w">
+.pie{margin-top:60px;padding-top:22px;border-top:1px solid var(--bd);color:var(--t3);font-size:13.5px}
+@media print{body{background:#fff}details{display:block}details .bd{display:block!important}
+.blq,.card,.tec .b,.lectura{box-shadow:none;break-inside:avoid}}
+</style></head><body><div class='w'>
 <div class="nav"><div class="navin">
-  <a href="#expectativa">Lo primero</a>
-  <a href="#unidad">Las 4 tomas</a>
-  <a href="#agenda">Minuto a minuto</a>
-  <a href="#prioridades">Prioridades</a>
-  <a href="#reparto">Quién graba qué</a>
-  <a href="#tecnica">Cámara y reglas</a>
-  <a href="#guiones">Guiones de Chris y Cintia</a>
+<a href="#leer">Cómo leer esto</a><a href="#agenda">Minuto a minuto</a><a href="#reparto">Quién sale en qué</a>
+<a href="#tomas">Las 5 tomas</a><a href="#camara">Cámaras</a><a href="#atraso">Si vamos tarde</a><a href="#guiones">Guiones</a>
 </div></div>
 
-<div class="hero">
-  <div class="marca">
-    <img src="assets/recovery-logo.png" alt="Recovery Therapy" width="560" height="201">
-    <div class="div"></div>
-    <div class="ag">Dirección<br>de producción</div>
-  </div>
-  <h1>Sábado 12 de diciembre<br>8:00 a 10:00</h1>
-  <p class="hsub">Dos horas de <b>levantamiento de material</b>: espacios, equipos y especialidades.
-    Dos cámaras trabajando en paralelo sobre la misma estación. Los guiones hablados
-    <b>no entran en estas dos horas</b>.</p>
+<div class="marca">
+<img src="assets/recovery-logo.png" alt="Recovery Therapy" width="560" height="201">
+<div class="div"></div><div class="ag">Dirección<br>de producción</div></div>
 
-  <div class="datos">
-    <div><i>Cuándo</i><b>Mañana, sábado 12</b><span>8:00 a 10:00 · montaje desde las 7:30</span></div>
-    <div><i>Dónde</i><b>En Recovery</b><span>Padre Julio Matovelle y Agustín Cueva, esquina</span></div>
-    <div><i>Quiénes</i><b>Adrián, Daniel, Martina, Chris y Cintia</b><span>Adrián y Daniel graban · Martina es la paciente</span></div>
-  </div>
+<h1>Sábado 12 de diciembre<br>8:00 a 10:00</h1>
+<p class="hsub">Primero todo lo que <b>necesita gente</b>. Los espacios vacíos y los guiones hablados
+van al final, cuando ya nadie del equipo tiene que seguir ahí.</p>
+
+<div class="datos">
+<div><i>Cuándo</i><b>Mañana, sábado 12</b><span>Montaje 7:50 · equipo 8:00 a 10:00</span></div>
+<div><i>Dónde</i><b>En Recovery</b><span>Padre Julio Matovelle y Agustín Cueva</span></div>
+<div><i>Quiénes</i><b>Adrián, Daniel, Martina, Chris y Cintia</b><span>Martina y Daniel son los pacientes</span></div>
 </div>
 
-<div class="pick3">
-  <a href="#reparto"><b>Adrián</b><span>Horizontal 16:9. Video y foto. Eres la cámara principal de cada estación.</span><em>Ir a mi parte →</em></a>
-  <a href="#reparto"><b>Daniel</b><span>Vertical 9:16. Video y foto. Entras a cámara solo en el bloque marcado.</span><em>Ir a mi parte →</em></a>
-  <a href="#guiones"><b>Chris y Cintia</b><span>Mañana son las manos de cada especialidad. Lo hablado se graba después.</span><em>Ir a los guiones →</em></a>
+<section id="leer">
+<hr class="g"><h2><span class="n">01</span>Cómo leer esto</h2>
+<p class="intro">Cada bloque lleva dos etiquetas: quién es el paciente y cuántas cámaras hay.
+Eso es todo lo que hay que mirar para saber cómo va a ir.</p>
+
+<div class="leyenda">
+<div><span class="chip c-m">Paciente · Martina</span><p>Martina es la paciente. Las dos cámaras graban a la vez. Es el modo rápido:
+ocho minutos por estación.</p></div>
+<div><span class="chip c-d">Paciente · Daniel</span><p>Daniel es el paciente, así que no puede grabar. Queda una sola cámara y la estación
+se alarga. Por eso son pocas y van juntas.</p></div>
+<div><span class="chip c-pov">+ POV Insta360</span><p>Al cerrar cada estación, una o dos tomas en punto de vista con la Insta360.
+Nunca más de dos: es el cierre, no el plato fuerte.</p></div>
 </div>
 
-<section id="expectativa">
-  <hr class="g"><h2><span class="n">01</span>Lo primero que hay que decir en voz alta</h2>
-
-  <div class="aviso">
-    <h3>En dos horas no se graba toda la clínica. Y está bien.</h3>
-    <p>Entre espacios, equipos y especialidades hay alrededor de <b>24 estaciones posibles</b>.
-      A cuatro o cinco minutos cada una, y contando los cambios de sala, en dos horas salen
-      <b>entre 12 y 15</b>. No 24.</p>
-    <p>Por eso esto no se graba en el orden que aparezca, sino en el orden de la sección
-      <b>Prioridades</b>. Lo que no se alcance queda anotado y pasa a la siguiente producción,
-      sin que nadie se entere al final de que faltó algo.</p>
-    <p>Esto se le dice al equipo de Recovery <b>a las 8:00, no a las 10:00</b>. Si esperan
-      la clínica completa y reciben doce estaciones, es un problema. Si saben desde el inicio
-      que vamos por las más importantes, es una jornada que cumplió.</p>
-  </div>
-</section>
-
-<section id="unidad">
-  <hr class="g"><h2><span class="n">02</span>La unidad de trabajo: cuatro tomas</h2>
-  <p class="intro">Cada equipo y cada especialidad se resuelve con las mismas cuatro tomas,
-    siempre en este orden. No hay que inventar nada en el momento: se llega, se sacan las cuatro,
-    se pasa a la siguiente. Entre cuatro y cinco minutos por estación.</p>
-
-  <div class="unidad">
-    <div class="u"><i>Toma A</i><b>El equipo solo</b>
-      <span>Plano general, equipo completo, encendido y limpio. Sin nadie en cuadro.</span>
-      <u>Cuenta para el 30 %</u></div>
-    <div class="u"><i>Toma B</i><b>Otro ángulo</b>
-      <span>El mismo equipo desde una perspectiva distinta: lateral, picado o desde atrás.</span>
-      <u>Cuenta para el 30 %</u></div>
-    <div class="u"><i>Toma C</i><b>El detalle en uso</b>
-      <span>Manos del especialista con el aplicador, la pantalla o el cabezal. Sin rostro.</span>
-      <u>Cuenta para el 35 %</u></div>
-    <div class="u"><i>Toma D</i><b>Trabajando con la paciente</b>
-      <span>Plano abierto: especialista y Martina en la sesión. De perfil o desde atrás.</span>
-      <u>Cuenta para el 25 %</u></div>
-  </div>
-
-  <div class="card">
-    <h3>Las cuatro, en los dos formatos, foto y video</h3>
-    <p style="margin:0">Adrián saca las cuatro en horizontal y Daniel las mismas cuatro en vertical,
-      <b>al mismo tiempo y desde lados distintos</b>. Y en cada una se dispara foto además del video:
-      el banco fotográfico que pidieron no se arma con capturas de video.</p>
-  </div>
-
-  <div class="card">
-    <h3>Si el equipo no se puede encender o aplicar</h3>
-    <p style="margin:0">Se sacan igual las tomas A y B. Un equipo apagado y bien encuadrado sirve;
-      un equipo que no se grabó, no. La C y la D se anotan como pendientes y se pasan a la siguiente.</p>
-  </div>
+<div class="aviso" style="margin-top:14px">
+<h3>En dos horas no entra la clínica completa</h3>
+<p>Hay unas 24 estaciones posibles entre equipos, especialidades y áreas. Mañana salen
+<b>doce</b>, más los espacios vacíos y la foto de equipo.</p>
+<p>Esto se dice <b>a las 8:00</b>, no a las 10:00. Lo que no se alcance queda en la lista
+de la sección 06 y se graba otro día.</p>
+</div>
 </section>
 
 <section id="agenda">
-  <hr class="g"><h2><span class="n">03</span>Minuto a minuto</h2>
-  <p class="intro">La media hora de antes vale tanto como las dos horas. Todo lo que no necesita
-    gente se graba cuando no hay gente, porque después ya no se puede: apenas entra alguien,
-    ningún espacio vuelve a estar vacío.</p>
+<hr class="g"><h2><span class="n">02</span>Minuto a minuto</h2>
+<p class="intro">El orden está puesto para que nadie del equipo se quede más de lo necesario.
+Apenas termina su estación, esa persona queda libre.</p>
 
-  <div class="ag">
-    <div class="row"><div class="h">7:30 – 8:00</div><div>
-      <div class="q">Espacios vacíos · solo Adrián y Daniel</div>
-      <div class="d">Fachada, logo exterior, jardín, ingreso, recepción y sala de espera. Cada área
-        de rehabilitación vacía y ordenada. Una sala individual montada: camilla impecable, cobijas,
-        toallas, almohada y papel. Aquí sale casi todo el 30 % del banco y no cuesta ni un minuto
-        del tiempo de nadie más.</div></div></div>
+<div class="tl">
 
-    <div class="row b"><div class="h">8:00 – 8:10</div><div>
-      <div class="q">Arranque</div>
-      <div class="d">Se dice en voz alta lo de la sección 01 y se muestra el orden de prioridades.
-        Martina se cambia. Se confirma con Chris y Cintia <b>qué equipos se pueden encender y aplicar</b>
-        y quién más del equipo está. Ese dato reordena la lista, y es mejor saberlo ahora que a las 9:40.</div></div></div>
+<div class="fase"><b>Antes de que llegue nadie</b><div class="ln"></div><div class="hr">7:50</div></div>
+<div class="blq gris"><div class="cab"><div class="h">7:50 – 8:00</div><div><div class="ti">Montaje</div><div class="bs"><span class="chip c-n">Adrián y Daniel</span><span class="chip c-n">Nadie más</span></div></div></div><details class="es"><summary>Qué se saca aquí</summary><div class="bd"><ol><li>Trípode, baterías, tarjetas y la Insta360 cargada.</li><li>Fachada y logo exterior desde la calle, si ya hay luz.</li><li>Que a las 8:00 esté todo listo para grabar, no empezando a armar.</li></ol></div></details></div>
 
-    <div class="row"><div class="h">8:10 – 9:00</div><div>
-      <div class="q">Bloque fuerte · los equipos diferenciadores</div>
-      <div class="d">Las cuatro tomas por equipo, en el orden de Prioridad 1: tecarterapia, láser de
-        alta intensidad, ondas de choque, presoterapia, ecografía musculoesquelética y crioterapia
-        con CO₂. Martina es la paciente en todas. Las dos cámaras encima de la misma estación.
-        <b>Ritmo: un equipo cada ocho minutos, reloj a la vista.</b></div></div></div>
+<div class="fase"><b>Bloque 1 · Martina</b><div class="ln"></div><div class="hr">8:05 – 9:15 · 8 estaciones</div></div>
+<div class="blq esp"><div class="cab"><div class="h">8:05 – 8:13</div><div><div class="ti">Tecarterapia</div><div class="bs"><span class="chip c-m">Paciente · Martina</span><span class="chip c-2">2 cámaras</span><span class="chip c-pov">+ POV Insta360</span></div><p style="margin:9px 0 0;font-size:14px;color:var(--t2)">Equipos, aplicadores y tratamiento manual combinado.</p></div></div><details class="es"><summary>Qué se saca aquí</summary><div class="bd"><ol><li><b>A</b> · El equipo solo, plano general.</li><li><b>B</b> · El equipo desde otro ángulo.</li><li><b>C</b> · Manos del especialista en uso, sin rostro.</li><li><b>D</b> · Plano abierto: especialista y paciente.</li><li><b>E</b> · POV con la Insta360, una o dos máximo.</li></ol></div></details></div><div class="blq esp"><div class="cab"><div class="h">8:13 – 8:21</div><div><div class="ti">Láser de alta intensidad</div><div class="bs"><span class="chip c-m">Paciente · Martina</span><span class="chip c-2">2 cámaras</span><span class="chip c-pov">+ POV Insta360</span></div><p style="margin:9px 0 0;font-size:14px;color:var(--t2)">Con la protección ocular puesta. Pantalla encendida en cuadro.</p></div></div><details class="es"><summary>Qué se saca aquí</summary><div class="bd"><ol><li><b>A</b> · El equipo solo, plano general.</li><li><b>B</b> · El equipo desde otro ángulo.</li><li><b>C</b> · Manos del especialista en uso, sin rostro.</li><li><b>D</b> · Plano abierto: especialista y paciente.</li><li><b>E</b> · POV con la Insta360, una o dos máximo.</li></ol></div></details></div><div class="blq esp"><div class="cab"><div class="h">8:21 – 8:30</div><div><div class="ti">Ondas de choque</div><div class="bs"><span class="chip c-m">Paciente · Martina</span><span class="chip c-2">2 cámaras</span><span class="chip c-pov">+ POV Insta360</span></div><p style="margin:9px 0 0;font-size:14px;color:var(--t2)">Equipo, cabezal y aplicación.</p></div></div><details class="es"><summary>Qué se saca aquí</summary><div class="bd"><ol><li><b>A</b> · El equipo solo, plano general.</li><li><b>B</b> · El equipo desde otro ángulo.</li><li><b>C</b> · Manos del especialista en uso, sin rostro.</li><li><b>D</b> · Plano abierto: especialista y paciente.</li><li><b>E</b> · POV con la Insta360, una o dos máximo.</li></ol></div></details></div><div class="blq esp"><div class="cab"><div class="h">8:30 – 8:38</div><div><div class="ti">Crioterapia focalizada con CO₂</div><div class="bs"><span class="chip c-m">Paciente · Martina</span><span class="chip c-2">2 cámaras</span><span class="chip c-pov">+ POV Insta360</span></div><p style="margin:9px 0 0;font-size:14px;color:var(--t2)">La toma más vistosa del día: el efecto del CO₂ se ve.</p></div></div><details class="es"><summary>Qué se saca aquí</summary><div class="bd"><ol><li><b>A</b> · El equipo solo, plano general.</li><li><b>B</b> · El equipo desde otro ángulo.</li><li><b>C</b> · Manos del especialista en uso, sin rostro.</li><li><b>D</b> · Plano abierto: especialista y paciente.</li><li><b>E</b> · POV con la Insta360, una o dos máximo.</li></ol></div></details></div><div class="blq esp"><div class="cab"><div class="h">8:38 – 8:46</div><div><div class="ti">Ecografía musculoesquelética</div><div class="bs"><span class="chip c-m">Paciente · Martina</span><span class="chip c-2">2 cámaras</span><span class="chip c-pov">+ POV Insta360</span></div><p style="margin:9px 0 0;font-size:14px;color:var(--t2)">Transductor, exploración y la pantalla con imagen real.</p></div></div><details class="es"><summary>Qué se saca aquí</summary><div class="bd"><ol><li><b>A</b> · El equipo solo, plano general.</li><li><b>B</b> · El equipo desde otro ángulo.</li><li><b>C</b> · Manos del especialista en uso, sin rostro.</li><li><b>D</b> · Plano abierto: especialista y paciente.</li><li><b>E</b> · POV con la Insta360, una o dos máximo.</li></ol></div></details></div><div class="blq esp"><div class="cab"><div class="h">8:46 – 8:54</div><div><div class="ti">Presoterapia</div><div class="bs"><span class="chip c-m">Paciente · Martina</span><span class="chip c-2">2 cámaras</span><span class="chip c-pov">+ POV Insta360</span></div><p style="margin:9px 0 0;font-size:14px;color:var(--t2)">Las botas organizadas antes, y después puestas y funcionando.</p></div></div><details class="es"><summary>Qué se saca aquí</summary><div class="bd"><ol><li><b>A</b> · El equipo solo, plano general.</li><li><b>B</b> · El equipo desde otro ángulo.</li><li><b>C</b> · Manos del especialista en uso, sin rostro.</li><li><b>D</b> · Plano abierto: especialista y paciente.</li><li><b>E</b> · POV con la Insta360, una o dos máximo.</li></ol></div></details></div><div class="blq esp"><div class="cab"><div class="h">8:54 – 9:04</div><div><div class="ti">ATM y región craneocervical · Chris</div><div class="bs"><span class="chip c-m">Paciente · Martina</span><span class="chip c-2">2 cámaras</span><span class="chip c-pov">+ POV Insta360</span></div><p style="margin:9px 0 0;font-size:14px;color:var(--t2)">Evaluación mandibular, apertura bucal, cervical y terapia manual.</p></div></div><details class="es"><summary>Qué se saca aquí</summary><div class="bd"><ol><li><b>A</b> · El equipo solo, plano general.</li><li><b>B</b> · El equipo desde otro ángulo.</li><li><b>C</b> · Manos del especialista en uso, sin rostro.</li><li><b>D</b> · Plano abierto: especialista y paciente.</li><li><b>E</b> · POV con la Insta360, una o dos máximo.</li></ol></div></details></div><div class="blq esp"><div class="cab"><div class="h">9:04 – 9:15</div><div><div class="ti">Suelo pélvico · Cintia</div><div class="bs"><span class="chip c-m">Paciente · Martina</span><span class="chip c-2">2 cámaras</span><span class="chip c-pov">+ POV Insta360</span></div><p style="margin:9px 0 0;font-size:14px;color:var(--t2)">Modelo anatómico de pelvis, entrevista y valoración. Puerta cerrada.</p></div></div><details class="es"><summary>Qué se saca aquí</summary><div class="bd"><ol><li><b>A</b> · El equipo solo, plano general.</li><li><b>B</b> · El equipo desde otro ángulo.</li><li><b>C</b> · Manos del especialista en uso, sin rostro.</li><li><b>D</b> · Plano abierto: especialista y paciente.</li><li><b>E</b> · POV con la Insta360, una o dos máximo.</li></ol></div></details></div>
 
-    <div class="row b"><div class="h">9:00 – 9:30</div><div>
-      <div class="q">Las especialidades de quienes están</div>
-      <div class="d">ATM y región craneocervical con Chris. Suelo pélvico con Cintia, con el modelo
-        anatómico de pelvis. Fisioterapia deportiva si está Tania; si no, la cubre quien esté.
-        Mismas cuatro tomas. Aquí entra también la secuencia corta de experiencia: bienvenida,
-        escucha, valoración.</div></div></div>
+<div class="fase"><b>Bloque 2 · Daniel</b><div class="ln"></div><div class="hr">9:15 – 9:45 · 4 estaciones</div></div>
+<div class="blq esd"><div class="cab"><div class="h">9:15 – 9:23</div><div><div class="ti">Evaluación deportiva</div><div class="bs"><span class="chip c-d">Paciente · Daniel</span><span class="chip c-1">Solo Adrián</span><span class="chip c-pov">+ POV Insta360</span></div><p style="margin:9px 0 0;font-size:14px;color:var(--t2)">Rodilla y hombro. Valoración funcional sobre camilla.</p></div></div><details class="es"><summary>Qué se saca aquí</summary><div class="bd"><ol><li><b>A</b> · El equipo solo, plano general.</li><li><b>B</b> · El equipo desde otro ángulo.</li><li><b>C</b> · Manos del especialista en uso, sin rostro.</li><li><b>D</b> · Plano abierto: especialista y paciente.</li><li><b>E</b> · POV con la Insta360, una o dos máximo.</li></ol></div></details></div><div class="blq esd"><div class="cab"><div class="h">9:23 – 9:31</div><div><div class="ti">Área cardiovascular en uso</div><div class="bs"><span class="chip c-d">Paciente · Daniel</span><span class="chip c-1">Solo Adrián</span><span class="chip c-pov">+ POV Insta360</span></div><p style="margin:9px 0 0;font-size:14px;color:var(--t2)">Caminadora y bicicleta, con el profesional supervisando.</p></div></div><details class="es"><summary>Qué se saca aquí</summary><div class="bd"><ol><li><b>A</b> · El equipo solo, plano general.</li><li><b>B</b> · El equipo desde otro ángulo.</li><li><b>C</b> · Manos del especialista en uso, sin rostro.</li><li><b>D</b> · Plano abierto: especialista y paciente.</li><li><b>E</b> · POV con la Insta360, una o dos máximo.</li></ol></div></details></div><div class="blq esd"><div class="cab"><div class="h">9:31 – 9:38</div><div><div class="ti">Musculación</div><div class="bs"><span class="chip c-d">Paciente · Daniel</span><span class="chip c-1">Solo Adrián</span><span class="chip c-pov">+ POV Insta360</span></div><p style="margin:9px 0 0;font-size:14px;color:var(--t2)">Pesas y mancuernas, fortalecimiento dosificado.</p></div></div><details class="es"><summary>Qué se saca aquí</summary><div class="bd"><ol><li><b>A</b> · El equipo solo, plano general.</li><li><b>B</b> · El equipo desde otro ángulo.</li><li><b>C</b> · Manos del especialista en uso, sin rostro.</li><li><b>D</b> · Plano abierto: especialista y paciente.</li><li><b>E</b> · POV con la Insta360, una o dos máximo.</li></ol></div></details></div><div class="blq esd"><div class="cab"><div class="h">9:38 – 9:45</div><div><div class="ti">Descarga muscular y percusión</div><div class="bs"><span class="chip c-d">Paciente · Daniel</span><span class="chip c-1">Solo Adrián</span><span class="chip c-pov">+ POV Insta360</span></div><p style="margin:9px 0 0;font-size:14px;color:var(--t2)">Pistola de percusión y descarga manual en pierna y espalda.</p></div></div><details class="es"><summary>Qué se saca aquí</summary><div class="bd"><ol><li><b>A</b> · El equipo solo, plano general.</li><li><b>B</b> · El equipo desde otro ángulo.</li><li><b>C</b> · Manos del especialista en uso, sin rostro.</li><li><b>D</b> · Plano abierto: especialista y paciente.</li><li><b>E</b> · POV con la Insta360, una o dos máximo.</li></ol></div></details></div>
 
-    <div class="row"><div class="h">9:30 – 9:50</div><div>
-      <div class="q">Áreas en funcionamiento y lo que falte de Prioridad 1</div>
-      <div class="d">Cardiovascular, musculación, movilidad en los tatamis y biomecánica, ahora
-        <b>con Martina usándolas</b> — las vacías ya están de las 7:30. Si quedó algún equipo de
-        Prioridad 1 pendiente, se mete aquí. Si todo salió, se arranca con Prioridad 2.</div></div></div>
+<div class="fase"><b>Cierre con todos</b><div class="ln"></div><div class="hr">9:45 – 10:00</div></div>
+<div class="blq "><div class="cab"><div class="h">9:45 – 9:52</div><div><div class="ti">Retratos individuales</div><div class="bs"><span class="chip c-n">Todo el equipo</span><span class="chip c-2">2 cámaras</span></div></div></div><details class="es"><summary>Qué se saca aquí</summary><div class="bd"><ol><li>Cada profesional presente, dos encuadres.</li><li>Plano medio y plano cerrado, fondo de clínica.</li></ol></div></details></div><div class="blq "><div class="cab"><div class="h">9:52 – 10:00</div><div><div class="ti">Foto de equipo completo</div><div class="bs"><span class="chip c-n">Todos a la vez</span><span class="chip c-2">2 cámaras</span></div><p style="margin:9px 0 0;font-size:14px;color:var(--t2)">Si alguien se va antes de las 10, esta foto se adelanta y se avisa al inicio del día.</p></div></div><details class="es"><summary>Qué se saca aquí</summary><div class="bd"><ol><li>Horizontal y vertical, con aire arriba para el titular.</li><li>Es lo único que exige a todos juntos: por eso no se mueve de aquí.</li></ol></div></details></div>
 
-    <div class="row b"><div class="h">9:50 – 10:00</div><div>
-      <div class="q">Rostros y equipo completo</div>
-      <div class="d">Lo único que exige a todos a la vez, por eso va al final y por eso no se puede
-        mover. Retrato de cada profesional, dos encuadres. Foto de equipo completo en horizontal
-        y en vertical, con aire arriba para el titular. Diez minutos y se cierra.</div></div></div>
+<div class="fase"><b>Ya sin el equipo de Recovery</b><div class="ln"></div><div class="hr">desde las 10:00</div></div>
+<div class="blq gris"><div class="cab"><div class="h">10:00 – 10:20</div><div><div class="ti">Guiones de Chris y Cintia</div><div class="bs"><span class="chip c-n">Solo Chris y Cintia</span><span class="chip c-1">Solo Adrián</span></div></div></div><details class="es"><summary>Qué se saca aquí</summary><div class="bd"><ol><li>Los textos completos están en la sección 07.</li><li>Si hoy no se puede, se agenda otro día sin que afecte nada de lo de arriba.</li></ol></div></details></div><div class="blq gris"><div class="cab"><div class="h">10:20 en adelante</div><div><div class="ti">Espacios vacíos</div><div class="bs"><span class="chip c-n">Adrián y Daniel</span><span class="chip c-2">2 cámaras</span></div><p style="margin:9px 0 0;font-size:14px;color:var(--t2)">Aquí no hay nadie del equipo de Recovery, así que no le cuesta horas a nadie. Si a esa hora ya entran pacientes, esto pasa a otro día antes de que abra la clínica.</p></div></div><details class="es"><summary>Qué se saca aquí</summary><div class="bd"><ol><li>Recepción, sala de espera e ingreso.</li><li>Cada área de rehabilitación vacía y ordenada.</li><li>Una sala individual montada: camilla, cobijas, toallas, almohada y papel.</li><li>Detalles de uniformes, bordados y elementos de identidad.</li></ol></div></details></div>
 
-    <div class="row"><div class="h">Después de las 10:00</div><div>
-      <div class="q">Guiones de Chris y Cintia · solo si ellas pueden</div>
-      <div class="d">Ya no depende de Martina ni de Adrián. Una cámara, un micro y ellas dos.
-        Si hoy no se puede, se agenda otro día sin que afecte nada de lo de arriba.
-        El texto está en la sección 07.</div></div></div>
-  </div>
-</section>
+</div>
 
-<section id="prioridades">
-  <hr class="g"><h2><span class="n">04</span>Prioridades</h2>
-  <p class="intro">Este es el orden real de grabación. Se baja por la lista sin saltarse nada.
-    Lo que quede sin marcar a las 10:00 es, literalmente, la lista de la siguiente producción.</p>
-
-  <div class="prio p1">
-    <div class="cab"><span class="pin">Prioridad 1</span><b>Si solo sale esto, la jornada sirvió</b>
-      <em>13 estaciones · el grueso de las dos horas</em></div>
-    <ul>
-      <li><b>Todos los espacios vacíos</b><span>Fachada, jardín, ingreso, recepción, sala de espera, cada área y una sala individual montada.</span><em>7:30</em></li>
-      <li><b>Tecarterapia</b><span>Equipos, aplicadores y el tratamiento manual combinado.</span><em>4 tomas</em></li>
-      <li><b>Láser de alta intensidad</b><span>Equipo, pantalla, aplicador y protección ocular puesta.</span><em>4 tomas</em></li>
-      <li><b>Ondas de choque</b><span>Equipo, cabezal y aplicación.</span><em>4 tomas</em></li>
-      <li><b>Presoterapia</b><span>Las botas organizadas y la aplicación completa.</span><em>4 tomas</em></li>
-      <li><b>Ecografía musculoesquelética</b><span>Ecógrafo, transductor, exploración y la pantalla con imagen.</span><em>4 tomas</em></li>
-      <li><b>Crioterapia focalizada con CO₂</b><span>Equipo, aplicación y el efecto visual del CO₂, que es la toma más vistosa del día.</span><em>4 tomas</em></li>
-      <li><b>ATM y región craneocervical</b><span>Con Chris. Evaluación mandibular, apertura bucal, cervical y terapia manual.</span><em>4 tomas</em></li>
-      <li><b>Suelo pélvico</b><span>Con Cintia. Modelo anatómico de pelvis, entrevista y valoración. Privacidad ante todo.</span><em>4 tomas</em></li>
-      <li><b>Secuencia de experiencia</b><span>Bienvenida, escucha y valoración con Martina. Tres tomas encadenadas.</span><em>3 tomas</em></li>
-      <li><b>Áreas en funcionamiento</b><span>Cardiovascular, musculación, movilidad y biomecánica, con Martina usándolas.</span><em>8 tomas</em></li>
-      <li><b>Retratos individuales</b><span>Cada profesional presente, dos encuadres.</span><em>9:50</em></li>
-      <li><b>Foto de equipo completo</b><span>Horizontal y vertical, con espacio arriba. Lo único que exige a todos juntos.</span><em>9:50</em></li>
-    </ul>
-  </div>
-
-  <div class="prio p2">
-    <div class="cab"><span class="pin">Prioridad 2</span><b>Si el reloj acompaña</b>
-      <em>Se entra aquí solo con la lista de arriba cerrada</em></div>
-    <ul>
-      <li><b>Electroestimulación</b><span>Electrodos colocados y la programación en pantalla.</span><em>4 tomas</em></li>
-      <li><b>Terapia de percusión</b><span>La pistola en funcionamiento sobre la pierna.</span><em>3 tomas</em></li>
-      <li><b>Magnetoterapia</b><span>Equipo y aplicación.</span><em>3 tomas</em></li>
-      <li><b>Estimulación electromagnética de alta intensidad</b><span>El sistema superinductivo. Confirmar con Chris cómo se llama antes de rotular.</span><em>3 tomas</em></li>
-      <li><b>Electroneuromodulación</b><span>Equipos, preparación y aplicación.</span><em>3 tomas</em></li>
-      <li><b>Terapia especializada de mano</b><span>Tabla canadiense, instrumentos y movilización articular. Manos y perfil.</span><em>4 tomas</em></li>
-      <li><b>Biomecánica con Andrés</b><span>Solo si está. Análisis postural y control motor.</span><em>4 tomas</em></li>
-      <li><b>Daniel a cámara</b><span>Dos o tres estaciones donde un cuerpo masculino y deportivo aporte algo distinto. Mientras Daniel está en cuadro solo graba Adrián, así que esto se hace únicamente si sobra tiempo.</span><em>10 min</em></li>
-      <li><b>Recepcionista con uniforme</b><span>Bienvenida y atención cordial a Martina en el mostrador.</span><em>3 tomas</em></li>
-    </ul>
-  </div>
-
-  <div class="prio p3">
-    <div class="cab"><span class="pin">Prioridad 3</span><b>Para la siguiente producción</b>
-      <em>No se intenta mañana</em></div>
-    <ul>
-      <li><b>Fisioterapia invasiva</b><span>Punción seca, electrólisis y procedimientos ecoguiados. Necesita paciente real y criterio clínico; no se simula con modelo.</span></li>
-      <li><b>Fisioterapia traumatológica</b><span>Andrea no está. El brief pide no simular su atención, así que se graba con ella otro día.</span></li>
-      <li><b>Talleres</b><span>Necesitan un grupo de personas; no hay forma de montarlo mañana.</span></li>
-      <li><b>Guiones de Chris y Cintia</b><span>Después de las 10:00 o el día que ellas puedan. No compite con nada de lo de arriba.</span></li>
-    </ul>
-  </div>
+<div class="alerta" style="margin-top:16px">
+<h3>Tres cosas que se confirman a las 8:00, no después</h3>
+<ul>
+<li><b>Qué equipos se pueden encender y aplicar.</b> El que no se pueda, se saca de la lista y
+sube el siguiente de la sección 06 a ese mismo hueco.</li>
+<li><b>A qué hora se va cada persona.</b> Si alguien se va antes de las 10, su estación se adelanta
+al inicio del Bloque 1.</li>
+<li><b>Si están Tania o Andrés.</b> Sus especialidades entran en el Bloque 1 y desplazan a las dos
+últimas estaciones.</li>
+</ul>
+</div>
 </section>
 
 <section id="reparto">
-  <hr class="g"><h2><span class="n">05</span>Quién graba qué</h2>
-  <p class="intro">Las dos cámaras caen sobre la misma estación al mismo tiempo, desde lados
-    distintos. No se turnan: eso duplicaría el tiempo de cada estación.</p>
+<hr class="g"><h2><span class="n">03</span>Quién sale en qué</h2>
+<p class="intro">Martina sale en el doble de estaciones que Daniel, y es a propósito:
+mientras ella está en cuadro, las dos cámaras siguen grabando.</p>
 
-  <div class="dos">
-    <div class="via">
-      <div class="q">Adrián</div>
-      <h4>Horizontal 16:9, cámara de video</h4>
-      <ul>
-        <li>Es la cámara principal: las tomas A, B, C y D de cada estación.</li>
-        <li>Movimientos suaves y cortos. Nada de zooms ni transiciones marcadas.</li>
-        <li>Clips de seis a ocho segundos. Es banco, no secuencia terminada.</li>
-        <li>Foto en cada estación, no solo video.</li>
-        <li>Se queda del lado de la ventana o de la luz; Daniel toma el otro.</li>
-      </ul>
-    </div>
-    <div class="via">
-      <div class="q">Daniel</div>
-      <h4>Vertical 9:16, móvil</h4>
-      <ul>
-        <li>Las mismas cuatro tomas, pero desde el ángulo opuesto al de Adrián.</li>
-        <li>Se acerca más: el vertical vive del detalle y de las manos.</li>
-        <li>Deja aire arriba en todas. Los titulares van ahí.</li>
-        <li>Foto vertical además del video.</li>
-        <li>Solo entra a cámara en el bloque de Prioridad 2 que lo dice.</li>
-      </ul>
-    </div>
-  </div>
+<div class="rep">
+<div class="p m"><h4>Martina</h4>
+<div class="cu">8 estaciones</div>
+<ul>
+<li>Tecarterapia</li><li>Láser de alta intensidad</li><li>Ondas de choque</li>
+<li>Crioterapia con CO₂</li><li>Ecografía musculoesquelética</li><li>Presoterapia</li>
+<li>ATM y cervical, con Chris</li><li>Suelo pélvico, con Cintia</li>
+</ul>
+<p class="nt">Ropa cómoda, neutra, sin estampados ni logos. Que traiga una segunda muda
+por si algún tratamiento necesita otra zona del cuerpo.</p></div>
 
-  <div class="card" style="margin-top:16px">
-    <h3>Martina</h3>
-    <p style="margin:0">Es la paciente de casi todo. Sale más que nadie y es deliberado: mientras ella
-      esté en cuadro, las dos cámaras siguen grabando. Ropa cómoda, neutra y sin estampados ni
-      logotipos. Que lleve una segunda muda por si algún tratamiento exige otra zona del cuerpo.</p>
-  </div>
+<div class="p d"><h4>Daniel</h4>
+<div class="cu">4 estaciones</div>
+<ul>
+<li>Evaluación deportiva</li><li>Área cardiovascular en uso</li>
+<li>Musculación</li><li>Descarga muscular y percusión</li>
+</ul>
+<p class="nt">Todas en la zona de gimnasio y seguidas, para no cortar el ritmo del día.
+Ropa deportiva puesta desde el inicio.</p></div>
+</div>
 
-  <div class="card">
-    <h3>Chris y Cintia</h3>
-    <p style="margin:0">Mañana entre las 8 y las 10 son <b>las manos de cada especialidad</b>, no
-      presentadoras. Uniforme nuevo puesto desde las 8:00. Lo hablado se graba después, cuando
-      ya no dependen de nadie más.</p>
-  </div>
+<div class="card" style="margin-top:14px">
+<h3>La forma de no perder una cámara en el Bloque 2</h3>
+<p>Mientras Daniel es el paciente, <b>Martina sostiene el vertical</b>. No tiene que encuadrar
+bien: solo mantener el teléfono firme donde Daniel le diga. Si no se anima, Adrián saca los dos
+formatos y cada estación toma tres minutos más — que es justo lo que ya está contado arriba.</p>
+</div>
+
+<div class="card">
+<h3>Chris y Cintia, entre las 8 y las 10</h3>
+<p>Son <b>las manos de cada especialidad</b>, no presentadoras. Uniforme nuevo puesto desde las 8:00.
+Lo que tienen que decir a cámara se graba después de las 10, cuando ya no dependen de nadie más.</p>
+</div>
 </section>
 
-<section id="tecnica">
-  <hr class="g"><h2><span class="n">06</span>Cámara y reglas que no se negocian</h2>
+<section id="tomas">
+<hr class="g"><h2><span class="n">04</span>Las 5 tomas de cada estación</h2>
+<p class="intro">Siempre las mismas y siempre en este orden. No hay que decidir nada en el momento:
+se llega, se sacan las cinco, se pasa a la siguiente.</p>
 
-  <div class="pct">
-    <div class="f"><div class="n">30 %</div><div class="bar">
-      <i style="width:30%;background:linear-gradient(90deg,#F4782A,#E8902A)"></i>
-      </div><div class="lb">Instalaciones y equipos sin personas</div></div>
-    <div class="f"><div class="n">35 %</div><div class="bar">
-      <i style="width:35%;background:linear-gradient(90deg,#E41B2B,#B3202C)"></i>
-      </div><div class="lb">Manos, procedimientos, uniformes y detalles</div></div>
-    <div class="f"><div class="n">25 %</div><div class="bar">
-      <i style="width:25%;background:linear-gradient(90deg,#1E6BA8,#17507D)"></i>
-      </div><div class="lb">Perfiles, espaldas e interacción con la paciente</div></div>
-    <div class="f"><div class="n">10 %</div><div class="bar">
-      <i style="width:10%;background:linear-gradient(90deg,#1E7A4B,#155A37)"></i>
-      </div><div class="lb">Rostros identificables y equipo completo</div></div>
-  </div>
-  <p class="intro">Esta es la mezcla que pidió Recovery. No hay que ir contándola durante la jornada:
-    si cada estación se graba con las cuatro tomas de la sección 02 y el 30 % se sacó a las 7:30,
-    la proporción sale sola.</p>
+<div class="tomas">
+<div class="u"><i>Toma A</i><b>El equipo solo</b><span>Plano general, encendido y limpio. Sin nadie en cuadro.</span></div>
+<div class="u"><i>Toma B</i><b>Otro ángulo</b><span>El mismo equipo lateral, picado o desde atrás.</span></div>
+<div class="u"><i>Toma C</i><b>El detalle en uso</b><span>Manos con el aplicador, el cabezal o la pantalla. Sin rostro.</span></div>
+<div class="u"><i>Toma D</i><b>Con el paciente</b><span>Plano abierto, especialista y paciente. De perfil o desde atrás.</span></div>
+<div class="u"><i>Toma E</i><b>POV Insta360</b><span>Punto de vista de quien recibe o usa el equipo. Una o dos, no más.</span></div>
+</div>
 
-  <div class="tec">
-    <div class="b"><h4>Formatos</h4><ul>
-      <li>Adrián: <b>16:9 en 4K</b>, video y foto.</li>
-      <li>Daniel: <b>9:16</b>, video y foto.</li>
-      <li>Foto aparte en cada estación, en máxima resolución.</li>
-      <li>Nada de texto, música ni marcas de agua en el material.</li>
-    </ul></div>
-    <div class="b"><h4>Encuadre</h4><ul>
-      <li><b>Espacio negativo</b> a la izquierda, a la derecha y arriba. Ahí van los rótulos.</li>
-      <li>La referencia es el video fijado del perfil: el tratamiento ocupa el cuadro y el nombre
-        de la especialidad va encima.</li>
-      <li>Plano general, medio y detalle como <b>clips separados</b>, no un solo movimiento.</li>
-    </ul></div>
-    <div class="b"><h4>Rostros</h4><ul>
-      <li>Cada procedimiento se graba <b>dos veces</b>: con rostro visible y sin él, en clips aparte.</li>
-      <li>De perfil, desde atrás y sobre el hombro siempre que se pueda.</li>
-      <li>Los rostros se reservan para el bloque de las 9:50.</li>
-    </ul></div>
-    <div class="b"><h4>Luz y sonido</h4><ul>
-      <li>Luz natural o cálida. Persianas abiertas, luces de sala encendidas.</li>
-      <li>Movimientos suaves; sin cámara en mano temblorosa.</li>
-      <li>El sonido de mañana no importa: no hay nadie hablando a cámara.</li>
-    </ul></div>
-    <div class="b"><h4>Antes de encender</h4><ul>
-      <li>Camilla tendida, cobijas y toallas nuevas, papel protector puesto.</li>
-      <li>Insumos ordenados y cables fuera de cuadro.</li>
-      <li>Uniformes nuevos, sin arrugas y con el bordado visible.</li>
-      <li>Logotipo oficial y «¡Siente el cambio!» como único lema.</li>
-    </ul></div>
-    <div class="b"><h4>Permisos</h4><ul>
-      <li>Autorización de uso de imagen firmada por <b>todas</b> las personas identificables,
-        incluida Martina, antes de empezar.</li>
-      <li>Ningún dato clínico real visible en pantallas ni en papeles.</li>
-    </ul></div>
-  </div>
+<div class="card" style="margin-top:14px">
+<h3>Si un equipo no se puede encender</h3>
+<p>Se sacan igual la A y la B. Un equipo apagado y bien encuadrado sirve; uno que no se grabó, no.
+La C, la D y la E se anotan como pendientes.</p>
+</div>
+</section>
 
-  <div class="alerta" style="margin-top:18px">
-    <h3>Dos cosas que hay que confirmar a las 8:00</h3>
-    <ul>
-      <li><b>Qué equipos se pueden encender y aplicar.</b> Si alguno de los seis de Prioridad 1
-        no se puede, se reemplaza por el siguiente de Prioridad 2 en ese mismo hueco de ocho minutos.</li>
-      <li><b>Quién más del equipo está.</b> Si están Tania o Andrés, sus especialidades suben
-        a Prioridad 1 y desplazan lo último de la lista.</li>
-    </ul>
-  </div>
+<section id="camara">
+<hr class="g"><h2><span class="n">05</span>Cámaras y reglas fijas</h2>
+
+<div class="tec">
+<div class="b"><h4>Adrián</h4><ul>
+<li><b>4K a 30 fps</b>, horizontal 16:9.</li>
+<li>Es la base del video institucional.</li>
+<li>Foto en cada estación, máxima resolución.</li>
+<li>Clips de seis a ocho segundos.</li></ul></div>
+
+<div class="b"><h4>Daniel</h4><ul>
+<li><b>4K a 60 fps</b>, vertical 9:16.</li>
+<li>Los 60 fps permiten bajarlo a cámara lenta sin que se rompa.</li>
+<li>Se acerca más: el vertical vive del detalle.</li>
+<li>Foto vertical además del video.</li></ul></div>
+
+<div class="b"><h4>Insta360 Ace Pro 2</h4><ul>
+<li>En <b>free frame</b>, para recortar vertical y horizontal en edición.</li>
+<li><b>Cierra</b> cada estación, no la abre.</li>
+<li>Una o dos tomas como máximo.</li>
+<li>Punto de vista de quien recibe el servicio o usa el equipo.</li></ul></div>
+
+<div class="b"><h4>Encuadre</h4><ul>
+<li><b>Aire</b> a izquierda, derecha y arriba: ahí van los rótulos.</li>
+<li>Referencia: el video fijado del perfil, con el nombre de la especialidad encima.</li>
+<li>General, medio y detalle como <b>clips separados</b>.</li></ul></div>
+
+<div class="b"><h4>Rostros</h4><ul>
+<li>Cada procedimiento, <b>dos veces</b>: con rostro y sin rostro, en clips aparte.</li>
+<li>De perfil, desde atrás y sobre el hombro siempre que se pueda.</li>
+<li>Los rostros se reservan para las 9:45.</li></ul></div>
+
+<div class="b"><h4>Antes de encender</h4><ul>
+<li>Camilla tendida, cobijas y toallas nuevas, papel puesto.</li>
+<li>Cables e insumos fuera de cuadro.</li>
+<li>Uniformes sin arrugas, bordado visible.</li>
+<li>Autorización de imagen firmada por todos, Martina incluida.</li></ul></div>
+</div>
+
+<div class="alerta" style="margin-top:14px">
+<h3>Los 60 y los 30 no se mezclan a ciegas</h3>
+<p>El montaje institucional se arma sobre los 30 fps de Adrián. Lo de Daniel entra como cámara
+lenta o en las versiones verticales. Si se cortan juntos a velocidad normal, se nota.</p>
+</div>
+</section>
+
+<section id="atraso">
+<hr class="g"><h2><span class="n">06</span>Si vamos tarde, y qué queda pendiente</h2>
+<p class="intro">Regla simple: se respeta la hora de salida de la gente, no la lista.
+Lo que no entre, entra en la siguiente producción.</p>
+
+<details class="prio" open><summary><span class="chip c-1">Se sacrifica primero</span>
+<b>Dentro de mañana</b><em>en este orden</em></summary>
+<ul>
+<li><b>La toma E (POV)</b> de las estaciones del Bloque 1. Se conserva solo en las tres más vistosas:
+crioterapia, láser y presoterapia.</li>
+<li><b>Musculación</b> del Bloque 2. Es la más prescindible de las cuatro de Daniel.</li>
+<li><b>La toma B</b> (segundo ángulo) en las últimas estaciones.</li>
+<li><b>Los espacios vacíos</b> pasan a otro día temprano, antes de que abra la clínica.</li>
+</ul></details>
+
+<details class="prio"><summary><span class="chip c-n">Si sobra tiempo</span>
+<b>Lo siguiente en la fila</b><em>solo con el Bloque 1 y 2 cerrados</em></summary>
+<ul>
+<li><b>Electroestimulación</b> — electrodos y programación en pantalla.</li>
+<li><b>Terapia de percusión</b> como estación propia.</li>
+<li><b>Magnetoterapia</b> — equipo y aplicación.</li>
+<li><b>Estimulación electromagnética de alta intensidad</b> — confirmar con Chris cómo se llama antes de rotular.</li>
+<li><b>Electroneuromodulación</b>.</li>
+<li><b>Terapia de mano</b> — tabla canadiense e instrumentos.</li>
+<li><b>Biomecánica con Andrés</b>, si está.</li>
+<li><b>Movilidad en tatamis</b> con Martina.</li>
+</ul></details>
+
+<details class="prio"><summary><span class="chip c-n">No se intenta</span>
+<b>Para otra producción</b><em>y la razón</em></summary>
+<ul>
+<li><b>Fisioterapia invasiva</b> — punción seca y electrólisis. Necesita paciente real y criterio clínico.</li>
+<li><b>Fisioterapia traumatológica</b> — Andrea no está, y el brief pide no simular su atención.</li>
+<li><b>Talleres</b> — hacen falta varias personas.</li>
+</ul></details>
 </section>
 
 <section id="guiones">
-  <hr class="g"><h2><span class="n">07</span>Guiones de Chris y Cintia</h2>
-  <p class="intro">Esto no se graba entre las 8 y las 10. Va después, o el día que ellas puedan:
-    solo necesita una cámara, un micro y las dos. Son unos noventa segundos de texto entre ambas.
-    No hay que memorizarlo; hay que leerlo en voz alta un par de veces y después decirlo.</p>
+<hr class="g"><h2><span class="n">07</span>Guiones de Chris y Cintia</h2>
+<p class="intro">Después de las 10:00, o el día que ellas puedan. Una cámara, un micro y las dos.
+Noventa segundos entre ambas. No hay que memorizarlo: se lee en voz alta un par de veces y después se dice.</p>
 
-  <div class="lectura">
-    <div class="tt">Chris · dirección clínica</div>
-    <h3>Quiénes somos</h3>
-    <p class="du">Tres bloques. Entre uno y otro, se para y se respira.</p>
-
-    <p>Somos Recovery, clínica de fisioterapia, aquí en Cuenca. Llevamos diez años haciendo esto.</p>
-    <p>Y en diez años aprendes algo: que detrás de cada dolor hay una historia distinta. Por eso
-      aquí nadie recibe el mismo tratamiento que el de al lado.</p>
-
-    <span class="pausa"></span>
-
-    <p>No somos un consultorio con un fisioterapeuta que hace de todo. Somos un equipo.</p>
-    <p>Cada especialidad tiene a alguien formado específicamente en eso: terapia de mano, suelo
-      pélvico, biomecánica, traumatología, articulación temporomandibular, fisioterapia deportiva.</p>
-    <p>Cuando tu caso necesita dos miradas, las dos están en el mismo lugar.</p>
-
-    <span class="pausa"></span>
-
-    <p>En lo deportivo hemos acompañado desde al que sale a correr los domingos hasta a deportistas
-      que compiten a nivel olímpico.</p>
-    <p>Y con todos trabajamos igual: no solo la lesión que ya tienes, sino por qué apareció y qué
-      hay que cambiar para que no vuelva.</p>
-
-    <hr>
-
-    <div class="tt">Cintia · suelo pélvico</div>
-    <h3>Qué tenemos</h3>
-    <p class="du">Tres bloques más. Mismo ritmo.</p>
-
-    <p>Cuando entras aquí no entras a un consultorio, entras a una clínica.</p>
-    <p>Tenemos área cardiovascular, de musculación, de movilidad, una sala de biomecánica para
-      analizar cómo te mueves, y salas individuales cerradas para cuando lo que necesitas es
-      privacidad.</p>
-
-    <span class="pausa"></span>
-
-    <p>Y tenemos el equipamiento para respaldarlo: láser de alta intensidad, crioterapia con CO₂,
-      tecarterapia, ondas de choque, presoterapia, ecografía musculoesquelética.</p>
-    <p>Pero la tecnología sola no cura a nadie. Lo que importa es quién decide cuándo usarla, y
-      para qué.</p>
-
-    <span class="pausa"></span>
-
-    <p>Yo llevo suelo pélvico, que es de las cosas de las que menos se habla y que más gente
-      necesita.</p>
-    <p>Y pasa con casi todo lo que tratamos aquí: la gente aguanta años algo que se puede resolver.</p>
-    <p>Por eso primero te escuchamos, después te valoramos, y recién ahí decidimos qué hacer contigo.</p>
-
-    <hr>
-
-    <div class="tt">Las dos · cierre</div>
-    <h3>Juntas, a cámara</h3>
-    <p>Recovery. ¡Siente el cambio!</p>
-  </div>
-
-  <div class="card" style="margin-top:18px">
-    <h3>Cómo se graba</h3>
-    <p style="margin:0">Plano medio, trípode quieto, fondo con profundidad — que se vea la clínica
-      detrás, no una pared a treinta centímetros. Cada bloque se graba <b>tres veces</b> y se sigue;
-      no se repite hasta que salga perfecto. Y se graba todo también en vertical, que es donde
-      termina viviendo.</p>
-  </div>
-
-  <div class="card">
-    <h3>Lo único que hay que verificar antes de decirlo</h3>
-    <p style="margin:0">Si se puede <b>nombrar al deportista</b> de nivel olímpico y él lo autoriza,
-      la frase gana muchísimo. Si no, se queda como está escrita. Y las especialidades que nombra
-      Chris tienen que coincidir con las credenciales reales: si alguna no está respaldada, se saca
-      de la lista antes de grabar, no después.</p>
-  </div>
-</section>
-
-<div class="pie">
-  Dirección de producción · Recovery Therapy Center · Pro Motion Sport Marketing<br>
-  Sábado 12 de diciembre de 2026 · 8:00 a 10:00
+<div class="lectura">
+<div class="tt">Chris · dirección clínica</div><h3>Quiénes somos</h3>
+<p>Somos Recovery, clínica de fisioterapia, aquí en Cuenca. Llevamos diez años haciendo esto.</p>
+<p>Y en diez años aprendes algo: que detrás de cada dolor hay una historia distinta. Por eso
+aquí nadie recibe el mismo tratamiento que el de al lado.</p>
+<span class="pausa"></span>
+<p>No somos un consultorio con un fisioterapeuta que hace de todo. Somos un equipo.</p>
+<p>Cada especialidad tiene a alguien formado específicamente en eso: terapia de mano, suelo
+pélvico, biomecánica, traumatología, articulación temporomandibular, fisioterapia deportiva.</p>
+<p>Cuando tu caso necesita dos miradas, las dos están en el mismo lugar.</p>
+<span class="pausa"></span>
+<p>En lo deportivo hemos acompañado desde al que sale a correr los domingos hasta a deportistas
+que compiten a nivel olímpico.</p>
+<p>Y con todos trabajamos igual: no solo la lesión que ya tienes, sino por qué apareció y qué
+hay que cambiar para que no vuelva.</p>
+<hr>
+<div class="tt">Cintia · suelo pélvico</div><h3>Qué tenemos</h3>
+<p>Cuando entras aquí no entras a un consultorio, entras a una clínica.</p>
+<p>Tenemos área cardiovascular, de musculación, de movilidad, una sala de biomecánica para
+analizar cómo te mueves, y salas individuales cerradas para cuando lo que necesitas es privacidad.</p>
+<span class="pausa"></span>
+<p>Y tenemos el equipamiento para respaldarlo: láser de alta intensidad, crioterapia con CO₂,
+tecarterapia, ondas de choque, presoterapia, ecografía musculoesquelética.</p>
+<p>Pero la tecnología sola no cura a nadie. Lo que importa es quién decide cuándo usarla, y para qué.</p>
+<span class="pausa"></span>
+<p>Yo llevo suelo pélvico, que es de las cosas de las que menos se habla y que más gente necesita.</p>
+<p>Y pasa con casi todo lo que tratamos aquí: la gente aguanta años algo que se puede resolver.</p>
+<p>Por eso primero te escuchamos, después te valoramos, y recién ahí decidimos qué hacer contigo.</p>
+<hr>
+<div class="tt">Las dos · cierre</div><h3>Juntas, a cámara</h3>
+<p>Recovery. ¡Siente el cambio!</p>
 </div>
 
+<div class="card" style="margin-top:14px">
+<h3>Cómo se graba</h3>
+<p>Plano medio, trípode quieto, fondo con profundidad — que se vea la clínica detrás, no una pared
+a treinta centímetros. Cada bloque <b>tres veces</b> y se sigue. Todo también en vertical.</p>
+</div>
+
+<div class="card">
+<h3>Lo único que hay que verificar antes de decirlo</h3>
+<p>Si se puede <b>nombrar al deportista</b> de nivel olímpico y él lo autoriza, la frase gana
+muchísimo. Y las especialidades que nombra Chris tienen que coincidir con las credenciales reales.</p>
+</div>
+</section>
+
+<div class="pie">Dirección de producción · Recovery Therapy Center · Pro Motion Sport Marketing<br>
+Sábado 12 de diciembre de 2026 · 8:00 a 10:00</div>
 </div></body></html>
