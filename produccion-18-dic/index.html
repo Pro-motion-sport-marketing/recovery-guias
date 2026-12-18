@@ -1,0 +1,605 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recovery · Producción viernes 18 de diciembre</title>
+<style>
+:root{--bg:#F6F2EA;--card:#FFF;--card2:#FBF8F2;--bd:rgba(26,26,28,.14);
+--t:#232120;--t2:#5E5951;--t3:#8B857B;--rj:#C8102E;--am:#B07A00;--az:#1E6BA8;--vd:#1E7A4B;
+--mt:#B4165C;--dn:#1E6BA8;
+--grad:linear-gradient(90deg,#F4782A,#FFD102 28%,#E41B2B 70%,#B3202C);
+--sh:0 1px 2px rgba(26,26,28,.04),0 14px 34px -22px rgba(26,26,28,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);line-height:1.58;
+font-family:"IBM Plex Sans","Helvetica Neue",Arial,system-ui,sans-serif;font-size:16px}
+.w{max-width:940px;margin:0 auto;padding:0 18px 100px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+
+.nav{position:sticky;top:0;z-index:50;background:rgba(246,242,234,.95);
+backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);margin:0 -18px}
+.navin{max-width:940px;margin:0 auto;padding:9px 18px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.navin::-webkit-scrollbar{display:none}
+.navin a{flex:0 0 auto;text-decoration:none;color:var(--t2);font-size:13.5px;font-weight:600;
+padding:7px 13px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.navin a:hover{background:#fff;border-color:var(--bd);color:var(--t)}
+
+.marca{display:flex;align-items:center;gap:14px;margin:34px 0 22px}
+.marca img{height:44px;width:auto;display:block}
+.marca .div{width:1px;height:30px;background:var(--bd)}
+.marca .ag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);line-height:1.35}
+h1{font-size:clamp(29px,5.2vw,46px);line-height:1.04;letter-spacing:-.025em;margin:0 0 12px;font-weight:800}
+.hsub{font-size:17.5px;color:var(--t2);max-width:640px;margin:0 0 22px}
+.hsub b{color:var(--t);font-weight:600}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);
+border:1px solid var(--bd);border-radius:15px;overflow:hidden;box-shadow:var(--sh)}
+.datos div{padding:15px 17px;border-right:1px solid var(--bd)}
+.datos div:last-child{border-right:0}
+.datos i{display:block;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.15em;
+text-transform:uppercase;color:var(--t3);margin-bottom:4px}
+.datos b{display:block;font-size:16px;line-height:1.28}
+.datos span{display:block;font-size:13px;color:var(--t2);margin-top:2px}
+@media(max-width:700px){.datos{grid-template-columns:1fr}
+.datos div{border-right:0;border-bottom:1px solid var(--bd)}.datos div:last-child{border-bottom:0}}
+
+section{margin-top:46px;scroll-margin-top:58px}
+hr.g{height:5px;border:0;border-radius:99px;background:var(--grad);width:80px;margin:0 0 20px}
+h2{font-size:clamp(20px,3vw,26px);letter-spacing:-.018em;margin:0 0 16px;font-weight:800}
+h2 .n{color:var(--rj);margin-right:9px;font-variant-numeric:tabular-nums}
+.intro{color:var(--t2);margin:-8px 0 18px;max-width:680px;font-size:15.5px}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:5px;font-family:"IBM Plex Mono",monospace;
+font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+padding:4px 10px 5px;border-radius:99px;white-space:nowrap}
+.c-m{background:#FBE9F1;color:var(--mt);border:1px solid rgba(180,22,92,.3)}
+.c-d{background:#E8F1F9;color:var(--dn);border:1px solid rgba(30,107,168,.3)}
+.c-2{background:#E6F4EC;color:var(--vd);border:1px solid rgba(30,122,75,.3)}
+.c-1{background:#FFF1E6;color:#B5560E;border:1px solid rgba(181,86,14,.3)}
+.c-n{background:#F0EDE6;color:var(--t2);border:1px solid var(--bd)}
+.c-pov{background:#111113;color:#fff;border:1px solid #111113}
+
+.doce{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
+@media(max-width:700px){.doce{grid-template-columns:1fr}}
+.doce .cj{background:var(--card);border:1px solid var(--bd);border-radius:14px;
+padding:17px 19px;box-shadow:var(--sh)}
+.doce .cj.m{border-top:4px solid var(--mt)} .doce .cj.d{border-top:4px solid var(--dn)}
+.doce .cj h4{margin:0 0 2px;font-size:15.5px;letter-spacing:-.01em}
+.doce .cj .hh{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:700;
+color:var(--t3);letter-spacing:.05em;margin-bottom:11px}
+.doce ol{margin:0;padding-left:0;list-style:none}
+.doce .cj.m ol{counter-reset:e 0}
+.doce .cj.d ol{counter-reset:e 8}
+.doce li{counter-increment:e;position:relative;padding:6px 0 6px 31px;font-size:14.5px;
+border-bottom:1px solid var(--bd)}
+.doce li:last-child{border-bottom:0}
+.doce li::before{content:counter(e);position:absolute;left:0;top:6px;width:21px;height:21px;
+border-radius:6px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;
+display:flex;align-items:center;justify-content:center;color:#fff}
+.doce .cj.m li::before{background:var(--mt)} .doce .cj.d li::before{background:var(--dn)}
+
+.pct{display:grid;gap:11px;margin:0 0 16px}
+.pct .f{display:grid;grid-template-columns:52px 160px 1fr;gap:15px;align-items:center}
+.pct .n{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:18px;color:var(--rj);
+text-align:right;font-variant-numeric:tabular-nums}
+.pct .bar{height:21px;border-radius:7px;background:#EDE7DC;overflow:hidden;position:relative}
+.pct .bar i{position:absolute;inset:0 auto 0 0;display:block;border-radius:7px}
+.pct .lb{font-size:14.5px;font-weight:600;color:var(--t);line-height:1.35}
+@media(max-width:620px){.pct .f{grid-template-columns:46px 1fr;row-gap:5px}.pct .lb{grid-column:2}}
+
+.proy{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;
+margin:0 0 12px;box-shadow:var(--sh)}
+.proy .ct{padding:15px 20px;border-bottom:1px solid var(--bd);background:var(--card2)}
+.proy .ct b{font-size:15.5px;letter-spacing:-.01em}
+.proy .ct span{display:block;font-size:13.5px;color:var(--t2);margin-top:2px}
+.proy .fl{display:grid;grid-template-columns:1fr 72px;gap:14px;padding:9px 20px;
+border-bottom:1px solid var(--bd);font-size:14.5px;align-items:baseline}
+.proy .fl:last-child{border-bottom:0}
+.proy .fl i{font-style:normal;color:var(--t2)}
+.proy .fl em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-weight:700;
+font-size:13.5px;text-align:right;color:var(--t);white-space:nowrap}
+.proy .fl.tot{background:#FFF4F2}
+.proy .fl.tot i{color:var(--t);font-weight:650}
+.proy .fl.tot em{color:var(--rj);font-size:15.5px}
+
+.sumas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(192px,1fr));margin:0 0 12px}
+.sumas div{background:var(--card);border:1px solid var(--bd);border-radius:12px;
+padding:15px 17px;border-top:4px solid var(--t3)}
+.sumas div.a{border-top-color:var(--rj)} .sumas div.b{border-top-color:var(--am)}
+.sumas div.c{border-top-color:var(--vd)}
+.sumas i{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.14em;
+text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.sumas b{display:block;font-family:"IBM Plex Mono",monospace;font-size:25px;font-weight:700;
+line-height:1;margin-bottom:6px}
+.sumas div.a b{color:var(--rj)} .sumas div.b b{color:var(--am)} .sumas div.c b{color:var(--vd)}
+.sumas span{display:block;font-size:13.5px;color:var(--t2);line-height:1.42}
+
+.leyenda{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.leyenda div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px}
+.leyenda p{margin:8px 0 0;font-size:14px;color:var(--t2);line-height:1.45}
+
+/* timeline */
+.tl{display:grid;gap:10px}
+.fase{display:flex;align-items:center;gap:12px;margin:22px 0 2px}
+.fase b{font-size:15px;letter-spacing:-.01em}
+.fase .ln{flex:1;height:1px;background:var(--bd)}
+.fase .hr{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;color:var(--t3)}
+
+.blq{background:var(--card);border:1px solid var(--bd);border-radius:13px;box-shadow:var(--sh);overflow:hidden}
+.blq>.cab{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:14px 18px;align-items:start}
+.blq .h{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:13.5px;color:var(--rj);
+font-variant-numeric:tabular-nums;padding-top:2px;line-height:1.35}
+.blq .ti{font-weight:650;font-size:16px;letter-spacing:-.01em;margin-bottom:7px}
+.blq .bs{display:flex;flex-wrap:wrap;gap:6px}
+.blq.esp{border-left:4px solid var(--mt)}
+.blq.esd{border-left:4px solid var(--dn)}
+.blq.gris{background:var(--card2)}
+@media(max-width:620px){.blq>.cab{grid-template-columns:1fr;gap:6px}}
+
+details.es{border-top:1px solid var(--bd);background:var(--card2)}
+details.es summary{cursor:pointer;list-style:none;padding:10px 18px;font-size:13px;
+font-weight:650;color:var(--az);display:flex;align-items:center;gap:7px}
+details.es summary::-webkit-details-marker{display:none}
+details.es summary::before{content:"▸";font-size:11px;transition:transform .15s}
+details.es[open] summary::before{transform:rotate(90deg)}
+details.es .bd{padding:2px 18px 16px}
+details.es ol{margin:0;padding-left:20px;font-size:14.5px;color:var(--t2)}
+details.es li{margin:6px 0}
+details.es li b{color:var(--t)}
+
+/* reparto */
+.rep{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.rep{grid-template-columns:1fr}}
+.rep .p{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px 20px}
+.rep .p.m{border-top:4px solid var(--mt)}
+.rep .p.d{border-top:4px solid var(--dn)}
+.rep .p h4{margin:0 0 3px;font-size:17px;letter-spacing:-.01em}
+.rep .p .cu{font-family:"IBM Plex Mono",monospace;font-size:28px;font-weight:700;line-height:1;margin:8px 0 12px}
+.rep .p.m .cu{color:var(--mt)} .rep .p.d .cu{color:var(--dn)}
+.rep .p ul{margin:0;padding-left:17px;font-size:14.5px;color:var(--t2)}
+.rep .p li{margin:5px 0}
+.rep .p .nt{margin:12px 0 0;font-size:13.5px;color:var(--t2);padding-top:11px;border-top:1px solid var(--bd)}
+
+/* tomas */
+.tomas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
+.tomas .u{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:15px 16px;border-top:4px solid var(--rj)}
+.tomas .u:nth-child(2){border-top-color:#E8902A}
+.tomas .u:nth-child(3){border-top-color:var(--am)}
+.tomas .u:nth-child(4){border-top-color:var(--az)}
+.tomas .u:nth-child(5){border-top-color:#111113}
+.tomas .u i{display:block;font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:9.5px;
+font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.tomas .u b{display:block;font-size:15px;letter-spacing:-.01em;margin-bottom:4px}
+.tomas .u span{display:block;font-size:13.5px;color:var(--t2);line-height:1.42}
+.tomas .u u{display:block;text-decoration:none;margin-top:10px;padding-top:9px;border-top:1px solid var(--bd);font-size:11px;font-weight:700;font-family:"IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--t3)}
+
+.card{background:var(--card);border:1px solid var(--bd);border-radius:13px;padding:18px 20px;
+box-shadow:var(--sh);margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:16px;letter-spacing:-.01em}
+.card p{margin:0;font-size:15px;color:var(--t2)}
+.card p b{color:var(--t)}
+.alerta{background:#FFF6F3;border:1px solid rgba(200,16,46,.26);border-left:4px solid var(--rj);
+border-radius:12px;padding:17px 20px;margin-bottom:12px}
+.alerta h3{margin:0 0 8px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--rj)}
+.alerta p,.alerta li{font-size:15px;color:var(--t2);margin:6px 0}
+.alerta ul{margin:0;padding-left:19px}
+.alerta b{color:var(--t)}
+.aviso{background:#111113;color:#fff;border-radius:14px;padding:22px 24px;margin:0 0 14px}
+.aviso h3{margin:0 0 8px;font-size:18px;color:#fff;letter-spacing:-.015em}
+.aviso p{margin:0 0 9px;color:rgba(255,255,255,.80);font-size:15.5px}
+.aviso p:last-child{margin-bottom:0}.aviso b{color:#fff}
+
+.tec{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tec .b{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
+.tec h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rj)}
+.tec ul{margin:0;padding-left:17px;font-size:14.5px;color:var(--t2)}
+.tec li{margin:6px 0}.tec b{color:var(--t)}
+
+.prio{border:1px solid var(--bd);border-radius:13px;background:var(--card);overflow:hidden;margin-bottom:12px}
+.prio summary{cursor:pointer;list-style:none;padding:15px 18px;display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.prio summary::-webkit-details-marker{display:none}
+.prio summary b{font-size:16px;letter-spacing:-.01em}
+.prio summary em{font-style:normal;font-size:13.5px;color:var(--t2)}
+.prio ul{margin:0;padding:4px 18px 16px 36px;font-size:14.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.prio li{margin:7px 0}.prio li b{color:var(--t)}
+
+.lectura{background:#FFFDF8;border:2px solid var(--bd);border-radius:16px;padding:30px 32px;box-shadow:var(--sh)}
+.lectura .tt{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.2em;
+text-transform:uppercase;color:var(--rj);margin:0 0 5px}
+.lectura h3{font-size:22px;margin:0 0 18px;letter-spacing:-.02em}
+.lectura p{font-size:clamp(18px,2.4vw,22px);line-height:1.52;margin:0 0 18px;color:#1A1A1C;max-width:33em;font-weight:450}
+.lectura .pausa{display:block;height:1px;background:var(--bd);margin:26px 0;max-width:110px}
+.lectura hr{border:0;border-top:1px dashed var(--bd);margin:34px 0 30px}
+@media(max-width:620px){.lectura{padding:24px 20px}}
+
+.pie{margin-top:60px;padding-top:22px;border-top:1px solid var(--bd);color:var(--t3);font-size:13.5px}
+@media print{body{background:#fff}details{display:block}details .bd{display:block!important}
+/* 18 dic — píldoras de especialidad */
+.pil{background:var(--card);border:1px solid var(--bd);border-radius:15px;
+box-shadow:var(--sh);padding:18px 20px 20px;margin:0 0 13px}
+.pil .top{display:flex;align-items:center;gap:10px;margin-bottom:13px;flex-wrap:wrap}
+.pil .nn{margin-right:4px;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;color:#fff;
+background:var(--rj);border-radius:7px;padding:3px 8px}
+.pil .ti{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.pil .et{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:700;
+letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin:14px 0 5px}
+.pil .g{display:block;font-size:18px;font-weight:650;line-height:1.42;border-left:4px solid var(--rj);
+padding:3px 0 3px 13px;background:#FFF6F7;border-radius:0 8px 8px 0}
+.pil .c{font-size:16px;color:var(--t2);line-height:1.56}
+.pil .f{font-size:16.5px;font-weight:650;color:var(--t)}
+.nota{background:#FFF8E8;border:1px solid rgba(176,122,0,.3);border-radius:12px;
+padding:13px 16px;font-size:14.5px;color:#6B5200;margin:14px 0}
+.nota b{color:#4A3800}
+.alerta{background:#FDECEE;border:1px solid rgba(200,16,46,.32);border-radius:12px;
+padding:14px 17px;font-size:15px;color:#7A0C1C;margin:14px 0}
+.alerta b{color:#5A0714}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:15px;
+box-shadow:var(--sh);padding:18px 20px;margin:0 0 13px}
+.card h3{margin:0 0 10px;font-size:17px;font-weight:800}
+.card p{margin:0 0 9px;font-size:16px;color:var(--t2);line-height:1.56}
+.card p:last-child{margin-bottom:0}
+.card p b{color:var(--t);font-weight:650}
+.ag{}
+ul.li{margin:0;padding-left:20px;font-size:16px;color:var(--t2);line-height:1.62}
+ul.li li{margin-bottom:6px}
+ul.li b{color:var(--t);font-weight:650}
+.tl{display:grid;grid-template-columns:92px 1fr;gap:0;background:var(--card);
+border:1px solid var(--bd);border-radius:15px;overflow:hidden;box-shadow:var(--sh)}
+.tl .h{font-family:"IBM Plex Mono",monospace;font-size:13.5px;font-weight:700;color:var(--rj);
+padding:14px 14px;border-top:1px solid var(--bd);border-right:1px solid var(--bd)}
+.tl .d{padding:14px 16px;border-top:1px solid var(--bd);font-size:15.5px}
+.tl .h:nth-child(1),.tl .d:nth-child(2){border-top:0}
+.tl .d b{font-weight:650}
+.tl .d span{display:block;color:var(--t2);font-size:14px;margin-top:2px}
+</style></head><body><div class='w'>
+
+<div class="nav"><div class="navin">
+<a href="#leer">Cómo leer esto</a><a href="#min">Minuto a minuto</a><a href="#rep">Quién presenta qué</a>
+<a href="#chris">Guion de Chris</a><a href="#cintia">Guion de Cintia</a>
+<a href="#regalo">Tarjetas</a><a href="#gracias">Agradecimiento</a><a href="#cam">Cómo se graba</a>
+<a href="#antes">Antes de publicar</a>
+</div></div>
+
+<div class="marca">
+<img src="assets/recovery-logo.png" alt="Recovery Therapy" width="560" height="201">
+<div class="div"></div><div class="ag">Dirección<br>de producción</div></div>
+
+<h1>Viernes 18 de diciembre<br>4:00 de la tarde</h1>
+<p class="hsub">Solo Chris y Cintia frente a cámara. El B-roll de cada especialidad <b>ya está grabado</b>
+del sábado 12. Hoy se graba la voz que lo acompaña, y cuatro piezas más que salen esta misma semana.</p>
+
+<div class="datos">
+<div><i>Cuándo</i><b>Hoy, viernes 18</b><span>4:00 p. m. · se sale a las 5:30</span></div>
+<div><i>Dónde</i><b>En Recovery</b><span>Padre Julio Matovelle y Agustín Cueva</span></div>
+<div><i>Quiénes</i><b>Chris, Cintia y Adrián</b><span>Nadie hace de paciente hoy</span></div>
+</div>
+
+<section id="leer">
+<hr class="g"><h2><span class="n">01</span>Cómo leer esto</h2>
+<p class="intro">Hoy no se arma ninguna escena. Es una silla, un fondo con la clínica detrás y las dos hablando.
+Son <b>doce píldoras</b> de especialidad —seis Chris, seis Cintia— más dos piezas de diciembre.</p>
+
+<div class="card">
+<h3>Qué es cada píldora</h3>
+<p>Un video corto por especialidad o por equipo. Cada uno arranca con <b>el problema de la persona</b>,
+no con el nombre del aparato. Nadie busca «tecarterapia»; busca por qué le duele el hombro hace cuatro meses.</p>
+<p>Cada píldora tiene tres partes y se graban <b>seguidas, sin cortar</b>: el gancho, el cuerpo y el remate.
+Dura entre 15 y 20 segundos dicha a ritmo normal.</p>
+<p>No hay que memorizar nada. Se lee en voz alta dos veces, se cierra la hoja y se dice.
+<b>Tres tomas de cada una</b> y se pasa a la siguiente.</p>
+</div>
+
+<div class="nota">
+<b>El orden importa.</b> Cada una abre con su propia especialidad —Chris con ATM, Cintia con suelo pélvico—
+porque esas dos son las que de verdad dominan y se nota en cámara. Las demás salen después, ya calientes.
+</div>
+</section>
+
+<section id="min">
+<hr class="g"><h2><span class="n">02</span>Minuto a minuto</h2>
+<p class="intro">Noventa minutos. Si algo se cae, lo último que se graba son las píldoras de equipos:
+esas se pueden recuperar cualquier día porque el B-roll ya existe.</p>
+
+<div class="tl">
+<div class="h">3:50</div><div class="d"><b>Adrián monta</b><span>Trípode, micro de solapa, luz. Fondo elegido antes de que ellas lleguen.</span></div>
+<div class="h">4:00</div><div class="d"><b>Chris · sus seis píldoras</b><span>Empieza por ATM y bruxismo. Tres tomas de cada una.</span></div>
+<div class="h">4:35</div><div class="d"><b>Cintia · sus seis píldoras</b><span>Empieza por suelo pélvico. Mismo ritmo.</span></div>
+<div class="h">5:10</div><div class="d"><b>Tarjetas de regalo</b><span>20 segundos. La dice una sola de las dos: quien esté más suelta a esa hora.</span></div>
+<div class="h">5:18</div><div class="d"><b>Agradecimiento del año</b><span>Las dos juntas en cuadro. Es la única que se graba en pareja.</span></div>
+<div class="h">5:30</div><div class="d"><b>Se sale</b><span>Sin excepción.</span></div>
+</div>
+
+<div class="alerta">
+<b>Lo de las tarjetas no puede esperar al lunes.</b> Navidad es el jueves 25. Si el video de remarketing
+sale después del domingo, ya nadie compra un regalo que todavía tiene que llegar.
+</div>
+</section>
+
+<section id="rep">
+<hr class="g"><h2><span class="n">03</span>Quién presenta qué</h2>
+<p class="intro">Doce píldoras repartidas seis y seis. El criterio: cada una lleva su especialidad real
+y después los equipos que más usa en su propia consulta.</p>
+
+<div class="doce">
+<div class="card">
+<h3>Chris · dirección clínica</h3>
+<p><b>01</b> ATM y bruxismo<br>
+<b>02</b> Ecografía musculoesquelética<br>
+<b>03</b> Tecarterapia<br>
+<b>04</b> Ondas de choque<br>
+<b>05</b> Terapia manual<br>
+<b>06</b> Crioterapia con CO₂</p>
+<p>Las suyas son las de <b>diagnóstico y lesión aguda</b>. Es la que puede decir «decidimos» sin que suene prestado.</p>
+</div>
+<div class="card">
+<h3>Cintia · suelo pélvico</h3>
+<p><b>01</b> Suelo pélvico<br>
+<b>02</b> Terapia de mano<br>
+<b>03</b> Evaluación deportiva y biomecánica<br>
+<b>04</b> Láser de alta intensidad<br>
+<b>05</b> Presoterapia<br>
+<b>06</b> El gimnasio de la clínica</p>
+<p>Las suyas son las de <b>proceso largo y vuelta a la actividad</b>. Cierran con el gimnasio, que es donde termina un tratamiento.</p>
+</div>
+</div>
+</section>
+
+<section id="chris">
+<hr class="g"><h2><span class="n">04</span>Guion de Chris · seis píldoras</h2>
+<p class="intro">Lo marcado en rojo son los primeros tres segundos: es lo único que decide si la persona se queda.
+Dilo mirando a cámara, sin saludar antes. El saludo mata el gancho.</p>
+
+<div class="pil">
+<div class="top"><span class="nn">01</span><span class="ti">ATM y bruxismo</span><span class="chip c-m">Tu especialidad</span></div>
+<span class="et">Gancho · 0 a 3 s</span>
+<div class="g">Amaneces con dolor de cabeza y le echas la culpa a la almohada.</div>
+<span class="et">Cuerpo</span>
+<p class="c">Puede que hayas pasado la noche apretando los dientes. La mandíbula es una articulación,
+igual que la rodilla, y se sobrecarga igual. Aquí la evaluamos, te soltamos la musculatura
+y te enseñamos a soltar la mordida cuando ni cuenta te das.</p>
+<span class="et">Remate</span>
+<p class="f">Es de lo que menos se habla en fisioterapia. Y es de lo que más nos llega.</p>
+</div>
+
+<div class="pil">
+<div class="top"><span class="nn">02</span><span class="ti">Ecografía musculoesquelética</span><span class="chip c-d">Diagnóstico</span></div>
+<span class="et">Gancho · 0 a 3 s</span>
+<div class="g">Llevas meses con el hombro y todavía nadie te ha dicho qué tienes exactamente.</div>
+<span class="et">Cuerpo</span>
+<p class="c">Con la ecografía te miramos el músculo y el tendón por dentro, aquí mismo, el día de tu valoración.
+Vemos si el tendón está inflamado, si hay fibra rota y cuánta. Y la repetimos semanas después
+para saber si de verdad vas mejorando.</p>
+<span class="et">Remate</span>
+<p class="f">Dejamos de adivinar.</p>
+</div>
+
+<div class="pil">
+<div class="top"><span class="nn">03</span><span class="ti">Tecarterapia</span><span class="chip c-1">Equipo</span></div>
+<span class="et">Gancho · 0 a 3 s</span>
+<div class="g">Te dijeron que tu lesión «necesita tiempo». Nadie te dijo que ese tiempo se puede aprovechar mejor.</div>
+<span class="et">Cuerpo</span>
+<p class="c">La tecarterapia genera calor dentro del tejido —adentro, no en la piel— y con eso llega más
+circulación a la zona que está reparándose. Se siente tibio y nada más.</p>
+<span class="et">Remate</span>
+<p class="f">No se salta el proceso. Lo acompaña.</p>
+</div>
+
+<div class="pil">
+<div class="top"><span class="nn">04</span><span class="ti">Ondas de choque</span><span class="chip c-1">Equipo</span></div>
+<span class="et">Gancho · 0 a 3 s</span>
+<div class="g">Hay dolores que llevan tanto tiempo contigo que ya te acostumbraste a vivir con ellos.</div>
+<span class="et">Cuerpo</span>
+<p class="c">Las ondas de choque son pulsos de presión que entran al tendón y lo obligan a reaccionar.
+Están hechas justo para eso: lo que ya se quedó, lo que no cede con reposo ni con antiinflamatorio.</p>
+<span class="et">Remate</span>
+<p class="f">Te aviso de una vez: no es cómodo. Pero son pocas sesiones.</p>
+</div>
+
+<div class="pil">
+<div class="top"><span class="nn">05</span><span class="ti">Terapia manual</span><span class="chip c-2">Lo que sostiene todo</span></div>
+<span class="et">Gancho · 0 a 3 s</span>
+<div class="g">Ningún equipo de esta clínica reemplaza esto.</div>
+<span class="et">Cuerpo</span>
+<p class="c">Las manos. Evaluar con las manos, mover la articulación, encontrar el punto que tú no sabías
+que tenías. La máquina entra después, y entra porque alguien decidió que entrara.</p>
+<span class="et">Remate</span>
+<p class="f">La tecnología ayuda. Nadie se recupera solo con tecnología.</p>
+</div>
+
+<div class="pil">
+<div class="top"><span class="nn">06</span><span class="ti">Crioterapia con CO₂</span><span class="chip c-1">Equipo</span></div>
+<span class="et">Gancho · 0 a 3 s</span>
+<div class="g">Esto te enfría la piel casi a cero en cuestión de segundos.</div>
+<span class="et">Cuerpo</span>
+<p class="c">El choque de frío corta el dolor y baja la inflamación rápido. Lo usamos cuando necesitamos
+que puedas moverte hoy, no dentro de tres días.</p>
+<span class="et">Remate</span>
+<p class="f">Dura segundos. Lo bueno se siente al levantarte.</p>
+</div>
+</section>
+
+<section id="cintia">
+<hr class="g"><h2><span class="n">05</span>Guion de Cintia · seis píldoras</h2>
+<p class="intro">Mismo molde. La primera es la suya y es la más importante de las doce:
+suelo pélvico es el tema del que nadie habla y por el que más gente aguanta años.</p>
+
+<div class="pil">
+<div class="top"><span class="nn">01</span><span class="ti">Suelo pélvico</span><span class="chip c-m">Tu especialidad</span></div>
+<span class="et">Gancho · 0 a 3 s</span>
+<div class="g">Se te escapa un poquito de pis cuando toses, cuando ríes o cuando saltas. Es frecuente. No es normal.</div>
+<span class="et">Cuerpo</span>
+<p class="c">El suelo pélvico es un grupo de músculos y, como cualquier músculo, se evalúa y se entrena.
+Atendemos a mujeres antes y después del parto, en la menopausia, y a deportistas que entrenan fuerte
+y nunca se lo contaron a nadie.</p>
+<span class="et">Remate</span>
+<p class="f">Hay gente aguantando esto desde hace años. Se trabaja.</p>
+</div>
+
+<div class="pil">
+<div class="top"><span class="nn">02</span><span class="ti">Terapia de mano</span><span class="chip c-d">Especialidad</span></div>
+<span class="et">Gancho · 0 a 3 s</span>
+<div class="g">La mano tiene veintisiete huesos. Se lesiona uno y de repente no puedes abrir una botella.</div>
+<span class="et">Cuerpo</span>
+<p class="c">Terapia de mano es una especialidad aparte, no es «fisioterapia del brazo». Postoperatorios,
+tendones, fracturas, cicatriz, sensibilidad que no vuelve. Se trabaja dedo por dedo.</p>
+<span class="et">Remate</span>
+<p class="f">Hasta que la uses sin pensar en ella.</p>
+</div>
+
+<div class="pil">
+<div class="top"><span class="nn">03</span><span class="ti">Evaluación deportiva y biomecánica</span><span class="chip c-2">Deportiva</span></div>
+<span class="et">Gancho · 0 a 3 s</span>
+<div class="g">Si siempre te lesionas del mismo lado, eso no es mala suerte.</div>
+<span class="et">Cuerpo</span>
+<p class="c">Aquí te medimos: cómo corres, cómo caes, qué pierna manda y cuánta fuerza tiene cada una.
+Con números. De ahí sale tu plan, y por eso tu plan no se parece al de la persona que entró antes que tú.</p>
+<span class="et">Remate</span>
+<p class="f">Primero te medimos. Después opinamos.</p>
+</div>
+
+<div class="pil">
+<div class="top"><span class="nn">04</span><span class="ti">Láser de alta intensidad</span><span class="chip c-1">Equipo</span></div>
+<span class="et">Gancho · 0 a 3 s</span>
+<div class="g">Hay lesiones que están demasiado profundas para alcanzarlas con las manos.</div>
+<span class="et">Cuerpo</span>
+<p class="c">El láser de alta intensidad es luz concentrada que entra varios centímetros en el tejido
+y estimula la reparación ahí abajo. Tú no sientes nada, y son minutos.</p>
+<span class="et">Remate</span>
+<p class="f">Lo usamos cuando hace falta llegar hondo.</p>
+</div>
+
+<div class="pil">
+<div class="top"><span class="nn">05</span><span class="ti">Presoterapia</span><span class="chip c-1">Equipo</span></div>
+<span class="et">Gancho · 0 a 3 s</span>
+<div class="g">Entrenaste fuerte el sábado y el domingo las piernas te pesan como si no fueran tuyas.</div>
+<span class="et">Cuerpo</span>
+<p class="c">La presoterapia infla unas botas por tramos y empuja la circulación de vuelta hacia arriba.
+La usamos después de cargas fuertes, y también con personas que pasan el día de pie
+y llegan a la casa con las piernas hinchadas.</p>
+<span class="et">Remate</span>
+<p class="f">Veinte minutos acostada. Es lo más fácil que vas a hacer aquí.</p>
+</div>
+
+<div class="pil">
+<div class="top"><span class="nn">06</span><span class="ti">El gimnasio de la clínica</span><span class="chip c-2">Cierre de la serie</span></div>
+<span class="et">Gancho · 0 a 3 s</span>
+<div class="g">A todo el mundo le sorprende que una clínica de fisioterapia tenga gimnasio.</div>
+<span class="et">Cuerpo</span>
+<p class="c">Es que recuperarte no termina el día que deja de doler. Termina el día que vuelves a cargar
+peso sin miedo. Por eso aquí tienes área cardiovascular, musculación y movilidad.</p>
+<span class="et">Remate</span>
+<p class="f">La última parte de tu tratamiento se parece bastante a entrenar.</p>
+</div>
+
+<div class="nota">
+<b>Las doce cierran igual.</b> Después del remate, un segundo de silencio y: «Recovery. ¡Siente el cambio!».
+Se graba aparte una sola vez por cada una y se pega en edición, así no hay que repetirlo doce veces.
+</div>
+</section>
+
+<section id="regalo">
+<hr class="g"><h2><span class="n">06</span>Tarjetas de regalo · 20 segundos</h2>
+<p class="intro">Esto no le habla a quien ya conoce Recovery: le habla a quien el domingo se va a dar cuenta
+de que le falta un regalo. La dice una sola de las dos, a cámara, de pie.</p>
+
+<div class="pil">
+<div class="top"><span class="nn">20 s</span><span class="ti">Todavía estás a tiempo</span><span class="chip c-pov">Sale hoy mismo</span></div>
+<span class="et">Gancho · 0 a 3 s</span>
+<div class="g">Quedan siete días y todavía te falta un regalo.</div>
+<span class="et">Cuerpo · 3 a 14 s</span>
+<p class="c">Y es para esa persona que lleva medio año diciendo que le duele la espalda y nunca hace nada.<br><br>
+Una gift card de Recovery es una hora de terapia, con su nombre y tu dedicatoria.
+La compras hoy y ella la usa cuando pueda.</p>
+<span class="et">Cierre · 14 a 20 s</span>
+<p class="f">Comenta REGALO y te mandamos las tres opciones.</p>
+</div>
+
+<div class="card">
+<h3>Por qué no se dicen los precios</h3>
+<p>Las tres tarjetas tienen valores distintos y los tres salen en el mensaje automático.
+Decirlos en el video obliga a elegir uno y <b>corta la conversación antes de empezarla</b>.
+El video trae a la persona; el precio se da en el chat, que es donde ella pregunta por quién la va a recibir.</p>
+</div>
+
+<div class="alerta">
+<b>Hay que revisar la automatización antes de publicar.</b> La de «REGALO» se armó el 9 de diciembre
+apuntada al <b>siguiente post que saliera</b>. Desde entonces han salido otras publicaciones,
+así que lo más probable es que ya se la haya llevado otra. Antes de subir este reel hay que entrar
+a ManyChat y volver a apuntarla a esta publicación. Si no, la gente comenta y no le llega nada.
+</div>
+</section>
+
+<section id="gracias">
+<hr class="g"><h2><span class="n">07</span>Agradecimiento del año</h2>
+<p class="intro">Las dos en cuadro, juntas. Es la única que se graba en pareja y la última del día,
+cuando ya están sueltas. Sin datos concretos, sin nombres: un repaso amplio.</p>
+
+<div class="pil">
+<div class="top"><span class="nn">45 s</span><span class="ti">Diez años</span><span class="chip c-n">Navidad y fin de año</span></div>
+<span class="et">Chris · abre</span>
+<div class="g">Este año Recovery cumplió diez años. Y lo empezamos como nos gusta: corriendo, en los 10K.</div>
+<span class="et">Cintia</span>
+<p class="c">Después vino todo lo demás.<br>
+Deportistas que llegaron arrastrando una lesión y terminaron compitiendo.<br>
+Gente que entró sin poder levantar el brazo y se fue levantándolo.<br>
+Y personas que llevaban años aguantando algo, hasta que un día cruzaron esa puerta.</p>
+<span class="et">Chris</span>
+<p class="c">No fue fácil para ninguno de ellos. Nunca lo es.<br>
+Pero verte volver a moverte es la razón por la que abrimos cada mañana.</p>
+<span class="et">Las dos · cierre</span>
+<p class="f">Gracias por confiarnos tu recuperación este año.<br>
+Feliz Navidad de parte de todo el equipo de Recovery.<br>
+Nos vemos en el 2027.</p>
+</div>
+
+<div class="nota">
+<b>Lo que no lleva.</b> Ni cifras de pacientes, ni nombres de deportistas, ni «fue un año de retos y aprendizajes».
+Lo que conmueve es la imagen concreta —el brazo que vuelve a subir— no el balance.
+</div>
+</section>
+
+<section id="cam">
+<hr class="g"><h2><span class="n">08</span>Cómo se graba</h2>
+
+<div class="doce">
+<div class="card">
+<h3>Imagen</h3>
+<p><b>Plano medio</b>, trípode quieto, sin zoom ni movimiento.</p>
+<p><b>Fondo con profundidad</b>: que se vea la clínica detrás, no una pared a treinta centímetros.</p>
+<p>Todo en <b>vertical</b>. Si hay dos cámaras, la segunda en horizontal para la web.</p>
+</div>
+<div class="card">
+<h3>Sonido y ritmo</h3>
+<p><b>Micro de solapa siempre.</b> El micro de la cámara no sirve para esto.</p>
+<p><b>Tres tomas</b> de cada píldora y se avanza. La tercera casi siempre es la buena.</p>
+<p>Entre toma y toma, <b>dos segundos de silencio</b> antes de hablar y dos después de terminar.
+Eso es lo que permite cortar limpio en edición.</p>
+</div>
+</div>
+
+<div class="card">
+<h3>Lo único que hay que cuidar al hablar</h3>
+<p><b>Sin saludo antes del gancho.</b> Nada de «hola, soy Chris». El nombre y el cargo van en pantalla, no en la boca.</p>
+<p><b>Sin prometer resultados.</b> Ni curas, ni tiempos, ni garantías. Es regla de la marca y además es lo correcto:
+se habla de lo que se hace, no de lo que se promete.</p>
+<p><b>Se tutea.</b> Nunca «usted», en ninguna de las doce.</p>
+</div>
+</section>
+
+<section id="antes">
+<hr class="g"><h2><span class="n">09</span>Antes de publicar</h2>
+
+<ul class="li">
+<li><b>Reapuntar «REGALO» en ManyChat</b> al reel de tarjetas. Es lo primero, y es de hoy.</li>
+<li><b>Crear la palabra «PLAN»</b> en ManyChat. Sigue sin existir y el carrusel del Plan Anual la pide.</li>
+<li><b>Que Chris revise las doce píldoras</b> y cambie lo que clínicamente no diga bien. El texto se adapta a ella, no al revés.</li>
+<li><b>La cifra de la crioterapia:</b> si Chris tiene el dato exacto de temperatura, decirlo gana mucho.
+Si no lo tiene a mano, se queda como está — no se inventa.</li>
+<li><b>Orden de publicación:</b> primero las tarjetas (hoy o mañana), el agradecimiento el 24,
+y la serie de especialidades arranca en enero, una por semana.</li>
+</ul>
+</section>
+
+<hr style="border:0;border-top:1px solid var(--bd);margin:46px 0 18px">
+<p style="font-size:13px;color:var(--t3);line-height:1.6">
+Dirección de producción · Recovery Therapy Center · Pro Motion Sport Marketing<br>
+Viernes 18 de diciembre de 2026 · 4:00 p. m.</p>
+
+</div></body></html>
